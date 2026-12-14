@@ -53,7 +53,7 @@
 
 <section class="slide" data-label="Flags" id="flag-rules" data-lo="LO5">
   <div class="kicker">From numbers to flags</div>
-  <h2>Flag a gap only when an interval supports it</h2>
+  <h2>The rule from AE-201: flag a gap only when its interval supports it</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Calibration</h4><p class="small mb0">Flag when the mean prediction lies outside the observed rate's 95% interval.</p></div>
     <div class="card c-cyan"><h4>Coverage</h4><p class="small mb0">Flag when loss coverage is below 85% on at least 50 defaults.</p></div>
@@ -66,7 +66,7 @@
     <tr><td>Men; branch channel, calibration</td><td class="num">+1.6; +1.0 points</td></tr>
     <tr><td>Loans above 25,000 SAR, coverage</td><td class="num">76.7% on 382 defaults</td></tr>
   </table>
-  <aside class="notes"><p>The rules are the course's, stated before looking, which is the protection against hunting for gaps. With five regions, five age bands, two genders and two channels, some group will look odd by chance; the interval rule keeps the flags to what the data support. Ask: is the 50-default floor arbitrary? Yes, and the report says so.</p></aside>
+  <aside class="notes"><p>Recall, not new: AE-201 put an interval on every slice error before comparing slices. The thresholds here are the course's, stated before looking, which is the protection against hunting for gaps. With five regions, five age bands, two genders and two channels, some group will look odd by chance; the interval rule keeps the flags to what the data support. Ask: is the 50-default floor arbitrary? Yes, and the report says so.</p></aside>
 </section>
 
 <section class="slide" data-label="Tag" id="bias-guide-tags" data-lo="LO5">
@@ -292,11 +292,11 @@
     <ul class="bullets small">
       <li>Each item is <b>present</b>, <b>partial</b> or <b>missing</b>, with the file and field that decide it.</li>
       <li>Two validators reach the same score; the developers know what to send.</li>
-      <li>The course list adapts REFORMS (reporting standards for science that uses machine learning) and model cards to a credit model.</li>
+      <li>The course list adapts REFORMS (reporting standards for science that uses machine learning) to a credit model. The model card is the developers' document from AE-201; the list tests it.</li>
     </ul>
     <div class="card c-teal flat"><h4>Three parts</h4><p class="small mb0">Conceptual soundness (S1 to S5), outcomes (O1 to O5), monitoring (M1, M2): the three elements of validation in SR 11-7.</p></div>
   </div>
-  <aside class="notes"><p>SR 11-7 (US Federal Reserve and OCC supervisory guidance on model risk management) names conceptual soundness, ongoing monitoring and outcomes analysis as the elements of validation; it is a widely used frame, not a Saudi requirement. REFORMS is Kapoor and others, Science Advances 2024. Model cards are Mitchell and others, 2019.</p><p>Sources: SR 11-7; REFORMS; Model Cards for Model Reporting.</p></aside>
+  <aside class="notes"><p>SR 11-7 (US Federal Reserve and OCC supervisory guidance on model risk management) names conceptual soundness, ongoing monitoring and outcomes analysis as the elements of validation; it is a widely used frame, not a Saudi requirement. REFORMS is Kapoor and others, Science Advances 2024. Writing a model card (Mitchell and others, 2019) is taught in AE-201; here the card is one of the files scored, not a topic.</p><p>Sources: SR 11-7; REFORMS; Model Cards for Model Reporting.</p></aside>
 </section>
 
 <section class="slide" data-label="Items" id="checklist-items" data-lo="LO5">
@@ -304,7 +304,7 @@
   <h2>Twelve items, each with the evidence that would satisfy it</h2>
   <table class="t small">
     <tr><th>Soundness</th><th>Outcomes</th><th>Monitoring</th></tr>
-    <tr><td>S1 intended and excluded uses</td><td>O1 AUC on unseen rows</td><td>M1 what is watched, thresholds, owner</td></tr>
+    <tr><td>S1 intended and excluded uses</td><td>O1 AUC on unseen rows</td><td>M1 what is watched, thresholds, cadence, trigger, owner</td></tr>
     <tr><td>S2 target and its window</td><td>O2 calibration, proper score</td><td>M2 conditions of use, human review</td></tr>
     <tr><td>S3 training data, sampling</td><td>O3 intervals or sets, coverage</td><td></td></tr>
     <tr><td>S4 features, when known, exclusions</td><td>O4 results by subgroup</td><td></td></tr>
@@ -343,7 +343,7 @@
     <tr><td>S4</td><td>The reason for each exclusion and when each feature is known</td></tr>
     <tr><td>S5</td><td>Library versions, so the model can be refitted exactly</td></tr>
     <tr><td>O1</td><td>The shipped model's AUC on rows it never saw</td></tr>
-    <tr class="hl"><td>M1</td><td>Inputs and outcomes to monitor, thresholds and a named owner</td></tr>
+    <tr class="hl"><td>M1</td><td>What is monitored, thresholds, a retraining cadence, a change trigger and an owner</td></tr>
     <tr class="hl"><td>M2</td><td>Conditions of use and how officers review declined applicants</td></tr>
   </table>
   <aside class="notes"><p>Send it to the credit analytics team with the checklist attached. Ask the room: which item blocks a decision? M1: a decision with conditions cannot be enforced without someone watching. M2 is accepted with a reason.</p></aside>
@@ -405,7 +405,7 @@
     <tr><td>F10</td><td>App channel bank inflow in the wrong unit from March 2025</td></tr>
     <tr><td>F11</td><td>No monitoring, owner, conditions of use or human review</td></tr>
   </table>
-  <aside class="notes"><p>The findings are in labs/data/findings.json, so the lab does not depend on earlier runs. The rule: high when the impact is high and the evidence supports it. F7 (the simulated income shift) has high stakes but is simulated, so it is rated low: a stress test is a reason to monitor, not a finding.</p></aside>
+  <aside class="notes"><p>The findings are in labs/data/findings.json, so the lab does not depend on earlier runs. The rule: high when the impact is high and the evidence supports it. F7 (no retraining cadence or change trigger, with the predecessor's decay as evidence) is supported but of medium impact: it is answered by a condition, not a block.</p></aside>
 </section>
 
 <section class="slide" data-label="Conditions" id="conditions-with-owners" data-lo="LO5">
@@ -417,7 +417,7 @@
     <tr><td>C2 No app scoring until the feed is fixed; rescore; range check</td><td>Data engineering</td><td>F10</td></tr>
     <tr><td>C3 Northern and 18 to 24 go to an officer</td><td>Branch officers</td><td>F3, F4</td></tr>
     <tr><td>C4 One grouped income reason; only stable reasons</td><td>Credit analytics</td><td>F8, F9</td></tr>
-    <tr><td>C5 Monthly monitoring; two breaches return it to validation</td><td>Model risk</td><td>F11, F5, F7</td></tr>
+    <tr><td>C5 Monthly monitoring; two breaches or any product change return it to validation</td><td>Model risk</td><td>F11, F5, F7</td></tr>
   </table>
   <aside class="notes"><p>The lab checks mechanically that every high finding is answered and every condition has an owner. Ask: who owns C3 in this table? The lead of the branch credit officers: C3 lands on his team, so he must agree to it before the committee meets.</p></aside>
 </section>

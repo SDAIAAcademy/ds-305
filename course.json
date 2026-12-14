@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "ds-305",
   "code": "DS-305",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Uncertainty, Interpretability and Model Validation",
     "ar": "عدم اليقين وقابلية الشرح والتحقق من صحة النماذج"
   },
   "tagline": "Produce the evidence an independent validator needs: calibrated probabilities, intervals with guarantees, honest explanations and a fit-for-use decision",
-  "description": "Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, what drives its predictions, where it stops working and whom it fails. For Mizan Community Lending, a fictional microfinance lender, they repair calibration, wrap models in conformal intervals and prediction sets, test coverage by subgroup and under shift, show where explanations mislead, tabulate subgroup error and write a validation report against a published checklist. Fairness mitigation and documentation are DS-309.",
+  "description": "Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For Mizan Community Lending, a fictional microfinance lender, they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.",
   "track": "data-science",
   "level": 300,
   "badge": {
@@ -19,7 +19,7 @@
   },
   "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
   "prerequisites": [
-    "DS-204 Machine Learning for Tabular Data: Baselines and Validation",
+    "AE-201 Machine Learning Foundations and Model Evaluation",
     "DS-301 Regression and Generalised Linear Modelling",
     "Trains and cross-validates a gradient-boosted classifier"
   ],
@@ -30,38 +30,44 @@
   "outcomes": [
     {
       "id": "LO1",
-      "text": "Measure calibration with proper scores and reliability diagrams, recalibrate, and report the effect by subgroup, given a trained default classifier and a held-out set",
+      "text": "Measure calibration with proper scores, reliability bins and the Brier decomposition, choose and apply a recalibration map, and report its effect by subgroup, given a trained default classifier and a held-out set",
       "level": "Applied",
-      "evidence": "before-and-after diagrams, Brier scores and a subgroup table"
+      "evidence": "before-and-after scores and diagrams, and a subgroup table with intervals"
     },
     {
       "id": "LO2",
-      "text": "Implement conformal intervals and prediction sets and test coverage overall, by subgroup and under simulated shift, given a loss-amount regression and a three-grade risk classifier",
+      "text": "Implement conformal intervals and prediction sets and test their coverage overall, by subgroup and over the model's life, given a loss-amount regression and a three-grade risk classifier",
       "level": "Applied",
       "evidence": "a table of target against achieved coverage with widths and set sizes"
     },
     {
       "id": "LO3",
-      "text": "Apply permutation, accumulated-local-effect and Shapley-value explanations and test their stability across refits, given a boosted model with two correlated income features",
+      "text": "Apply permutation, accumulated-local-effect and Shapley-value explanations, test their stability across refits and state what they cannot say about causes, given a boosted model with two correlated income features",
       "level": "Applied",
       "evidence": "an explanation report with a stability panel and one documented misleading result"
     },
     {
       "id": "LO4",
-      "text": "Diagnose why a model degrades on a later batch from slice metrics, coverage loss and changed explanations, given a shifted batch with a seeded cause",
+      "text": "Diagnose why a model degrades over time from slice metrics, calibration and coverage by period and changed explanations, and set a retraining cadence and a monitoring trigger by expected cost, given a later batch with a seeded cause and a predecessor's two-year record",
       "level": "Performance",
-      "evidence": "a memo naming the cause and an action"
+      "evidence": "a memo naming the cause and an action, and a costed cadence with a monitoring rule"
     },
     {
       "id": "LO5",
       "text": "Audit a model package for conceptual soundness, outcome performance and monitoring readiness and decide whether it is fit for use, given another team's model, documentation and data, with a reporting checklist and the national bias guide",
       "level": "Performance",
       "evidence": "a validation report with rated findings, subgroup gaps and conditions of use, defended before a panel"
+    },
+    {
+      "id": "LO6",
+      "text": "Build a points scorecard with reason codes and compare it with a boosted model on the same held-out rows with a paired interval, and recommend one where reasons must be given to applicants, given binned monotone characteristics",
+      "level": "Applied",
+      "evidence": "a points table, reasons for sample applicants and a paired comparison of AUC and Brier score"
     }
   ],
   "case_study": {
     "name": "Mizan Community Lending",
-    "summary": "Mizan Community Lending is a fictional microfinance lender whose credit analytics team hands its model package Amana (a default model, a three-grade model and a loss model) to the model risk team for independent validation. Participants are that team: on 50,000 synthetic applications, a held-out set and a later batch from 2025, they test the package's claims, repair calibration, wrap the models in conformal intervals and prediction sets, test what the explanations say and how stable they are, find the seeded cause of a decline, and decide whether Amana is fit for use and under which conditions. All data is synthetic and generated with a fixed seed."
+    "summary": "Mizan Community Lending is a fictional microfinance lender whose credit analytics team hands its model package Amana (a default model, a three-grade model and a loss model) to the model risk team for independent validation. Participants are that team: on 50,000 synthetic applications, a held-out set, a later batch from 2025 and the record of the version before, they test the package's claims, repair calibration, benchmark it against a scorecard, wrap the models in conformal intervals and prediction sets, measure how long the evidence holds, test what the explanations say and how stable they are, find the seeded cause of a decline, and decide whether Amana is fit for use and under which conditions. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -123,95 +129,95 @@
           "summary": "Validation is evidence on conceptual soundness, outcomes and monitoring, and each claim in a model card is supported, unsupported or untestable"
         },
         {
-          "title": "Proper scores and reliability",
+          "title": "Proper scores and recalibration maps",
           "outcomes": [
-            "Compute the Brier score and log loss by hand and against a constant forecast",
-            "Draw a reliability diagram from equal-count bins",
-            "Explain why a model can rank well and still be miscalibrated"
+            "Score probabilities with the Brier score and log loss against the base-rate forecast",
+            "Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample",
+            "Choose between a Platt and an isotonic map and state what no map can repair"
           ],
           "lo": [
             "LO1"
           ],
           "lab": {
             "id": "1.2",
-            "title": "Scores and a reliability diagram",
-            "summary": "Write the Brier score, log loss and equal-count reliability bins, score Amana against the constant base-rate forecast on the holdout, and draw the diagram that shows its probabilities are about four times too high.",
+            "title": "Proper scores and a recalibration map",
+            "summary": "Score Amana against the base-rate forecast with the Brier score and log loss, read its reliability bins and Brier decomposition, find the 50/50 training sample in the metadata, then fit Platt and isotonic maps on the calib rows and choose one on the holdout.",
             "minutes": 25,
             "href": "D1_2_compute_brier_score.ipynb",
             "steps": [
               {
                 "text": "Write the Brier score and log loss",
-                "minutes": 5
+                "minutes": 4
               },
               {
-                "text": "Score Amana and the base-rate forecast",
-                "minutes": 5
+                "text": "Score Amana against the base-rate forecast",
+                "minutes": 4
               },
               {
-                "text": "Write equal-count reliability bins",
+                "text": "Reliability bins, the decomposition and the cause",
                 "minutes": 6
               },
               {
-                "text": "Draw the reliability diagram",
-                "minutes": 5
+                "text": "Fit Platt and isotonic maps on the calib rows",
+                "minutes": 6
               },
               {
-                "text": "Name the cause in the metadata",
-                "minutes": 4
+                "text": "Choose a map and name what it cannot repair",
+                "minutes": 5
               }
             ],
-            "stretch": "Split the Brier score into reliability, resolution and uncertainty"
+            "stretch": "Fit both maps on only 500 calib rows and compare them again"
           },
-          "summary": "A proper score rewards honest probabilities; the Brier score, log loss and a reliability diagram show what AUC hides"
+          "summary": "Proper scores against the base rate show what AUC hides; a map fitted on held-out rows repairs the level, not the ranking"
         },
         {
-          "title": "Recalibration",
+          "title": "Scorecards when reasons must be given",
           "outcomes": [
-            "Fit Platt scaling and isotonic regression on a calibration split",
-            "Score both on separate held-out rows, never on the rows that fitted them",
-            "Choose a method and state what it cannot repair"
+            "Build a points scorecard from binned, monotone characteristics, with 20 points to double the odds",
+            "Read an applicant's reasons straight from the points",
+            "Compare the scorecard with a boosted model on the same held-out rows with a paired interval, and recommend one"
           ],
           "lo": [
-            "LO1"
+            "LO6"
           ],
           "lab": {
             "id": "1.3",
-            "title": "Platt and isotonic on held-out rows",
-            "summary": "Fit Platt scaling and isotonic regression on the calib rows, score both on the holdout against the raw model, show that AUC does not move, and see what fitting on the wrong rows would have reported.",
+            "title": "A points scorecard against the package model",
+            "summary": "Bin four characteristics, fit a logistic regression on the calib rows, turn it into points, read reasons from them, and compare with the repaired Amana on the holdout with a paired interval.",
             "minutes": 25,
-            "href": "D1_3_recalibrate_two_methods.ipynb",
+            "href": "D1_3_build_points_scorecard.ipynb",
             "steps": [
               {
-                "text": "Fit Platt scaling on the calib rows",
-                "minutes": 6
-              },
-              {
-                "text": "Fit isotonic regression on the same rows",
-                "minutes": 4
-              },
-              {
-                "text": "Score raw, Platt and isotonic on the holdout",
-                "minutes": 6
-              },
-              {
-                "text": "Draw the three reliability curves",
+                "text": "Bin four characteristics and check each is monotone",
                 "minutes": 5
               },
               {
-                "text": "Choose one and write why",
+                "text": "Fit the logistic regression on the bins",
                 "minutes": 4
+              },
+              {
+                "text": "Turn the coefficients into points",
+                "minutes": 6
+              },
+              {
+                "text": "Read two reasons straight from the points",
+                "minutes": 4
+              },
+              {
+                "text": "Compare with Amana on the same rows, with a paired interval",
+                "minutes": 6
               }
             ],
-            "stretch": "Recalibrate with only 500 calib rows and compare the two methods again"
+            "stretch": "Add business type as a fifth characteristic and see whether the gap moves"
           },
-          "summary": "Platt scaling and isotonic regression repair probabilities on rows the model never saw, and leave the ranking untouched"
+          "summary": "Where reasons are owed to applicants, a scorecard that matches the boosted model within noise is the defensible choice"
         },
         {
           "title": "Calibration by subgroup",
           "outcomes": [
             "Break calibration down by a grouping column with an interval for each group",
-            "Tell a real gap from noise in a small group",
-            "Name the worst group and the evidence that it is not chance"
+            "Name the worst group and the evidence that it is not chance",
+            "Say why a map of the score cannot repair a group the model cannot see"
           ],
           "lo": [
             "LO1"
@@ -246,15 +252,15 @@
             ],
             "stretch": "Run the same table for gender and channel and say which gap you would report"
           },
-          "summary": "A model calibrated on average can be miscalibrated for a group it never saw as a feature; small groups need intervals"
+          "summary": "Calibrated on average can hide a group the model never saw; each group's gap needs its interval"
         }
       ],
-      "subtitle": "Read the package as a validator, score its probabilities with proper scores, repair them and check the repair in every group"
+      "subtitle": "Read the package as a validator, score and repair its probabilities, benchmark it against a scorecard that gives reasons, and check the repair in every group"
     },
     {
       "id": "day2",
       "kind": "day",
-      "title": "Intervals with guarantees",
+      "title": "Intervals, and how long evidence holds",
       "deck": "slides/day2.html",
       "sessions": [
         {
@@ -384,50 +390,50 @@
           "summary": "The 90% is an average over everyone: large loans and the Northern region can sit far below it, and a group-conditional variant repairs that"
         },
         {
-          "title": "Coverage under shift",
+          "title": "Decay and retraining cadence",
           "outcomes": [
-            "Simulate a covariate shift by reweighting a held-out sample",
-            "Measure the coverage lost for intervals and for sets",
-            "Explain why the guarantee needs exchangeability and what restores it"
+            "Measure AUC, calibration in the large and interval coverage by the model's age",
+            "Tell what recalibration fixes from what only retraining fixes",
+            "Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action"
           ],
           "lo": [
-            "LO2",
-            "LO4"
+            "LO4",
+            "LO2"
           ],
           "lab": {
             "id": "2.4",
-            "title": "An income shift, measured",
-            "summary": "Tilt the holdout towards higher declared incomes at three strengths, measure the coverage the loss intervals and the grade sets lose, and see that the cost falls on the large loans.",
+            "title": "Decay and a retraining cadence",
+            "summary": "Rebuild Amana 1.0 from its recipe and replay its two years of use through a collections change: decay by quarter, recalibrating against retraining, four retraining schedules costed in SAR, and the rule that triggers each action.",
             "minutes": 25,
-            "href": "D2_4_simulate_income_shift.ipynb",
+            "href": "D2_4_replay_decay_cadence.ipynb",
             "steps": [
               {
-                "text": "Write the shifted sample",
+                "text": "Decay by quarter: AUC, level and coverage",
+                "minutes": 6
+              },
+              {
+                "text": "Recalibrate or retrain: what each fixes",
                 "minutes": 5
               },
               {
-                "text": "Loss interval coverage at three strengths",
-                "minutes": 7
+                "text": "Replay four retraining schedules",
+                "minutes": 4
               },
               {
-                "text": "Grade set coverage at three strengths",
-                "minutes": 5
+                "text": "Choose a cadence by expected cost in SAR",
+                "minutes": 6
               },
               {
-                "text": "Which loans lose coverage",
-                "minutes": 5
-              },
-              {
-                "text": "A monitoring rule from the result",
-                "minutes": 3
+                "text": "Write the monitoring rule: trigger and action",
+                "minutes": 4
               }
             ],
-            "stretch": "Reweight the calib scores by the known shift and restore the coverage (weighted conformal)"
+            "stretch": "Replay the schedules with outcomes known six months late"
           },
-          "summary": "When the population moves, the rows are no longer exchangeable and the guarantee quietly fails; a simulated shift measures how much"
+          "summary": "Ranking, level and coverage decay at different speeds; the cadence is a cost decision bounded by validation time"
         }
       ],
-      "subtitle": "Wrap the loss model and the grade model in conformal intervals and prediction sets, then test the guarantee by group and under shift"
+      "subtitle": "Wrap the loss model and the grade model in conformal intervals and prediction sets, test the guarantee by group, then measure how fast a model's evidence decays and choose a retraining cadence"
     },
     {
       "id": "day3",
@@ -438,9 +444,9 @@
         {
           "title": "Permutation importance",
           "outcomes": [
-            "Compute permutation importance on held-out rows with repeats",
-            "Report its spread, not a single number",
-            "Permute correlated features together and explain the difference"
+            "Compute permutation importance on held-out rows with repeats and report its spread",
+            "Permute correlated features together and explain the difference",
+            "Say why importance is not a causal lever on an applicant's risk"
           ],
           "lo": [
             "LO3"
@@ -475,7 +481,7 @@
             ],
             "stretch": "Use the Brier score in place of log loss and see whether the order changes"
           },
-          "summary": "Permutation importance measures what the model loses without a feature, and with correlated features it measures something else"
+          "summary": "Permutation importance measures what the model loses without a feature; with correlated features it measures something else, and it never says what changing a feature would do"
         },
         {
           "title": "Effect plots",
@@ -617,7 +623,7 @@
           "title": "Subgroup validation",
           "outcomes": [
             "Tabulate calibration, coverage and error by subgroup in one table",
-            "Separate a gap from noise with an interval",
+            "Put AE-201's slice interval on every gap before flagging it",
             "Tag each gap with a bias type from the SDAIA AI Bias Reference Guide"
           ],
           "lo": [
@@ -701,11 +707,11 @@
           "summary": "A decline is diagnosed from slices, coverage and explanations together, and the cause decides the action"
         },
         {
-          "title": "Checklists and model cards",
+          "title": "The validator's checklist",
           "outcomes": [
-            "Score a package against a reporting checklist item by item",
-            "Distinguish missing evidence from evidence of a problem",
-            "List what the developers must supply before a decision"
+            "Score a package against a reporting checklist item by item, with the file that shows each",
+            "Treat missing evidence as a finding, distinct from evidence of a problem",
+            "Write the request for what the developers must supply before a decision"
           ],
           "lo": [
             "LO5"
@@ -713,7 +719,7 @@
           "lab": {
             "id": "4.3",
             "title": "The package against a checklist",
-            "summary": "Score Amana against a 12-item course checklist drawn from REFORMS and model cards, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers.",
+            "summary": "Score Amana's package against a 12-item course checklist drawn from REFORMS, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers.",
             "minutes": 25,
             "href": "D4_3_score_model_package.ipynb",
             "steps": [
@@ -740,7 +746,7 @@
             ],
             "stretch": "Score one of the two capstone packages with the same checklist"
           },
-          "summary": "A reporting checklist turns \"is it documented?\" into items with evidence, and the missing evidence is a finding"
+          "summary": "A reporting checklist turns \"is it documented?\" into items with evidence, and the missing evidence is a finding with its own request"
         },
         {
           "title": "The fit-for-use decision",
@@ -785,7 +791,7 @@
           "summary": "A validation ends in a decision: fit, fit with conditions, or not fit, with conditions of use, human review and monitoring"
         }
       ],
-      "subtitle": "Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against a checklist and decide"
+      "subtitle": "Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against the validator's checklist and decide"
     },
     {
       "id": "capstone",
@@ -796,8 +802,8 @@
     }
   ],
   "capstone": {
-    "summary": "An independent validation of another participant's or a course model package, in a public repository whose README reports calibration, coverage, explanation stability, subgroup findings and a fit-for-use decision; eight-minute panel defence plus questions",
-    "submission": "A link to a public GitHub repository holding the validation notebooks, the run logs, and a README that reports calibration, coverage, explanation stability, subgroup findings and the fit-for-use decision",
+    "summary": "An independent validation of another participant's or a course model package, in a public repository whose README reports calibration, coverage, explanation stability, subgroup and decay findings and a fit-for-use decision; eight-minute panel defence plus questions",
+    "submission": "A link to a public GitHub repository holding the validation notebooks, the run logs, and a README that reports calibration, coverage, explanation stability, subgroup and decay findings and the fit-for-use decision",
     "talk_minutes": 8,
     "rubric": [
       {
@@ -809,7 +815,7 @@
         "weight": 20
       },
       {
-        "criterion": "Subgroup and shift findings",
+        "criterion": "Subgroup and decay findings",
         "weight": 25
       },
       {
@@ -910,6 +916,10 @@
         {
           "title": "Mitchell and others, Model Cards for Model Reporting",
           "url": "https://arxiv.org/abs/1810.03993"
+        },
+        {
+          "title": "Gama and others, A Survey on Concept Drift Adaptation (ACM Computing Surveys, 2014)",
+          "url": "https://doi.org/10.1145/2523813"
         }
       ]
     },
@@ -931,6 +941,15 @@
       ]
     },
     {
+      "group": "Credit scorecards",
+      "items": [
+        {
+          "title": "Siddiqi, Intelligent Credit Scoring: Building and Implementing Better Credit Risk Scorecards, 2nd edition (Wiley, 2017)",
+          "url": "https://www.wiley.com/en-us/Intelligent+Credit+Scoring%3A+Building+and+Implementing+Better+Credit+Risk+Scorecards%2C+2nd+Edition-p-9781119279150"
+        }
+      ]
+    },
+    {
       "group": "Conformal prediction",
       "items": [
         {
@@ -940,10 +959,6 @@
         {
           "title": "Romano, Sesia and Candes, Classification with Valid and Adaptive Coverage",
           "url": "https://arxiv.org/abs/2006.02544"
-        },
-        {
-          "title": "Tibshirani, Barber, Candes and Ramdas, Conformal Prediction Under Covariate Shift",
-          "url": "https://arxiv.org/abs/1904.06019"
         },
         {
           "title": "MAPIE documentation",

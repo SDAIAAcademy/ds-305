@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Recap in one sentence: probabilities repaired, intervals that hold on average and fail for large loans and under shift. Today: the reasons. Every application at Mizan is shown to an officer with three reasons. The model card says they are the causes of risk. By the end of the day participants can say what they are instead.</p></aside>
+  <aside class="notes"><p>Recap in one sentence: probabilities repaired and benchmarked against a scorecard, intervals that hold on average and fail for large loans, and evidence with a shelf life. Today: the reasons. Every application at Mizan is shown to an officer with three reasons. The model card says they are the causes of risk. By the end of the day participants can say what they are instead.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -9,14 +9,14 @@
   <div class="kicker">Review of Day 2</div>
   <h2>Which statement about the loss intervals is supported?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">Split conformal intervals for Amana's loss model cover 91% of holdout defaults, 77% of large loans, and 77% of all defaults after a strong simulated income shift. Which sentence can go in the report?</p>
+    <p class="lead">Amana's loss intervals cover 91% of holdout defaults and 77% of loans above 25,000 SAR. Amana 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence can go in the report?</p>
     <div class="opts">
       <div class="opt" data-why="Reads marginal coverage as a promise for every group">Every loan's interval holds 90% of the time</div>
-      <div class="opt" data-ok>Coverage holds overall, not for large loans or a richer population</div>
+      <div class="opt" data-ok>Coverage holds overall, not for large loans, and says nothing about ranking</div>
       <div class="opt" data-why="Treats under-coverage as a modelling fault; the wrapper, not the model, sets the width">The loss model must be retrained before any of its intervals can be used</div>
-      <div class="opt" data-why="Thinks a fixed width adapts to a new population; the threshold only knows the calib rows">Under a shift the intervals widen to keep 90%</div>
+      <div class="opt" data-why="Reads one measure that held as evidence for the others: ranking decayed while coverage held">Coverage held for two years, so the default model needs no retraining</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The guarantee is marginal and rests on exchangeability; the group table and the stress test show where it stops.</div>
+    <div class="callout tip why"><b>Why.</b> The guarantee is marginal, the group table shows where it stops, and the replay showed that each measure decays on its own.</div>
   </div>
   <aside class="notes"><p>Answer: B. Two minutes.</p></aside>
 </section>
@@ -34,7 +34,7 @@
     <tr><td>Shapley values</td><td>How much did each feature move this one prediction?</td><td>3</td></tr>
   </table>
   <div class="callout warn small mt-s"><b>None of them asks</b> what causes default. All three describe the model, on data that may have features moving together.</div>
-  <aside class="notes"><p>Recap from DS-204 Day 2: built-in split-gain importances say what the trees used in training, not what matters on new data. Today's three methods are model-agnostic or exact, and each fails in its own way with correlated features. Tools are interchangeable: the scikit-learn inspection module, the SHAP library, DALEX; the labs use the course functions and LightGBM's own TreeSHAP.</p></aside>
+  <aside class="notes"><p>Built-in split-gain importances say what the trees used in training, not what matters on new data. Today's three methods are model-agnostic or exact, and each fails in its own way with correlated features. Tools are interchangeable: the scikit-learn inspection module, the SHAP library, DALEX; the labs use the course functions and LightGBM's own TreeSHAP.</p></aside>
 </section>
 
 <section class="slide" data-label="Shuffle" id="permutation-idea" data-lo="LO3">
@@ -98,14 +98,15 @@
   <aside class="notes"><p>Shuffled together, each row keeps a real pair of incomes from another applicant: the information about income level is lost, the overstatement signal is not invented. With features that only share information (no interaction), the opposite happens: each alone looks unimportant because the other covers for it. Either way the single numbers mislead.</p></aside>
 </section>
 
-<section class="slide" data-label="May say" id="what-importance-may-say" data-lo="LO3">
+<section class="slide" data-label="Not a lever" id="what-importance-may-say" data-lo="LO3">
   <div class="kicker">Writing it up</div>
-  <h2>The table supports a statement about the model, never about the world</h2>
+  <h2>Importance is not a causal lever</h2>
   <div class="cols cols-2">
     <div class="card c-green"><h4>Supported</h4><p class="small mb0">Amana's holdout log loss depends most on the two income features, then on term and loan size.</p></div>
-    <div class="card c-coral"><h4>Not supported</h4><p class="small mb0">"Bank inflow matters more than declared income", or "income drives default".</p></div>
+    <div class="card c-coral"><h4>Not supported</h4><p class="small mb0">"Bank inflow matters more than declared income", or "raise inflow and defaults fall".</p></div>
   </div>
-  <aside class="notes"><p>Lab 3.1 step 5. The first unsupported sentence ranks members of a correlated pair; the second is causal. Both appear in real model documentation. The SDAIA AI Ethics Principles ask that AI systems be explainable to those affected: an explanation that ranks the wrong thing is not one.</p></aside>
+  <div class="callout warn small mt-s"><b>The lever test.</b> An applicant parks 5,000 SAR in their account the month before applying. Amana's score falls, because inflow rose. Their ability to repay does not change: the model moved, the risk did not.</div>
+  <aside class="notes"><p>Lab 3.1 step 5. The first unsupported sentence ranks members of a correlated pair; the second is causal. Importance measures what the model loses without a feature on these rows. It says nothing about what happens to defaults if Mizan or an applicant changes that feature: that needs a designed change or a causal argument, and a credit policy built on importance invites gaming. The same holds for a scorecard's points from Day 1. The SDAIA AI Ethics Principles ask that AI systems be explainable to those affected: an explanation that ranks the wrong thing is not one.</p></aside>
 </section>
 
 <section class="slide" id="check-permutation" data-lo="LO3">

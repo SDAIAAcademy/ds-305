@@ -47,7 +47,7 @@
       <li>No assumption on the model, the shape of the errors or the features.</li>
       <li>The guarantee breaks when the population moves: a new product, a new region, a shift in incomes.</li>
     </ul>
-    <div class="callout warn small"><b>What goes wrong.</b> Quoting "90% guaranteed" for applicants who no longer look like the calib rows. Session 4 measures how much is lost.</div>
+    <div class="callout warn small"><b>What goes wrong.</b> Quoting "90% guaranteed" for applicants who no longer look like the calib rows. Session 4 asks how long any of this evidence holds.</div>
   </div>
   <aside class="notes"><p>This is the third row of yesterday's assumption table. Keep the definition informal: if you could not tell which row is the new one by looking at the joint distribution, the rows are exchangeable. Time order breaks it (later rows differ), and so does any selection of who applies.</p><p>Sources: Angelopoulos and Bates, A Gentle Introduction to Conformal Prediction.</p></aside>
 </section>
@@ -336,109 +336,130 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" data-label="Shift" id="when-population-moves" data-lo="LO2 LO4">
-  <div class="kicker">Coverage under shift</div>
-  <h2>When applicants change, the interval does not know</h2>
+<section class="slide" data-label="Shelf life" id="evidence-shelf-life" data-lo="LO4">
+  <div class="kicker">How long the evidence holds</div>
+  <h2>Every number this week was measured on 2023 and 2024; how long will it stay true?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>A conformal threshold is a fact about the <b>calib rows</b>.</li>
-      <li>If next year's applicants earn more, borrow more or come from a new region, the rows are no longer exchangeable.</li>
-      <li>The interval keeps its width and quietly loses coverage.</li>
+      <li>Mizan's loan book also holds <b>Amana 1.0</b>, the version before.</li>
+      <li>Trained on 2019 to mid-2020, calibrated on late 2020, then used for 2021 and 2022. Never retrained.</li>
+      <li>The recipe is in the metadata: rebuild 1.0 on its own months and replay its two years.</li>
     </ul>
-    <div class="card c-coral flat"><h4>At Mizan</h4><p class="small mb0">A planned campaign for salaried applicants with higher incomes. Higher incomes mean larger loans.</p></div>
+    <div class="card c-coral flat"><h4>One known change</h4><p class="small mb0">October 2021: instalments move from cash at the branch to automatic deductions on a fixed date.</p></div>
   </div>
-  <aside class="notes"><p>Covariate shift: the mix of applicants changes, the relation between features and losses does not. It is the gentlest shift, and it still breaks the guarantee where it moves the errors. Day 4 shows a harsher kind, a broken data feed.</p></aside>
+  <aside class="notes"><p>The record is synthetic, like everything in the course, and generated deterministically. Before the change, officers rescheduled cash instalments freely, so past missed payments said a lot about default. After it, a deduction fails when the account is short on the day, so the instalment share of inflow matters more. Incomes also grow slowly, and the base risk drifts up through 2022. Coverage under a shift in who applies belongs to DS-404, which builds on today's conformal intervals; this session is about time.</p></aside>
 </section>
 
-<section class="slide" data-label="Simulate" id="simulating-a-shift" data-lo="LO2">
-  <div class="kicker">A shift you control</div>
-  <h2>Tilt the holdout towards higher incomes and measure what is lost</h2>
-  <div class="cols cols-2">
-    <pre class="code" data-file="Lab 2.4 · step 1"><code class="language-python">z = standardise(log(declared_income))
-w = exp(strength * z)
-shifted = hold.iloc[rng.choice(n, n, p=w / w.sum())]</code></pre>
-    <ul class="bullets small">
-      <li>Strength 0: the holdout as it is.</li>
-      <li>Strength 1: median declared income of defaulters from 9,400 to 16,100 riyals.</li>
-      <li>The truth of every resampled row is known, so coverage can be measured exactly.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>Simulation by reweighting is the validator's stress test: no new data needed, and the shift is chosen to match a plausible business change. Name the business change in the report, so the stress has a meaning.</p></aside>
-</section>
-
-<section class="slide" data-label="Coverage lost" id="coverage-lost-under-shift" data-lo="LO2">
-  <div class="kicker">Lab 2.4</div>
-  <h2>A strong income shift costs the loss intervals 14 points; the grade sets lose 1</h2>
-  <table class="t">
-    <tr><th>Shift strength</th><th class="num">Loss interval coverage</th><th class="num">Large-loan share</th><th class="num">Grade set coverage</th></tr>
-    <tr><td>0 (holdout)</td><td class="num">91.0%</td><td class="num">38.5%</td><td class="num">89.2%</td></tr>
-    <tr><td>0.5</td><td class="num">88.4%</td><td class="num">47.5%</td><td class="num">89.3%</td></tr>
-    <tr><td>1.0</td><td class="num">83.2%</td><td class="num">58.1%</td><td class="num">88.7%</td></tr>
-    <tr class="hl"><td>1.5</td><td class="num">77.1%</td><td class="num">69.4%</td><td class="num">88.0%</td></tr>
-  </table>
-  <p class="small mt-s">The loss intervals' mean width moves by less than 5% across the four rows.</p>
-  <aside class="notes"><p>From the Lab 2.4 solution run. Why the difference: the loss errors grow with loan size, which grows with income; the grade model's errors do not depend much on income. A shift breaks a guarantee only where it moves the errors. Within large loans at strength 1, coverage is 71.1%, below the 76.7% of the unshifted holdout: richer borrowers take the largest loans.</p></aside>
-</section>
-
-<section class="slide" data-label="Restoring" id="weighted-conformal" data-lo="LO2">
-  <div class="kicker">When the shift is known</div>
-  <h2>Weighting the calib scores by the shift restores the coverage</h2>
-  <div class="cols cols-2">
-    <div class="stack">
-      <div class="stat"><div class="big">83.2%</div><div class="lbl">plain split conformal at strength 1</div></div>
-      <div class="stat"><div class="big">93.6%</div><div class="lbl">weighted conformal with the true weights</div></div>
-    </div>
-    <ul class="bullets small">
-      <li>Each calib score counts as much as its row is more likely after the shift.</li>
-      <li>Needs the weights: in a simulation you know them; with real applicants you estimate them.</li>
-      <li>The guarantee then rests on that estimate.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The stretch of Lab 2.4. Weighted conformal prediction is from Tibshirani, Barber, Candes and Ramdas. Present it as an option for the developers when a planned change is known in advance, not as the validator's default.</p><p>Sources: Tibshirani and others, Conformal Prediction Under Covariate Shift.</p></aside>
-</section>
-
-<section class="slide" data-label="Monitoring" id="monitoring-rule" data-lo="LO2 LO4">
-  <div class="kicker">From a stress test to a condition</div>
-  <h2>The result becomes a monitoring rule with a trigger and an action</h2>
+<section class="slide" data-label="Decay" id="decay-by-quarter" data-lo="LO4 LO2">
+  <div class="kicker">Lab 2.4 · step 1</div>
+  <h2>The ranking fell in the quarter of the change, the level slid, the intervals held</h2>
   <table class="t small">
-    <tr><th>Watch</th><td>Monthly: the share of new loans above 25,000 riyals and the median declared income</td></tr>
-    <tr><th>Trigger</th><td>Large-loan share above 48% (holdout: 38%)</td></tr>
-    <tr><th>Action</th><td>Recompute the per-band thresholds on recent defaults, or stop quoting the 90%</td></tr>
+    <tr><th>Amana 1.0, quarter</th><th class="num">AUC</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">Loss interval coverage</th></tr>
+    <tr><td>2021 Q1 (age 6 to 8 months)</td><td class="num">0.764</td><td class="num">8.8%</td><td class="num">8.4%</td><td class="num">89.7%</td></tr>
+    <tr><td>2021 Q3</td><td class="num">0.757</td><td class="num">9.0%</td><td class="num">10.1%</td><td class="num">89.4%</td></tr>
+    <tr class="hl"><td>2021 Q4 (the change)</td><td class="num">0.704</td><td class="num">8.7%</td><td class="num">9.5%</td><td class="num">92.0%</td></tr>
+    <tr><td>2022 Q2</td><td class="num">0.691</td><td class="num">8.7%</td><td class="num">10.0%</td><td class="num">89.2%</td></tr>
+    <tr><td>2022 Q4</td><td class="num">0.684</td><td class="num">8.9%</td><td class="num">10.6%</td><td class="num">87.7%</td></tr>
   </table>
-  <div class="callout warn small mt-s"><b>What goes wrong.</b> Monitoring coverage itself: losses are known only months after a default. Watch the inputs that predict the loss of coverage.</div>
-  <aside class="notes"><p>Lab 2.4 step 5. The trigger is set where the simulation showed coverage falling below 88%. Point out the delay: a loan defaults within 12 months and its loss is known later still. Input monitoring is the early warning; outcome monitoring confirms.</p></aside>
+  <p class="small mt-s">Three measures, three promises: ranking, level, interval. One staying green says nothing about the others.</p>
+  <aside class="notes"><p>From the Lab 2.4 solution run; the lab prints all eight quarters. AUC at validation, on 1.0's own calib rows: 0.773. The level is calibration in the large: mean predicted against observed default rate. The loss intervals held near 90% because the change moved who defaults, not what a default costs. Ask: which of the three would the developers' usual dashboard have shown?</p></aside>
 </section>
 
-<section class="slide" id="check-shift" data-lo="LO2">
-  <div class="kicker">Checkpoint</div>
-  <h2>Why did the grade sets survive the shift that broke the loss intervals?</h2>
-  <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">Under the same income shift, loss interval coverage falls from 91% to 77% while grade set coverage falls from 89% to 88%. Which explanation is right?</p>
-    <div class="opts">
-      <div class="opt" data-why="Assumes set methods have a stronger guarantee; both rest on exchangeability">Prediction sets keep their guarantee under shift; intervals for amounts do not</div>
-      <div class="opt" data-why="Confuses sample size with robustness; both were judged on large samples">The grade model was calibrated on more rows</div>
-      <div class="opt" data-ok>Loss errors grow with income through loan size; grade errors barely do</div>
-      <div class="opt" data-why="Assumes the shift changed the outcome; it only changed who applies">Richer applicants default less, so the sets are easier</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> A covariate shift breaks coverage where it moves the distribution of the errors. Loss errors depend on loan size, which rises with income.</div>
+<section class="slide" data-label="Repair or rebuild" id="recalibrate-or-retrain" data-lo="LO4">
+  <div class="kicker">Lab 2.4 · step 2</div>
+  <h2>Recalibration fixes the level; only a new model fixes the ranking</h2>
+  <table class="t">
+    <tr><th>Scored on all of 2022</th><th class="num">AUC</th><th class="num">Mean predicted</th></tr>
+    <tr><td>Amana 1.0 as validated</td><td class="num">0.692</td><td class="num">8.8%</td></tr>
+    <tr><td>Platt map refitted on 2021 Q4</td><td class="num">0.692</td><td class="num">9.5%</td></tr>
+    <tr><td>Retrained on the 12 months of 2021</td><td class="num">0.710</td><td class="num">·</td></tr>
+    <tr class="hl"><td>Retrained on October to December 2021</td><td class="num">0.727</td><td class="num">·</td></tr>
+  </table>
+  <p class="small mt-s">Observed default rate in 2022: 10.2%. Recalibration is cheap and leaves no new model to validate.</p>
+  <aside class="notes"><p>A map is monotone, so it cannot reorder applicants: exactly Day 1's limit, now over time. The twelve-month retrain mixes nine months of the old world with three of the new; three months after the change, with 4,500 applications, rank better. After a known change, train on rows after it. The level also keeps drifting, so even the refitted map falls behind by the end of 2022.</p></aside>
+</section>
+
+<section class="slide" data-label="Replay" id="replay-cadences" data-lo="LO4">
+  <div class="kicker">Lab 2.4 · step 3</div>
+  <h2>Replaying four schedules: retraining more often lowers the losses</h2>
+  <table class="t">
+    <tr><th>Schedule, 2021 to 2022</th><th class="num">Retrains</th><th class="num">Mean monthly AUC</th><th class="num">Losses on approved loans (SAR)</th></tr>
+    <tr><td>Never</td><td class="num">0</td><td class="num">0.718</td><td class="num">22,292,400</td></tr>
+    <tr><td>Yearly</td><td class="num">1</td><td class="num">0.727</td><td class="num">22,092,010</td></tr>
+    <tr><td>Half-yearly</td><td class="num">3</td><td class="num">0.734</td><td class="num">21,271,130</td></tr>
+    <tr><td>Quarterly</td><td class="num">7</td><td class="num">0.734</td><td class="num">20,941,770</td></tr>
+  </table>
+  <p class="small mt-s">Each month the model in use approves the 80% it ranks safest. Outcomes are assumed known at once: this flatters retraining.</p>
+  <aside class="notes"><p>Each retrain uses the developers' recipe on the previous twelve months. Losses are the riyals lost on approved loans that defaulted. The replay is one path through history: Lab 2.4 resamples the months to put an interval on each saving. Quarterly against never: 1.35 million SAR saved, interval about 0.82 to 1.94 million; half-yearly 1.02 million, about 0.32 to 1.75 million; yearly 0.20 million, and its interval contains zero.</p></aside>
+</section>
+
+<section class="slide" data-label="Cost" id="cadence-by-cost" data-lo="LO4">
+  <div class="kicker">Lab 2.4 · step 4</div>
+  <h2>At 150,000 SAR a cycle, half-yearly has the lowest expected cost</h2>
+  <table class="t">
+    <tr><th>Schedule</th><th class="num">Losses (SAR)</th><th class="num">Cycles × 150,000</th><th class="num">Total (SAR)</th></tr>
+    <tr><td>Never</td><td class="num">22,292,400</td><td class="num">0</td><td class="num">22,292,400</td></tr>
+    <tr><td>Yearly</td><td class="num">22,092,010</td><td class="num">150,000</td><td class="num">22,242,010</td></tr>
+    <tr class="hl"><td>Half-yearly</td><td class="num">21,271,130</td><td class="num">450,000</td><td class="num">21,721,130</td></tr>
+    <tr><td>Quarterly</td><td class="num">20,941,770</td><td class="num">1,050,000</td><td class="num">21,991,770</td></tr>
+  </table>
+  <p class="small mt-s">Four more cycles save 329,360 SAR: quarterly pays only below about 82,000 SAR a cycle.</p>
+  <aside class="notes"><p>A cycle is the developers' retraining time plus an independent validation, about six weeks for a boosted model like Amana. The break-even is the extra saving divided by the extra cycles. The cadence is a cost decision with an assumption under it; the report states the cost per cycle it used and who agreed it.</p></aside>
+</section>
+
+<section class="slide" data-label="Limits" id="validation-time-limits" data-lo="LO4">
+  <div class="kicker">What bounds the cadence</div>
+  <h2>A model that takes longer to validate cannot be retrained as often</h2>
+  <div class="cols cols-2">
+    <div class="card c-amber"><h4>Validation time</h4><p class="small mb0">Six weeks per boosted model: a quarterly cycle keeps one in validation half the time. Day 1's scorecard validates faster, so its break-even is easier to reach.</p></div>
+    <div class="card c-coral"><h4>Outcome delay</h4><p class="small mb0">With outcomes six months late, every retrain learns the old world. No schedule then saves more than its cycles cost.</p></div>
   </div>
-  <aside class="notes"><p>Answer: C.</p></aside>
+  <aside class="notes"><p>The stretch of Lab 2.4 replays with a six-month delay: yearly loses 491,070 SAR against never, half-yearly saves 49,370 and quarterly 222,480, all less than their cycle costs. This is why the trigger after a known change is the change itself: revalidate on the first matured months after it and rebuild on rows after it, rather than wait for the calendar.</p></aside>
+</section>
+
+<section class="slide" data-label="The rule" id="trigger-and-action" data-lo="LO4">
+  <div class="kicker">Lab 2.4 · step 5</div>
+  <h2>A monitoring rule names its trigger and its action</h2>
+  <table class="t small">
+    <tr><th>Trigger</th><th>Action</th></tr>
+    <tr><td>Any change to products, collections or data feeds</td><td>Revalidate on the first matured months after it</td></tr>
+    <tr><td>Matured-quarter AUC more than 0.03 below the validation AUC</td><td>Retrain, on rows after any change, and validate before use</td></tr>
+    <tr><td>Predicted rate outside the observed rate's 95% interval</td><td>Refit the map on the latest matured quarter</td></tr>
+    <tr><td>None of these, six months since the last cycle</td><td>The scheduled half-yearly retrain</td></tr>
+  </table>
+  <aside class="notes"><p>Applied to 1.0's record, the rule says recalibrate in 2021 Q3, revalidate in 2021 Q4 and retrain from 2022 Q1. The first row would have fired before a single loan matured: Mizan decided the collections change itself. Monitoring inputs for unit errors is Day 4.</p></aside>
+</section>
+
+<section class="slide" id="check-cadence" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which cadence has the lowest expected cost?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">A replay of two years shows quarterly retraining (8 cycles) saving 1,200,000 SAR in losses against never retraining, and half-yearly (4 cycles) saving 900,000 SAR. One retrain and validation costs 60,000 SAR. Which do you recommend?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Quarterly: it saves 720,000 SAR net, against 660,000</div>
+      <div class="opt" data-why="Counts cycles as a cost to minimise for its own sake: the extra 300,000 saved exceeds the extra 240,000 spent">Half-yearly, because it needs half as many cycles</div>
+      <div class="opt" data-why="Compares gross savings and ignores what the cycles cost">Quarterly, because it saves 300,000 SAR more in losses</div>
+      <div class="opt" data-why="Treats every retrain as risk: never retraining forgoes savings larger than the cycle costs">Never, because each retrain adds a model to validate</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Net saving is saving minus cycles times cost: 1,200,000 − 480,000 = 720,000 against 900,000 − 240,000 = 660,000.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Option C reaches the right cadence for the wrong reason; ask the room what would change if a cycle cost 90,000 SAR (then half-yearly wins: 540,000 against 480,000).</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes"><p>Expected: loss coverage 91.0, 88.4, 83.2, 77.1% at strengths 0, 0.5, 1, 1.5; grade set coverage 89.2, 89.3, 88.7, 88.0%; weighted conformal at strength 1: 93.6%. Common problem: recomputing the threshold on the shifted sample, which hides the loss. The threshold stays the one from the calib rows.</p></aside>
+  <aside class="notes"><p>Expected: AUC by quarter 0.764, 0.753, 0.757, 0.704, 0.698, 0.691, 0.695, 0.684; coverage between 87.7% and 92.0%; 2022 AUC 0.692 as validated and after the refitted map, 0.710 retrained on 2021, 0.727 on the last three months of 2021; totals at 150,000 SAR a cycle as on the slide; rule actions: none, none, recalibrate, revalidate, then retrain. Rebuilding 1.0 and the replays take a minute or two. Common problem: refitting the map on 2022 rows, which uses outcomes not yet known on the first day of 2022.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->
 <section class="slide" data-label="Wrap-up" id="wrap-up">
   <div class="kicker">Day 2 · three things to keep</div>
-  <h2>What today showed about Amana's intervals and sets</h2>
+  <h2>What today showed about Amana's intervals and their shelf life</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal"><h4>The guarantee is marginal</h4><p class="small mb0">91% overall; 77% for large loans; defaulters' grade covered 45% of the time.</p></div>
     <div class="card c-cyan"><h4>Groups need their own threshold</h4><p class="small mb0">Per-band thresholds restore 91% for large loans, at 1.6 times the width.</p></div>
-    <div class="card c-coral"><h4>Shift breaks it silently</h4><p class="small mb0">A strong income shift: 77% coverage, same width. Watch the loan mix.</p></div>
+    <div class="card c-coral"><h4>Evidence has a shelf life</h4><p class="small mb0">Amana 1.0 lost 0.05 of AUC in one quarter. Retrain half-yearly; revalidate on any change.</p></div>
   </div>
-  <aside class="notes"><p>Each participant writes the coverage table of the report: target against achieved, with widths and set sizes, overall, by group and under shift. That is the evidence of outcome LO2.</p></aside>
+  <aside class="notes"><p>Each participant writes the coverage table of the report: target against achieved, with widths and set sizes, overall, by group and by quarter, and a costed cadence with its trigger. That is the evidence of outcomes LO2 and LO4.</p></aside>
 </section>
 
 <section class="slide dark" data-label="Next" id="next">
