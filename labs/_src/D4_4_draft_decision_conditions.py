@@ -94,7 +94,7 @@ def draft_decision() -> dict:
             {"id": "C4", "answers": ["F8", "F9"], "owner": "credit analytics",
              "text": "Officers see one grouped income reason and only reasons stable over five refits; wallet months is not added."},
             {"id": "C5", "answers": ["F11", "F5", "F7"], "owner": "model risk",
-             "text": "Monthly monitoring with a named owner: input ranges, the large-loan share, and calibration by region and age band on matured loans; a breach two months running returns the model to validation."},
+             "text": "Monthly monitoring with a named owner: input ranges, the large-loan share, and calibration by region and age band on matured loans; a breach two months running returns the model to validation, and any change to products, collections or data feeds triggers revalidation."},
         ],
         "human_review": "Officers review every application in the Northern region, aged 18 to 24, or with all three grades in its 90% set.",
         "review_date": "in six months, or at the first monitoring breach",
