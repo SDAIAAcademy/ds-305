@@ -49,22 +49,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Six claims, three verdicts | [`D1_1_mark_six_model.ipynb`](labs/D1_1_mark_six_model.ipynb) |
-| 1.2 | Day 1 · Session 2 | Scores and a reliability diagram | [`D1_2_compute_brier_score.ipynb`](labs/D1_2_compute_brier_score.ipynb) |
-| 1.3 | Day 1 · Session 3 | Platt and isotonic on held-out rows | [`D1_3_recalibrate_two_methods.ipynb`](labs/D1_3_recalibrate_two_methods.ipynb) |
-| 1.4 | Day 1 · Session 4 | Calibration by region and age band | [`D1_4_break_calibration_down.ipynb`](labs/D1_4_break_calibration_down.ipynb) |
-| 2.1 | Day 2 · Session 1 | Loss intervals with 90% coverage | [`D2_1_wrap_loss_regression.ipynb`](labs/D2_1_wrap_loss_regression.ipynb) |
-| 2.2 | Day 2 · Session 2 | Sets for three risk grades | [`D2_2_build_prediction_sets.ipynb`](labs/D2_2_build_prediction_sets.ipynb) |
-| 2.3 | Day 2 · Session 3 | Coverage by group, then per group | [`D2_3_measure_subgroup_coverage.ipynb`](labs/D2_3_measure_subgroup_coverage.ipynb) |
-| 2.4 | Day 2 · Session 4 | An income shift, measured | [`D2_4_simulate_income_shift.ipynb`](labs/D2_4_simulate_income_shift.ipynb) |
-| 3.1 | Day 3 · Session 1 | Importance and its spread | [`D3_1_compute_permutation_importance.ipynb`](labs/D3_1_compute_permutation_importance.ipynb) |
-| 3.2 | Day 3 · Session 2 | Partial dependence against local effects | [`D3_2_show_where_partial.ipynb`](labs/D3_2_show_where_partial.ipynb) |
-| 3.3 | Day 3 · Session 3 | Ten applicants, five refits | [`D3_3_explain_ten_applicants.ipynb`](labs/D3_3_explain_ten_applicants.ipynb) |
-| 3.4 | Day 3 · Session 4 | A proxy takes the credit | [`D3_4_show_how_correlated.ipynb`](labs/D3_4_show_how_correlated.ipynb) |
-| 4.1 | Day 4 · Session 1 | Gaps by group, tagged | [`D4_1_tabulate_calibration_coverage.ipynb`](labs/D4_1_tabulate_calibration_coverage.ipynb) |
-| 4.2 | Day 4 · Session 2 | The cause of the decline | [`D4_2_find_seeded_cause.ipynb`](labs/D4_2_find_seeded_cause.ipynb) |
-| 4.3 | Day 4 · Session 3 | The package against a checklist | [`D4_3_score_model_package.ipynb`](labs/D4_3_score_model_package.ipynb) |
-| 4.4 | Day 4 · Session 4 | The decision and the capstone choice | [`D4_4_draft_decision_conditions.ipynb`](labs/D4_4_draft_decision_conditions.ipynb) |
+| 1.1 | Day 1 · Session 1 | Six claims, three verdicts | [`D1_1_mark_six_model.ipynb`](labs/D1_1_mark_six_model.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_1_mark_six_model.ipynb) |
+| 1.2 | Day 1 · Session 2 | Scores and a reliability diagram | [`D1_2_compute_brier_score.ipynb`](labs/D1_2_compute_brier_score.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb) |
+| 1.3 | Day 1 · Session 3 | Platt and isotonic on held-out rows | [`D1_3_recalibrate_two_methods.ipynb`](labs/D1_3_recalibrate_two_methods.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_3_recalibrate_two_methods.ipynb) |
+| 1.4 | Day 1 · Session 4 | Calibration by region and age band | [`D1_4_break_calibration_down.ipynb`](labs/D1_4_break_calibration_down.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_4_break_calibration_down.ipynb) |
+| 2.1 | Day 2 · Session 1 | Loss intervals with 90% coverage | [`D2_1_wrap_loss_regression.ipynb`](labs/D2_1_wrap_loss_regression.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_1_wrap_loss_regression.ipynb) |
+| 2.2 | Day 2 · Session 2 | Sets for three risk grades | [`D2_2_build_prediction_sets.ipynb`](labs/D2_2_build_prediction_sets.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_2_build_prediction_sets.ipynb) |
+| 2.3 | Day 2 · Session 3 | Coverage by group, then per group | [`D2_3_measure_subgroup_coverage.ipynb`](labs/D2_3_measure_subgroup_coverage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_3_measure_subgroup_coverage.ipynb) |
+| 2.4 | Day 2 · Session 4 | An income shift, measured | [`D2_4_simulate_income_shift.ipynb`](labs/D2_4_simulate_income_shift.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_simulate_income_shift.ipynb) |
+| 3.1 | Day 3 · Session 1 | Importance and its spread | [`D3_1_compute_permutation_importance.ipynb`](labs/D3_1_compute_permutation_importance.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_1_compute_permutation_importance.ipynb) |
+| 3.2 | Day 3 · Session 2 | Partial dependence against local effects | [`D3_2_show_where_partial.ipynb`](labs/D3_2_show_where_partial.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_2_show_where_partial.ipynb) |
+| 3.3 | Day 3 · Session 3 | Ten applicants, five refits | [`D3_3_explain_ten_applicants.ipynb`](labs/D3_3_explain_ten_applicants.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_3_explain_ten_applicants.ipynb) |
+| 3.4 | Day 3 · Session 4 | A proxy takes the credit | [`D3_4_show_how_correlated.ipynb`](labs/D3_4_show_how_correlated.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_4_show_how_correlated.ipynb) |
+| 4.1 | Day 4 · Session 1 | Gaps by group, tagged | [`D4_1_tabulate_calibration_coverage.ipynb`](labs/D4_1_tabulate_calibration_coverage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_1_tabulate_calibration_coverage.ipynb) |
+| 4.2 | Day 4 · Session 2 | The cause of the decline | [`D4_2_find_seeded_cause.ipynb`](labs/D4_2_find_seeded_cause.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_2_find_seeded_cause.ipynb) |
+| 4.3 | Day 4 · Session 3 | The package against a checklist | [`D4_3_score_model_package.ipynb`](labs/D4_3_score_model_package.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_3_score_model_package.ipynb) |
+| 4.4 | Day 4 · Session 4 | The decision and the capstone choice | [`D4_4_draft_decision_conditions.ipynb`](labs/D4_4_draft_decision_conditions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_4_draft_decision_conditions.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
