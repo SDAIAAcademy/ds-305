@@ -270,20 +270,20 @@
     {
       "id": "d1-reasons-required",
       "type": "single",
-      "prompt": "A consumer lender must give every declined applicant the main reasons, in Arabic or English. Its developers propose a boosted model with Shapley-value reasons. The validator builds a five-characteristic points scorecard on the calib rows as a benchmark. On the same 12,000 holdout rows:\nboosted model: area under the curve (AUC) 0.792, Brier score 0.071;\nscorecard: AUC 0.781, Brier score 0.072;\npaired bootstrap 95% interval for the AUC difference (boosted minus scorecard): +0.004 to +0.018.\nThe developers write that the scorecard 'loses nothing that matters'. What should the validator write?",
+      "prompt": "A consumer lender must give every declined applicant the main reasons, in Arabic or English. Its developers propose a boosted model with Shapley-value reasons; the validator builds a five-characteristic points scorecard on the calib rows as a benchmark. On the same 12,000 holdout rows:\nboosted model: area under the curve (AUC) 0.792, Brier score 0.071;\nscorecard: AUC 0.781, Brier score 0.072;\npaired 95% interval, AUC difference (boosted minus scorecard): +0.004 to +0.018;\npaired 95% interval, Brier difference (scorecard minus boosted): -0.0004 to +0.0023.\nThe lead of the branch credit officers, who must explain declines, writes that the scorecard 'loses nothing that matters'. What should the validator write?",
       "options": [
-        "The claim is unsupported: the 0.011 gap lies outside noise, so the choice trades it against exact reasons",
-        "The claim is supported, because the two Brier scores differ by only 0.001",
-        "Choose the boosted model: an interval above zero settles the choice whatever reasons are required",
+        "Unsupported: the Brier scores tie within noise, but the 0.011 AUC gap does not",
+        "Supported, because exact reasons outweigh any gap in ranking for declined applicants",
+        "Choose the boosted model: an AUC interval above zero settles the choice whatever reasons are required",
         "Compare the two models' separate AUC intervals; if they overlap, there is no difference"
       ],
       "correct": [
         0
       ],
-      "explanation": "The paired interval excludes zero, so the boosted model ranks better by about 0.792 - 0.781 = 0.011 on these rows, and the developers' claim is not supported. Whether that gain is worth reasons estimated after the fact, instead of reasons that are the model, is the owners' decision; the report states both.",
+      "explanation": "Both intervals are paired, on the same rows. The Brier interval contains zero, so calibration ties; the AUC interval excludes zero, so the boosted model ranks better by about 0.792 - 0.781 = 0.011, and 'loses nothing' is not supported. Whether that gain is worth reasons estimated after the fact is the owners' decision; the report states both.",
       "misconceptions": [
         "",
-        "Reads one measure and ignores the ranking gap that the paired interval supports",
+        "Mixes up the claim with the decision: exact reasons may still win, but the scorecard does lose ranking",
         "Treats a real but small gain as the decision; the reasons requirement and the size of the gain still matter",
         "Separate intervals ignore that both models were scored on the same rows; the paired interval answers the question"
       ],
@@ -772,7 +772,7 @@
     {
       "id": "d2-recal-or-retrain",
       "type": "single",
-      "prompt": "A validator compares repairs for a default model a year after a known collections change, scoring all rows of the following year:\nas validated: AUC 0.69, mean predicted 8.8%;\nmap refitted on the latest matured quarter: AUC 0.69, mean predicted 9.5%;\nretrained on the last 12 months: AUC 0.71;\nretrained on the 3 months since the change: AUC 0.73.\nThe observed default rate is 10.2%, and AUC is the area under the curve. Which recommendation does the table support best?",
+      "prompt": "Three months after a known collections change, a validator compares repairs for a default model, scoring each on all rows of the following year:\nas validated: AUC 0.69, mean predicted 8.8%;\nmap refitted on the three months since the change: AUC 0.69, mean predicted 9.5%;\nretrained on the last 12 months: AUC 0.71;\nretrained on the 3 months since the change: AUC 0.73.\nThe observed default rate is 10.2%, and AUC is the area under the curve. Which recommendation does the table support best?",
       "options": [
         "Refit the map only, since it moves the mean prediction 0.7 points towards the observed rate",
         "Retrain on the last 12 months, since more rows always give the better model",
@@ -1158,7 +1158,7 @@
       "type": "multi",
       "prompt": "Developers propose adding 'months since first mobile-wallet payment' to a credit model. The validator's evidence reads:\ngain in area under the curve on the holdout: 0.003, paired interval -0.002 to +0.008;\ncorrelation with age band: -0.47;\nshare of applicants for whom it is a top-three reason: 22% under 25, 49% over 55;\nsource: the applicant's own wallet statements, collected with consent.\nWhich two findings show the feature acting as a proxy for age? (Choose TWO.)",
       "options": [
-        "Its strong correlation with age band, at -0.47",
+        "Its moderate correlation with age band, at -0.47",
         "The gain in area under the curve, whose interval includes zero",
         "Its share as a reason more than doubles from the youngest to the oldest applicants",
         "Its source, the applicant's own wallet statements, collected with consent"
@@ -1657,10 +1657,10 @@
       "type": "single",
       "prompt": "A validation finds that a lender's credit model has no retraining cadence and no change trigger. Its predecessor, never retrained, lost 0.05 of AUC (area under the curve) within one quarter of a change in collections. The validator's replay shows half-yearly retraining has the lowest expected cost at 150,000 SAR a cycle. The approval committee decides next week. Which draft condition could an auditor check a year from now?",
       "options": [
-        "Credit analytics retrains half-yearly; model risk revalidates within a quarter of any product, collections or feed change",
-        "The model is monitored closely and retrained whenever its performance looks weaker than expected",
-        "The developers retrain quarterly, because quarterly retraining had the lowest losses in the replay",
-        "Retraining waits until two full years of outcomes exist after the next change"
+        "Credit analytics retrains half-yearly; model risk revalidates within a quarter of any product or collections change",
+        "Credit analytics monitors the model closely every month and retrains it whenever its performance looks weaker than expected",
+        "Credit analytics retrains quarterly, the lowest-loss schedule in the replay, and model risk validates every cycle",
+        "Model risk revalidates once two full years of matured outcomes follow the next product or collections change"
       ],
       "correct": [
         0
@@ -1668,7 +1668,7 @@
       "explanation": "An auditable condition names the cadence, the trigger and the owner, so a year later anyone can check the dates. 'Closely' and 'looks weaker' cannot be checked, quarterly ignores the cost per cycle, and waiting two years repeats the predecessor's loss.",
       "misconceptions": [
         "",
-        "Has no measure, threshold or owner, so nobody can show it was or was not met",
+        "Names an owner but no measure or threshold, so nobody can show it was or was not met",
         "Chooses on losses alone and ignores what each cycle costs",
         "Repeats the predecessor's mistake: two years of decisions on a decayed model"
       ],
