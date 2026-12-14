@@ -69,7 +69,12 @@ _cache: dict = {}
 
 
 def load(part: str = "holdout") -> pd.DataFrame:
-    """'train', 'calib', 'holdout' (rows of applications.csv), 'all', or 'later' (the 2025 batch)."""
+    """'train', 'calib', 'holdout' (rows of applications.csv), 'all', 'later' (the 2025 batch) or
+    'history' (Amana 1.0's record, 2019 to 2022)."""
+    if part == "history":
+        if "history" not in _cache:
+            _cache["history"] = pd.read_csv(DATA / "history.csv")
+        return _cache["history"].copy()
     if part == "later":
         if "later" not in _cache:
             _cache["later"] = pd.read_csv(DATA / "later_batch.csv")
@@ -187,6 +192,105 @@ def recalibrated(df: pd.DataFrame) -> np.ndarray:
     return _cache["platt"](p_default(df))
 
 
+# ------------------------------------------------------------------ Day 1: a points scorecard
+SCORECARD_BINS = {
+    "instalment_share": ([0, 0.20, 0.35, np.inf], ["below 20%", "20% to 35%", "35% or more"]),
+    "declared_to_inflow": ([0, 1.3, np.inf], ["up to 1.3", "above 1.3"]),
+    "prior_missed": ([-1, 0, np.inf], ["none", "one or more"]),
+    "years_in_business": ([-1, 2, 8, np.inf], ["0 to 2", "3 to 8", "9 or more"]),
+}
+
+
+def characteristics(df: pd.DataFrame) -> pd.DataFrame:
+    """The four characteristics of the course scorecard, from the package's own features."""
+    return pd.DataFrame({
+        "instalment_share": df.loan_amount / df.term_months / df.bank_inflow,   # monthly instalment over inflow
+        "declared_to_inflow": df.declared_income / df.bank_inflow,
+        "prior_missed": df.prior_missed,
+        "years_in_business": df.years_in_business,
+    }, index=df.index)
+
+
+def attributes(df: pd.DataFrame) -> pd.DataFrame:
+    """Each applicant's attribute (bin label) for each characteristic."""
+    c = characteristics(df)
+    return pd.DataFrame({k: pd.cut(c[k], edges, labels=labels).astype(str)
+                         for k, (edges, labels) in SCORECARD_BINS.items()}, index=df.index)
+
+
+def fit_scorecard(df: pd.DataFrame) -> pd.DataFrame:
+    """Logistic regression of default on the attributes (one indicator per attribute, the first bin of each
+    characteristic as reference). Returns one row per attribute: characteristic, attribute, beta (log-odds
+    of default against the reference), with the intercept as the row ('intercept', '')."""
+    from sklearn.linear_model import LogisticRegression
+    a = attributes(df)
+    cols, rows = [], []
+    for k, (_, labels) in SCORECARD_BINS.items():
+        for lab in labels[1:]:
+            cols.append((k, lab))
+    Xd = np.column_stack([(a[k] == lab).to_numpy(float) for k, lab in cols])
+    lr = LogisticRegression(C=1e6, max_iter=2000).fit(Xd, df["default"].to_numpy())
+    beta = dict(zip(cols, lr.coef_[0]))
+    for k, (_, labels) in SCORECARD_BINS.items():
+        for lab in labels:
+            rows.append({"characteristic": k, "attribute": lab, "beta": float(beta.get((k, lab), 0.0))})
+    rows.append({"characteristic": "intercept", "attribute": "", "beta": float(lr.intercept_[0])})
+    return pd.DataFrame(rows)
+
+
+def points_table(fit: pd.DataFrame, pdo: float = 20, base_score: float = 600, base_odds: float = 50) -> tuple[pd.DataFrame, float]:
+    """Points per attribute: the riskiest attribute of each characteristic gets 0, safer ones more.
+    pdo points double the odds of repaying; base_score is the score at base_odds (repaid : defaulted).
+    Returns the table and the constant that is added to every applicant's points."""
+    factor = pdo / np.log(2)
+    offset = base_score - factor * np.log(base_odds)
+    t = fit[fit.characteristic != "intercept"].copy()
+    worst = t.groupby("characteristic").beta.transform("max")
+    t["points"] = (factor * (worst - t.beta)).round().astype(int)
+    alpha = float(fit.loc[fit.characteristic == "intercept", "beta"].iloc[0])
+    constant = offset - factor * (alpha + t.groupby("characteristic").beta.max().sum())
+    return t.reset_index(drop=True), float(constant)
+
+
+def scorecard_points(df: pd.DataFrame, table: pd.DataFrame) -> pd.DataFrame:
+    """Each applicant's points for each characteristic."""
+    a = attributes(df)
+    look = {(r.characteristic, r.attribute): r.points for r in table.itertuples()}
+    return pd.DataFrame({k: [look[(k, v)] for v in a[k]] for k in SCORECARD_BINS}, index=df.index)
+
+
+def score_to_p(score, pdo: float = 20, base_score: float = 600, base_odds: float = 50):
+    """The probability of default that a score stands for."""
+    factor = pdo / np.log(2)
+    offset = base_score - factor * np.log(base_odds)
+    odds_good = np.exp((np.asarray(score, float) - offset) / factor)
+    return 1 / (1 + odds_good)
+
+
+def reasons(df: pd.DataFrame, table: pd.DataFrame, k: int = 2) -> list[list[str]]:
+    """The k characteristics where the applicant lost most points against the best attribute."""
+    pts = scorecard_points(df, table)
+    best = table.groupby("characteristic").points.max()
+    lost = best[pts.columns].to_numpy() - pts.to_numpy()
+    out = []
+    for row in lost:
+        order = [i for i in np.argsort(-row, kind="stable") if row[i] > 0][:k]
+        out.append([pts.columns[i] for i in order])
+    return out
+
+
+def paired_auc_difference(y, p_a, p_b, n_boot: int = 1000, seed: int = SEED) -> tuple[float, float, float]:
+    """AUC(a) - AUC(b) on the same rows, with a 95% interval from resampling the rows in pairs."""
+    y, p_a, p_b = np.asarray(y), np.asarray(p_a), np.asarray(p_b)
+    rng = np.random.default_rng(seed)
+    d = []
+    for _ in range(n_boot):
+        i = rng.integers(0, len(y), len(y))
+        d.append(auc(y[i], p_a[i]) - auc(y[i], p_b[i]))
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    return auc(y, p_a) - auc(y, p_b), float(lo), float(hi)
+
+
 def wilson(k, n, z: float = 1.96):
     """95% Wilson interval of a proportion k/n."""
     k, n = np.asarray(k, float), np.asarray(n, float)
@@ -288,17 +392,77 @@ def coverage_by(df: pd.DataFrame, covered, col: str, extra: dict | None = None) 
     return d.groupby(col).agg(**agg).round(3)
 
 
-def income_shift_weights(df: pd.DataFrame, strength: float = 1.0) -> np.ndarray:
-    """Weights that tilt a sample towards higher declared income (a simulated shift)."""
-    z = (np.log(df.declared_income) - np.log(df.declared_income).mean()) / np.log(df.declared_income).std()
-    w = np.exp(strength * z)
-    return (w / w.sum()).to_numpy()
+# ------------------------------------------------------------------ Day 2: decay and retraining cadence
+HISTORY_CHANGE = "2021-10"          # instalments move to automatic deductions (prepare_data.history())
+V1_TRAIN = ("2019-01", "2020-07")   # Amana 1.0 trained on these months (start included, end excluded)
+V1_CALIB = ("2020-07", "2021-01")   # and calibrated on these
+USED = ("2021-01", "2023-01")       # the two years it was used
+V1_ROUNDS = 150                     # the developers' recipe for Amana 1.0 (the same in quick mode)
+SCHEDULES = {"never": [], "yearly": ["2022-01"], "half-yearly": ["2021-07", "2022-01", "2022-07"],
+             "quarterly": ["2021-04", "2021-07", "2021-10", "2022-01", "2022-04", "2022-07", "2022-10"]}
 
 
-def shifted_sample(df: pd.DataFrame, strength: float = 1.0, n: int | None = None, seed: int = SEED) -> pd.DataFrame:
-    rng = np.random.default_rng(seed)
-    idx = rng.choice(len(df), n or len(df), replace=True, p=income_shift_weights(df, strength))
-    return df.iloc[idx].reset_index(drop=True)
+def months_between(df: pd.DataFrame, span: tuple[str, str]) -> pd.DataFrame:
+    return df[(df.month >= span[0]) & (df.month < span[1])]
+
+
+def month_add(month: str, k: int) -> str:
+    y, m = int(month[:4]), int(month[5:])
+    t = y * 12 + m - 1 + k
+    return f"{t // 12}-{t % 12 + 1:02d}"
+
+
+def quarter(month) -> pd.Series:
+    m = pd.Series(month)
+    return (m.str[:4] + " Q" + ((m.str[5:7].astype(int) - 1) // 3 + 1).astype(str)).to_numpy()
+
+
+def v1() -> dict:
+    """Amana 1.0 rebuilt from its record: the developers' recipe on 2019-01 to 2020-06, Platt scaling and a
+    90% split conformal threshold for its loss model on 2020-07 to 2020-12. Deterministic."""
+    if "v1" not in _cache:
+        import lightgbm as lgb
+        h = load("history")
+        tr, ca = months_between(h, V1_TRAIN), months_between(h, V1_CALIB)
+        m = refit_default(SEED, train=tr, rounds=V1_ROUNDS, bootstrap=False)
+        platt = fit_platt(m.predict(X(ca)), ca["default"])
+        d = tr[tr["default"] == 1]
+        params = dict(objective="regression", learning_rate=0.05, num_leaves=31, min_data_in_leaf=30,
+                      feature_fraction=0.9, bagging_fraction=0.9, bagging_freq=1, lambda_l2=1.0, seed=SEED,
+                      deterministic=True, num_threads=1, force_col_wise=True, verbose=-1)
+        loss = lgb.train(params, lgb.Dataset(X(d), d.loss_sar, categorical_feature=CATEGORICAL), num_boost_round=250)
+        cd = ca[ca["default"] == 1]
+        q = conformal_quantile(np.abs(cd.loss_sar - loss.predict(X(cd))), 0.1)
+        _cache["v1"] = {"model": m, "platt": platt, "loss": loss, "q": q}
+    return _cache["v1"]
+
+
+def retrain(month: str, window: int = 12, delay: int = 0, rounds: int | None = None):
+    """The developers' recipe again at the start of `month`, on the `window` months of the record that end
+    `delay` months before it (delay = how long outcomes take to be known)."""
+    h = load("history")
+    end = month_add(month, -delay)
+    rows = months_between(h, (month_add(end, -window), end))
+    return refit_default(SEED, train=rows, rounds=rounds or V1_ROUNDS, bootstrap=False)
+
+
+def replay(retrain_months: list[str], window: int = 12, delay: int = 0, approve: float = 0.8) -> pd.DataFrame:
+    """Use Amana 1.0 from January 2021, retrain it in the listed months, and each month approve the
+    `approve` share of applicants the model in use ranks safest. Per month: the model's age, its AUC
+    and the losses (SAR) of the approved loans that defaulted."""
+    h = months_between(load("history"), USED)
+    model, trained = v1()["model"], V1_CALIB[0]
+    rows = []
+    for month, g in h.groupby("month"):
+        if month in retrain_months:
+            model, trained = retrain(month, window, delay), month
+        s = model.predict(X(g))
+        ok = s <= np.quantile(s, approve)
+        bad = ok & (g["default"].to_numpy() == 1)
+        rows.append({"month": month, "age_months": (int(month[:4]) * 12 + int(month[5:])) - (int(trained[:4]) * 12 + int(trained[5:])),
+                     "auc": auc(g["default"], s), "approved": int(ok.sum()), "defaults_approved": int(bad.sum()),
+                     "loss_sar": float(g.loss_sar.to_numpy()[bad].sum())})
+    return pd.DataFrame(rows)
 
 
 # ------------------------------------------------------------------ Day 3: explanations
@@ -382,7 +546,7 @@ def top_reasons(shap: pd.DataFrame, k: int = 3) -> list[list[str]]:
     return [list(r.sort_values(ascending=False).index[:k]) for _, r in v.iterrows()]
 
 
-# ------------------------------------------------------------------ Day 4: subgroups, shift, decision
+# ------------------------------------------------------------------ Day 4: subgroups, degradation, decision
 def subgroup_audit(df: pd.DataFrame, p, covered, col: str) -> pd.DataFrame:
     """Calibration, coverage and error for one grouping column: the validator's evidence table."""
     d = df.assign(p=np.asarray(p), covered=np.asarray(covered, float))

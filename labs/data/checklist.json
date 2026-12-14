@@ -9,6 +9,6 @@
   {"id": "O3", "part": "outcomes", "item": "The uncertainty of predictions is stated (intervals or sets) with the coverage achieved"},
   {"id": "O4", "part": "outcomes", "item": "Results are given by subgroup, with intervals"},
   {"id": "O5", "part": "outcomes", "item": "The explanation method is stated and its stability across refits is checked"},
-  {"id": "M1", "part": "monitoring", "item": "The inputs and outcomes to monitor are named, with thresholds and an owner"},
+  {"id": "M1", "part": "monitoring", "item": "The inputs and outcomes to monitor are named, with thresholds, a retraining cadence, a change trigger and an owner"},
   {"id": "M2", "part": "monitoring", "item": "Conditions of use, known limits and the human review of decisions are stated"}
 ]
