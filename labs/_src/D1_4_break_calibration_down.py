@@ -11,7 +11,8 @@
 # applicants? The model cannot see region or age band: they are excluded on purpose. That does not stop
 # the risk from differing between them.
 #
-# **Reference state.** `U.recalibrated(df)`: the Platt repair of Lab 1.3, fitted on the calib rows.
+# **Reference state.** `U.recalibrated(df)`: the Platt repair of Lab 1.2, fitted on the calib rows. Nothing
+# from another lab is needed: the helper refits it.
 #
 # **Tasks**
 # - [ ] 1 · Write the calibration table by group (7')
@@ -71,8 +72,9 @@ U.check(int(t_region.n.sum()) == len(hold), "every holdout row is in exactly one
 # %% [markdown]
 # ## 2 · An interval for each observed rate (5')
 #
-# The Northern region has about 500 holdout applicants; its observed rate could move by several points by
-# chance. The **Wilson interval** is a 95% interval for a proportion that behaves well for small groups.
+# As in AE-201, where each slice's error got an interval before it was compared: the Northern region has
+# about 500 holdout applicants, and its observed rate could move by several points by chance. Here the
+# interval is the **Wilson interval** for a proportion, which behaves well for small groups.
 #
 # ✏️ **Exercise** · Add `lo` and `hi` (use `U.wilson(defaults, n)`) and `outside`: True when the mean
 # prediction falls outside the interval.

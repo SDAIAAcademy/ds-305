@@ -3,25 +3,27 @@
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "matplotlib>=3.9", "scikit-learn>=1.6", "lightgbm>=4.5"]
 # ///
 # %% [markdown]
-# # Lab 1.2 · Scores and a reliability diagram
+# # Lab 1.2 · Proper scores and a recalibration map
 #
-# Day 1 · Session 2 (Proper scores and reliability) · 25 min.
+# Day 1 · Session 2 (Proper scores and recalibration maps) · 25 min.
 #
 # Amana ranks applicants reasonably well (AUC 0.755 on the holdout). Credit officers, though, read its
-# output as a probability. You write the two proper scores and the reliability diagram by hand, score
-# Amana against the simplest honest forecast, and find out why its probabilities are so high.
+# output as a probability. In AE-201 you drew a calibration plot and calibrated your own model on a
+# held-out block. Here you judge someone else's: two proper scores against the simplest honest forecast,
+# the reliability bins and what the Brier score is made of, the cause in the metadata, and two maps
+# compared as a choice.
 #
-# **AI policy: AI-off for the first reading of the diagram.** Write down what it shows before you ask anyone.
+# **AI policy: AI-off for the first reading of the reliability table.** Write down what it shows before you ask anyone.
 #
-# **Reference state.** `package/amana_default.txt` and the holdout rows. Nothing from another lab.
+# **Reference state.** `package/amana_default.txt`, the calib and holdout rows. Nothing from another lab.
 #
 # **Tasks**
-# - [ ] 1 · Write the Brier score and log loss (5')
-# - [ ] 2 · Score Amana and the base-rate forecast (5')
-# - [ ] 3 · Write equal-count reliability bins (6')
-# - [ ] 4 · Draw the reliability diagram (5')
-# - [ ] 5 · Name the cause in the metadata (4')
-# - [ ] ✱ Stretch · Split the Brier score into reliability, resolution and uncertainty
+# - [ ] 1 · Write the Brier score and log loss (4')
+# - [ ] 2 · Score Amana against the base-rate forecast (4')
+# - [ ] 3 · Reliability bins, the decomposition and the cause (6')
+# - [ ] 4 · Fit Platt and isotonic maps on the calib rows (6')
+# - [ ] 5 · Choose a map and name what it cannot repair (5')
+# - [ ] ✱ Stretch · Fit both maps on only 500 calib rows and compare them again
 
 # %%
 import os, sys, subprocess
@@ -44,13 +46,13 @@ import pandas as pd
 import mizan as U
 
 plt = U.style()
-hold = U.load("holdout")
-y = hold["default"].to_numpy()
-p = U.p_default(hold)
-print(f"{len(hold):,} holdout applications, {y.mean():.1%} defaulted")
+cal, hold = U.load("calib"), U.load("holdout")
+p_cal, y_cal = U.p_default(cal), cal["default"].to_numpy()
+p, y = U.p_default(hold), hold["default"].to_numpy()
+print(f"calib {len(cal):,} rows, holdout {len(hold):,} rows, {y.mean():.1%} of the holdout defaulted")
 
 # %% [markdown]
-# ## 1 · Two proper scores (5')
+# ## 1 · Two proper scores (4')
 #
 # A scoring rule is **proper** when the forecaster gets the best expected score by reporting what they
 # believe. Both of these are proper; accuracy at a threshold is not.
@@ -83,24 +85,25 @@ except NotImplementedError:
 U.check(abs(b - 0.0467) < 1e-3 and abs(ll - 0.2284) < 1e-3, f"toy case: Brier {b:.4f}, log loss {ll:.4f}")
 
 # %% [markdown]
-# ## 2 · Amana against the base rate (5')
+# ## 2 · Amana against the base rate (4')
 #
 # The **base-rate forecast** gives every applicant the default rate of the calib rows. It knows nothing
-# about anyone, and it is perfectly calibrated on average. A model that loses to it on a proper score is
-# doing harm as a probability, whatever its AUC.
+# about anyone, and it is calibrated on average. A model that loses to it on a proper score is doing harm
+# as a probability, whatever its AUC.
 
 # %%
-base_rate = U.load("calib")["default"].mean()
+base_rate = y_cal.mean()
+const = np.full(len(y), base_rate)
 scores = pd.DataFrame({
     "Amana": {"Brier": brier(y, p), "log loss": log_loss(y, p), "AUC": U.auc(y, p)},
-    "base rate": {"Brier": brier(y, np.full(len(y), base_rate)), "log loss": log_loss(y, np.full(len(y), base_rate)), "AUC": 0.5},
+    "base rate": {"Brier": brier(y, const), "log loss": log_loss(y, const), "AUC": 0.5},
 }).T.round(4)
 print(scores.to_string())
 U.check(scores.loc["Amana", "Brier"] > 2 * scores.loc["base rate", "Brier"], "Amana's Brier score is more than twice the base rate's")
 U.keep("d1_2_scores", scores.to_dict())
 
 # %% [markdown]
-# ## 3 · Reliability bins (6')
+# ## 3 · Reliability bins, the decomposition and the cause (6')
 #
 # Sort the applicants by predicted probability and cut them into `bins` groups of equal size. In each
 # group, compare the **mean predicted** probability with the **observed** default rate.
@@ -126,69 +129,125 @@ U.check(len(rel) == 10 and rel.n.sum() == len(y), "ten bins of 1,000 applicants"
 U.check((rel.predicted > rel.observed).all(), "every bin predicts more defaults than it has")
 ece = float(np.sum(rel.n * (rel.predicted - rel.observed).abs()) / rel.n.sum())
 print(f"expected calibration error (ECE): {ece:.3f}")
-U.keep("d1_2_reliability", {"ece": round(ece, 3), "top_bin": rel.iloc[-1][["predicted", "observed"]].round(3).to_dict()})
-
-# %% [markdown]
-# ## 4 · The reliability diagram (5')
-#
-# ✏️ **Exercise** · Plot observed against predicted for the bins, with the diagonal. Then write, in
-# the cell after it, one sentence on what it shows.
-
-# %%
-fig, ax = plt.subplots(figsize=(5, 5))
-ax.plot([0, 1], [0, 1], color="grey", lw=1, ls="--", label="perfect calibration")
-ax.plot(rel.predicted, rel.observed, marker="o", label="Amana, holdout")
-ax.set_xlabel("mean predicted probability"); ax.set_ylabel("observed default rate")
-ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.legend(frameon=False)
-ax.set_title("Reliability: ten equal-count bins", loc="left")
-plt.show()
 reading = "Every bin sits far below the diagonal: the scores rank applicants but overstate the risk about fourfold."
 
 # %% [markdown]
-# ## 5 · The cause (4')
-#
-# A model that ranks well but overstates every probability by the same factor has usually been trained
-# on a different base rate than the one it meets.
-#
-# ✏️ **Exercise** · From the metadata, return the training setting that explains the curve, and the
-# default rate the model was trained to expect.
-
-# %%
-meta = json.loads(U.package_file("metadata.json"))
-
-
-def cause(meta: dict) -> tuple[str, float]:
-    # BEGIN SOLUTION
-    return meta["training_settings"]["rebalanced"], 0.5
-    # END SOLUTION
-
-# %%
-try:
-    setting, trained_rate = cause(meta)
-except NotImplementedError:
-    setting, trained_rate = meta["training_settings"]["rebalanced"], 0.5
-print("training setting:", setting)
-U.check("50/50" in setting and trained_rate == 0.5, "trained on a 50/50 sample, applied where about 10% default")
-# a rebalanced model's odds are inflated by the ratio of the sampling rates: undo it for intuition
-odds = p / (1 - p) * (base_rate / (1 - base_rate))
-p_prior = odds / (1 + odds)
-print(f"after the prior correction: mean predicted {p_prior.mean():.3f}, Brier {brier(y, p_prior):.4f}")
-
-# %% [markdown]
-# **Stretch, done.** Murphy's decomposition: Brier = reliability - resolution + uncertainty, computed on
-# the ten bins (it holds exactly when every row of a bin has the same prediction, so here approximately).
+# **What the Brier score is made of.** Murphy's decomposition: Brier = reliability - resolution +
+# uncertainty. On the ten bins it holds approximately (exactly only when every row of a bin has the same
+# prediction). Then the metadata says why every bin is so high.
 
 # %%
 ybar = y.mean()
 reliab = float(np.sum(rel.n * (rel.predicted - rel.observed) ** 2) / len(y))
 resol = float(np.sum(rel.n * (rel.observed - ybar) ** 2) / len(y))
 unc = float(ybar * (1 - ybar))
-print(f"reliability {reliab:.4f} | resolution {resol:.4f} | uncertainty {unc:.4f} | sum {reliab - resol + unc:.4f} | Brier {brier(y, p):.4f}")
+print(f"reliability {reliab:.4f} | resolution {resol:.4f} | uncertainty {unc:.4f} | "
+      f"sum {reliab - resol + unc:.4f} | Brier {brier(y, p):.4f}")
 U.check(reliab > resol, "Amana loses more to miscalibration than it gains from resolution")
 
+meta = json.loads(U.package_file("metadata.json"))
+setting = meta["training_settings"]["rebalanced"]
+print("training setting:", setting)
+U.check("50/50" in setting, "trained on a 50/50 sample, applied where about 10% default")
+# a rebalanced model's odds are inflated by the ratio of the sampling rates: undo it, for intuition only
+odds = p / (1 - p) * (base_rate / (1 - base_rate))
+p_prior = odds / (1 + odds)
+print(f"after the prior correction: mean predicted {p_prior.mean():.3f}, Brier {brier(y, p_prior):.4f}")
+U.keep("d1_2_reliability", {"ece": round(ece, 3), "reliability": round(reliab, 4), "resolution": round(resol, 4)})
+
 # %% [markdown]
-# **Look at.** The AUC (0.755) and the reliability diagram describe two different properties. The prior
-# correction shows the size of the problem; Lab 1.3 repairs it properly, on rows set aside for that.
+# ## 4 · Two maps, fitted on the calib rows (6')
+#
+# A recalibration map sits after the model. **Platt scaling** is a one-feature logistic regression of the
+# outcome on the logit of the score: two parameters, a smooth curve. **Isotonic regression** fits any
+# non-decreasing step function: flexible, hungrier for rows.
+#
+# ✏️ **Exercise** · Fit Platt scaling on `p_cal, y_cal` and return a function that maps new scores to
+# probabilities. (`LogisticRegression(C=1e6)` is an unpenalised fit; `U.logit` clips and transforms.)
+# Isotonic regression comes from the helper.
+
+# %%
+from sklearn.linear_model import LogisticRegression
+
+
+def fit_platt(p, y):
+    # BEGIN SOLUTION
+    lr = LogisticRegression(C=1e6, max_iter=1000).fit(U.logit(p).reshape(-1, 1), np.asarray(y))
+    return lambda q: lr.predict_proba(U.logit(q).reshape(-1, 1))[:, 1]
+    # END SOLUTION
+
+# %%
+try:
+    platt = fit_platt(p_cal, y_cal)
+except NotImplementedError:
+    platt = U.fit_platt(p_cal, y_cal)
+iso = U.fit_isotonic(p_cal, y_cal)
+p_platt, p_iso = platt(p), iso(p)
+
+
+def score(q):
+    return {"Brier": U.brier(y, q), "log loss": U.log_loss(y, q), "ECE": U.ece(y, q), "AUC": U.auc(y, q),
+            "mean predicted": float(np.mean(q))}
+
+
+table = pd.DataFrame({"raw": score(p), "Platt": score(p_platt), "isotonic": score(p_iso),
+                      "base rate": score(const)}).T.round(4)
+print(table.to_string())
+U.check(table.loc["Platt", "Brier"] < table.loc["base rate", "Brier"], "after Platt, Amana beats the base rate")
+U.check(abs(table.loc["Platt", "AUC"] - table.loc["raw", "AUC"]) < 1e-6, "a monotone map leaves the AUC exactly where it was")
+U.keep("d1_2_table", table.to_dict())
+
+fig, ax = plt.subplots(figsize=(5, 5))
+ax.plot([0, 1], [0, 1], color="grey", lw=1, ls="--", label="perfect calibration")
+for name, q in (("raw", p), ("Platt", p_platt), ("isotonic", p_iso)):
+    r = U.reliability(y, q)
+    ax.plot(r.predicted, r.observed, marker="o", label=name)
+ax.set_xlabel("mean predicted probability"); ax.set_ylabel("observed default rate"); ax.legend(frameon=False)
+ax.set_xlim(0, 0.9); ax.set_ylim(0, 0.9); ax.set_title("Holdout reliability, before and after", loc="left")
+plt.show()
+
+# %% [markdown]
+# ## 5 · Choose, and name what no map repairs (5')
+#
+# ✏️ **Exercise** · Return the map you recommend, one sentence of reasons that cites a number from `table`,
+# and the list of problems a map of the score **cannot** repair, chosen from `candidates`.
+
+# %%
+candidates = ["the 50/50 inflation of every probability", "the ranking (AUC)",
+              "a group whose risk differs at the same score", "drift after the calib rows were drawn"]
+
+
+def choose(table: pd.DataFrame) -> tuple[str, str, list[str]]:
+    # BEGIN SOLUTION
+    why = (f"log loss {table.loc['Platt', 'log loss']:.4f} against {table.loc['isotonic', 'log loss']:.4f} for isotonic: "
+           "as good, with two parameters instead of a step function, so it is steadier on a new batch")
+    return "Platt", why, candidates[1:]
+    # END SOLUTION
+
+# %%
+try:
+    method, why, cannot = choose(table)
+except NotImplementedError:
+    method, why, cannot = "Platt", "reference choice", candidates[1:]
+print(method, "|", why)
+print("no map repairs:", "; ".join(cannot))
+U.check(method in ("Platt", "isotonic"), "a method is chosen; the reference repair in later labs is Platt on the calib rows")
+U.check(set(cannot) == set(candidates[1:]), "a map fixes the level only: not the ranking, not a group it cannot see, not later drift")
+
+# %% [markdown]
+# **Stretch, done.** With 500 calib rows, isotonic has few rows per step.
+
+# %%
+rng = np.random.default_rng(U.SEED)
+small = rng.choice(len(cal), 500, replace=False)
+pl500, is500 = U.fit_platt(p_cal[small], y_cal[small]), U.fit_isotonic(p_cal[small], y_cal[small])
+print(f"500 calib rows: Brier Platt {U.brier(y, pl500(p)):.4f}, isotonic {U.brier(y, is500(p)):.4f}; "
+      f"log loss Platt {U.log_loss(y, pl500(p)):.4f}, isotonic {U.log_loss(y, is500(p)):.4f}")
+
+# %% [markdown]
+# **Look at.** The AUC did not move: a map changes what a score *means*, not who ranks above whom. The
+# prior correction and the Platt map both remove the 50/50 inflation; only the map is fitted on rows set
+# aside for it, so only the map goes in the report.
 #
 # ## Checkpoint
 #
@@ -196,14 +255,14 @@ U.check(reliab > resol, "Amana loses more to miscalibration than it gains from r
 # It only asks which side of 0.5 a forecast is on. A forecaster who reports 0.51 where they believe 0.9
 # loses nothing, so it does not reward honest probabilities.</details>
 #
-# <details><summary>2 · Why equal-count bins rather than equal-width bins?</summary>
-# Most predictions crowd into a narrow range; equal-width bins leave some bins with a handful of rows and
-# a noisy observed rate.</details>
+# <details><summary>2 · Isotonic is as good as Platt on 10,000 calib rows. When would you still pick Platt?</summary>
+# When the calibration set is small or the map must travel to a later batch: two parameters overfit less
+# than a step function.</details>
 #
-# <details><summary>3 · Can a model with a worse Brier score than the base rate still be useful?</summary>
-# As a ranking, yes (its AUC is 0.755). As a probability that officers read as a default rate, no: it
-# must be recalibrated first.</details>
+# <details><summary>3 · Which term of the Brier decomposition can no model change?</summary>
+# Uncertainty: it depends only on the base rate. Recalibration removes most of the reliability term;
+# resolution is what the ranking buys.</details>
 #
 # ## Carry forward
 #
-# The before numbers of the report: Brier, log loss, ECE and the diagram. Lab 1.3 starts again from the package.
+# The reference repair is `U.recalibrated(df)`: Platt fitted on the calib rows. Every later lab uses it.
