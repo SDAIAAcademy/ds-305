@@ -1,7 +1,7 @@
 <!-- academy:title -->
 # Uncertainty, Interpretability and Model Validation
 
-عدم اليقين وقابلية التفسير والتحقق من صحة النماذج
+عدم اليقين وقابلية الشرح والتحقق من صحة النماذج
 
 Data Science Track · SDAIA Academy · DS-305 · Level 300
 
