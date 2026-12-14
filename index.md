@@ -9,7 +9,7 @@ source: "https://sdaiaacademy.github.io/ds-305/index.html"
 
 # Uncertainty, Interpretability and Model Validation
 
-عدم اليقين وقابلية التفسير والتحقق من صحة النماذج
+عدم اليقين وقابلية الشرح والتحقق من صحة النماذج
 
 Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
@@ -218,4 +218,4 @@ An independent validation of another participant's or a course model package, in
 
 SDAIA Academy · Data Science Track · Uncertainty, Interpretability and Model Validation
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 5389efa
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 94a447c
