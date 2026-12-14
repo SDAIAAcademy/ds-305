@@ -7,7 +7,7 @@
 #
 # Day 4 · Session 2 (Diagnosing degradation) · 25 min.
 #
-# Amana has scored applications since January 2025. Now the outcomes of the first half of 2025 are known,
+# The credit model package has scored applications since January 2025. Now the outcomes of the first half of 2025 are known,
 # and the chief credit officer reports that the model "got worse". You find where, since when and why, from slice
 # metrics, feature stability, coverage and explanations, and you write a memo with one cause and one action.
 #
@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 hold, later = U.load("holdout"), U.load("later")

@@ -20,7 +20,7 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -38,7 +38,7 @@ for name in ("numpy", "pandas", "matplotlib", "sklearn", "lightgbm", "mapie"):
 print("Python", sys.version.split()[0])
 
 # %%
-import mizan as U
+import lending as U
 
 apps, later = U.load("all"), U.load("later")
 U.check(len(apps) == 50_000 and len(later) == 10_000, "data: 50,000 applications and a later batch of 10,000")

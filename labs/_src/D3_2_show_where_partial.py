@@ -7,12 +7,12 @@
 #
 # Day 3 · Session 2 (Effect plots) · 25 min.
 #
-# How does Amana's predicted risk change with declared income? Two plots answer that question in
+# How does the credit model package's predicted risk change with declared income? Two plots answer that question in
 # different ways. **Partial dependence** sets every applicant's declared income to the same value and
 # averages; **accumulated local effects** (ALE) only move each applicant a little, inside the data. With
 # a feature that moves with another, they can tell different stories.
 #
-# **Reference state.** `package/amana_default.txt` with the Platt repair, the holdout rows.
+# **Reference state.** `package/model_default.txt` with the Platt repair, the holdout rows.
 #
 # **Tasks**
 # - [ ] 1 · Write partial dependence for declared income (6')
@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 hold = U.load("holdout")

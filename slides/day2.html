@@ -7,7 +7,7 @@
 
 <section class="slide" data-label="Review" id="review-day1" data-lo="LO1">
   <div class="kicker">Review of Day 1</div>
-  <h2>Which statement about Amana after Platt scaling is right?</h2>
+  <h2>Which statement about the package after Platt scaling is right?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">Platt scaling was fitted on the calib rows. On the holdout, the Brier score fell from 0.199 to 0.081 and the mean prediction is 9.0% against 9.9% observed. Which statement holds?</p>
     <div class="opts">
@@ -29,7 +29,7 @@
   <h2>A loss prediction of 12,000 riyals says nothing about how wrong it can be</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Amana's loss model predicts the riyals lost <b>if</b> a loan defaults.</li>
+      <li>The package's loss model predicts the riyals lost <b>if</b> a loan defaults.</li>
       <li>Finance provisions on it; collections plan on it.</li>
       <li>A point prediction is silent about its error: 12,000 could mean 11,000 to 13,000 or 2,000 to 30,000.</li>
     </ul>
@@ -118,10 +118,10 @@
   <div class="kicker">Checkpoint</div>
   <h2>What does the 90% interval promise?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">Split conformal on 895 calib defaults gives Amana's loss model intervals of plus or minus 8,134 riyals. A provisioning analyst asks what the "90%" means. What do you tell her?</p>
+    <p class="lead">Split conformal on 895 calib defaults gives the package's loss model intervals of plus or minus 8,134 riyals. A provisioning analyst asks what the "90%" means. What do you tell her?</p>
     <div class="opts">
       <div class="opt" data-why="Reads a marginal guarantee as a statement about each loan">Each loan has a 90% chance of a loss inside its own interval</div>
-      <div class="opt" data-why="Assumes the guarantee survives any population; it needs new loans drawn like the calib loans">Nine in ten losses fall inside, whoever applies to Mizan next year</div>
+      <div class="opt" data-why="Assumes the guarantee survives any population; it needs new loans drawn like the calib loans">Nine in ten losses fall inside, whoever applies to the lender next year</div>
       <div class="opt" data-why="Confuses coverage with accuracy of the point prediction, which conformal does not change">The loss model is now 90% accurate</div>
       <div class="opt" data-ok>Over new loans like the calib loans, at least 90% fall inside</div>
     </div>
@@ -142,7 +142,7 @@
   <h2>An officer who sees only the top grade cannot see the model's doubt</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Amana's grade model gives three probabilities: on time (A), late but repaid (B), default (C).</li>
+      <li>The package's grade model gives three probabilities: on time (A), late but repaid (B), default (C).</li>
       <li>The top grade is right for <b>74.4%</b> of holdout applicants.</li>
       <li>For some it is a near-certainty; for others three grades are close. The top grade looks the same.</li>
     </ul>
@@ -160,7 +160,7 @@ q = conformal_quantile(score, 0.1)    # 0.834
 in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
     <ul class="bullets small">
       <li>Score: one minus the probability of the true grade.</li>
-      <li>On Amana: a grade enters the set if its probability is at least <b>0.166</b>.</li>
+      <li>On the package: a grade enters the set if its probability is at least <b>0.166</b>.</li>
       <li>Smallest sets on average; can be empty.</li>
     </ul>
   </div>
@@ -253,7 +253,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
       <li><b>Conditional</b> coverage: within a group (large loans, a region), 90%. Not guaranteed.</li>
       <li>One width for all loans is too wide for loans whose losses vary little and too narrow for those that vary a lot.</li>
     </ul>
-    <div class="card c-teal flat"><h4>The question at Mizan</h4><p class="small mb0">The chief credit officer provisions large loans separately and needs their intervals to hold, not the average.</p></div>
+    <div class="card c-teal flat"><h4>The question at the lender</h4><p class="small mb0">The chief credit officer provisions large loans separately and needs their intervals to hold, not the average.</p></div>
   </div>
   <aside class="notes"><p>Ask the room to predict which loans the single width under-covers before showing the table. Most will say large loans; ask why. Losses are a share of the loan, so their spread grows with the loan. The data generator plants exactly that, and adds extra spread in the North.</p></aside>
 </section>
@@ -317,7 +317,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Why did one threshold under-cover large loans?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">Split conformal with one threshold reaches 91% coverage overall on Amana's loss intervals, 77% on large loans and 100% on medium and small loans. What explains it?</p>
+    <p class="lead">Split conformal with one threshold reaches 91% coverage overall on the package's loss intervals, 77% on large loans and 100% on medium and small loans. What explains it?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes conformal guarantees every group; it guarantees the average only">The conformal threshold was computed wrongly</div>
       <div class="opt" data-ok>Losses on large loans vary more, and one width averages over groups</div>
@@ -341,7 +341,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
   <h2>Every number this week was measured on 2023 and 2024; how long will it stay true?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Mizan's loan book also holds <b>Amana 1.0</b>, the version before.</li>
+      <li>The lender's loan book also holds <b>version 1.0</b> of the package, the version before.</li>
       <li>Trained on 2019 to mid-2020, calibrated on late 2020, then used for 2021 and 2022. Never retrained.</li>
       <li>The recipe is in the metadata: rebuild 1.0 on its own months and replay its two years.</li>
     </ul>
@@ -354,7 +354,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
   <div class="kicker">Lab 2.4 · step 1</div>
   <h2>The ranking fell in the quarter of the change, the level slid, the intervals held</h2>
   <table class="t small">
-    <tr><th>Amana 1.0, quarter</th><th class="num">AUC</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">Loss interval coverage</th></tr>
+    <tr><th>Version 1.0, quarter</th><th class="num">AUC</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">Loss interval coverage</th></tr>
     <tr><td>2021 Q1 (age 6 to 8 months)</td><td class="num">0.764</td><td class="num">8.8%</td><td class="num">8.4%</td><td class="num">89.7%</td></tr>
     <tr><td>2021 Q3</td><td class="num">0.757</td><td class="num">9.0%</td><td class="num">10.1%</td><td class="num">89.4%</td></tr>
     <tr class="hl"><td>2021 Q4 (the change)</td><td class="num">0.704</td><td class="num">8.7%</td><td class="num">9.5%</td><td class="num">92.0%</td></tr>
@@ -370,7 +370,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
   <h2>Recalibration fixes the level; only a new model fixes the ranking</h2>
   <table class="t">
     <tr><th>Scored on all of 2022</th><th class="num">AUC</th><th class="num">Mean predicted</th></tr>
-    <tr><td>Amana 1.0 as validated</td><td class="num">0.692</td><td class="num">8.8%</td></tr>
+    <tr><td>Version 1.0 as validated</td><td class="num">0.692</td><td class="num">8.8%</td></tr>
     <tr><td>Platt map refitted on 2021 Q4</td><td class="num">0.692</td><td class="num">9.5%</td></tr>
     <tr><td>Retrained on the 12 months of 2021</td><td class="num">0.710</td><td class="num">·</td></tr>
     <tr class="hl"><td>Retrained on October to December 2021</td><td class="num">0.727</td><td class="num">·</td></tr>
@@ -404,7 +404,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
     <tr><td>Quarterly</td><td class="num">20,941,770</td><td class="num">1,050,000</td><td class="num">21,991,770</td></tr>
   </table>
   <p class="small mt-s">Four more cycles save 329,360 SAR: quarterly pays only below about 82,000 SAR a cycle.</p>
-  <aside class="notes"><p>A cycle is the developers' retraining time plus an independent validation, about six weeks for a boosted model like Amana. The break-even is the extra saving divided by the extra cycles. The cadence is a cost decision with an assumption under it; the report states the cost per cycle it used and who agreed it.</p></aside>
+  <aside class="notes"><p>A cycle is the developers' retraining time plus an independent validation, about six weeks for a boosted model like the package. The break-even is the extra saving divided by the extra cycles. The cadence is a cost decision with an assumption under it; the report states the cost per cycle it used and who agreed it.</p></aside>
 </section>
 
 <section class="slide" data-label="Limits" id="validation-time-limits" data-lo="LO4">
@@ -427,7 +427,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
     <tr><td>Predicted rate outside the observed rate's 95% interval</td><td>Refit the map on the latest matured quarter</td></tr>
     <tr><td>None of these, six months since the last cycle</td><td>The scheduled half-yearly retrain</td></tr>
   </table>
-  <aside class="notes"><p>Applied to 1.0's record, the rule says recalibrate in 2021 Q3, revalidate in 2021 Q4 and retrain from 2022 Q1. The first row would have fired before a single loan matured: Mizan decided the collections change itself. Monitoring inputs for unit errors is Day 4.</p></aside>
+  <aside class="notes"><p>Applied to 1.0's record, the rule says recalibrate in 2021 Q3, revalidate in 2021 Q4 and retrain from 2022 Q1. The first row would have fired before a single loan matured: the lender decided the collections change itself. Monitoring inputs for unit errors is Day 4.</p></aside>
 </section>
 
 <section class="slide" id="check-cadence" data-lo="LO4">
@@ -453,11 +453,11 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
 <!-- ======================= CLOSE ======================= -->
 <section class="slide" data-label="Wrap-up" id="wrap-up">
   <div class="kicker">Day 2 · three things to keep</div>
-  <h2>What today showed about Amana's intervals and their shelf life</h2>
+  <h2>What today showed about the package's intervals and their shelf life</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal"><h4>The guarantee is marginal</h4><p class="small mb0">91% overall; 77% for large loans; defaulters' grade covered 45% of the time.</p></div>
     <div class="card c-cyan"><h4>Groups need their own threshold</h4><p class="small mb0">Per-band thresholds restore 91% for large loans, at 1.6 times the width.</p></div>
-    <div class="card c-coral"><h4>Evidence has a shelf life</h4><p class="small mb0">Amana 1.0 lost 0.05 of AUC in one quarter. Retrain half-yearly; revalidate on any change.</p></div>
+    <div class="card c-coral"><h4>Evidence has a shelf life</h4><p class="small mb0">Version 1.0 lost 0.05 of AUC in one quarter. Retrain half-yearly; revalidate on any change.</p></div>
   </div>
   <aside class="notes"><p>Each participant writes the coverage table of the report: target against achieved, with widths and set sizes, overall, by group and by quarter, and a costed cadence with its trigger. That is the evidence of outcomes LO2 and LO4.</p></aside>
 </section>

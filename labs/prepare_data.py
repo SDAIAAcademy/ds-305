@@ -2,7 +2,8 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "lightgbm>=4.5"]
 # ///
-"""Write the synthetic data and the model packages of Mizan Community Lending (DS-305).
+"""Write the synthetic data and the model packages of the case organisation, a fictional community
+microfinance lender (DS-305).
 
     cd labs
     uv run python prepare_data.py            # everything
@@ -15,10 +16,10 @@ the models. What it writes:
                                train 30,000 (the developers' rows), calib 10,000 and holdout 10,000
                                (the validator's rows)
     data/later_batch.csv       10,000 applications from January to June 2025, with outcomes
-    data/history.csv           the record of Amana 1.0, the version before: 24,000 applications of 2019
+    data/history.csv           the record of version 1.0, the version before: 24,000 applications of 2019
                                and 2020 (its training and calib rows) and 36,000 of 2021 and 2022 (the
                                two years it was used), with a change in October 2021 (history())
-    package/                   Amana, the package under validation: three LightGBM models as text files,
+    package/                   the credit model package under validation: three LightGBM models as text files,
                                the model card, metadata.json and the developers' evidence
     capstone/renewal/          a second package for the capstone (repeat borrowers' top-up loans)
     capstone/farm/             a third package for the capstone (seasonal farm loans)
@@ -61,7 +62,7 @@ def applicants(rng: np.random.Generator, n: int, months: list[str], *, base: flo
     """Draw n applications and their outcomes. All risk effects are on the log-odds scale.
 
     pti_w and missed_w weigh the instalment share and past missed payments; the defaults are the
-    world of 2023 and later. The history of Amana 1.0 (history()) uses other weights before its change."""
+    world of 2023 and later. The history of version 1.0 (history()) uses other weights before its change."""
     region = rng.choice(REGIONS, n, p=REGION_P)
     age = rng.choice(AGES, n, p=AGE_P)
     age_i = np.array([AGES.index(a) for a in age])
@@ -132,9 +133,9 @@ HISTORY_COLUMNS = ["month", "channel", "business_type", "years_in_business", "ho
 
 
 def history(seed: int = SEED + 7) -> pd.DataFrame:
-    """The record of Amana 1.0, the version that Amana 2.1 replaced (Day 2, Session 4).
+    """The record of version 1.0 of the package, the version that 2.1 replaced (Day 2, Session 4).
 
-    1,000 applications a month in 2019 and 2020 (Amana 1.0 was trained and calibrated on them) and 1,500 a
+    1,000 applications a month in 2019 and 2020 (version 1.0 was trained and calibrated on them) and 1,500 a
     month in 2021 and 2022, the two years it was used. Two things change:
     - slowly: incomes grow 0.3% a month, and from January 2021 the base default risk rises a little each month;
     - once, in October 2021: instalments move from cash at the branch, where officers rescheduled them freely,
@@ -195,17 +196,16 @@ def write_package(folder: Path, train: pd.DataFrame, holdout: pd.DataFrame, card
                   evidence: dict, grade_and_loss: bool = True) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     m = train_default(train)
-    prefix = "amana_" if folder.name == "package" else "model_"
-    m.save_model(folder / f"{prefix}default.txt")
+    m.save_model(folder / f"model_default.txt")
     if grade_and_loss:
         gcode = train.grade.map({"A": 0, "B": 1, "C": 2})
         g = lgb.train({**PARAMS, "objective": "multiclass", "num_class": 3},
                       lgb.Dataset(X(train), gcode, categorical_feature=CATEGORICAL), num_boost_round=250)
-        g.save_model(folder / f"{prefix}grade.txt")
+        g.save_model(folder / f"model_grade.txt")
         d = train[train["default"] == 1]
         loss = lgb.train({**PARAMS, "objective": "regression", "min_data_in_leaf": 30},
                          lgb.Dataset(X(d), d.loss_sar, categorical_feature=CATEGORICAL), num_boost_round=250)
-        loss.save_model(folder / f"{prefix}loss.txt")
+        loss.save_model(folder / f"model_loss.txt")
     # the developers' own headline numbers, measured on their holdout sample
     p = m.predict(X(holdout))
     evidence = {**evidence, "auc_holdout": round(auc(holdout["default"].to_numpy(), p), 3),
@@ -222,9 +222,9 @@ def auc(y: np.ndarray, p: np.ndarray) -> float:
     return float((ranks[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
 
 
-AMANA_CARD = """# Model card: Amana default model, version 2.1
+PACKAGE_CARD = """# Model card: credit default model, version 2.1
 
-Prepared by the credit analytics team of Mizan Community Lending. Synthetic, for training only.
+Prepared by the lender's credit analytics team. Synthetic, for training only.
 
 ## Intended use
 
@@ -273,7 +273,7 @@ def main() -> None:
     dev_holdout = train.sample(n=4000, random_state=SEED)       # the developers held out part of their own rows
     dev_train = train.drop(dev_holdout.index)
     meta = {
-        "package": "Amana", "version": "2.1", "owner": "Credit analytics team, Mizan Community Lending",
+        "package": "Credit model package", "version": "2.1", "owner": "Credit analytics team",
         "target": "default within 12 months of disbursement (1) or not (0)",
         "features": FEATURES, "categorical": {"business_type": BUSINESS, "channel": ["branch", "app"]},
         "excluded_on_purpose": ["gender", "age_band", "region", "wallet_months"],
@@ -281,8 +281,8 @@ def main() -> None:
         "training_settings": {"rebalanced": "non-defaults dropped at random to a 50/50 sample",
                               "library": "LightGBM", "rounds": 300, **{k: v for k, v in PARAMS.items()
                                                                      if k not in ("verbose", "num_threads")}},
-        "outputs": {"amana_default.txt": "probability of default", "amana_grade.txt": "probabilities of grades A, B, C",
-                    "amana_loss.txt": "loss in riyals if the loan defaults"},
+        "outputs": {"model_default.txt": "probability of default", "model_grade.txt": "probabilities of grades A, B, C",
+                    "model_loss.txt": "loss in riyals if the loan defaults"},
         "reasons_shown_to_officers": "the three features with the largest positive Shapley values",
         "monitoring": "none defined",
     }
@@ -292,7 +292,7 @@ def main() -> None:
     if pkg.exists():
         shutil.rmtree(pkg)
     # the package itself is trained on all training rows; its evidence was measured by the developers
-    write_package(pkg, train, dev_holdout, AMANA_CARD, meta, evidence)
+    write_package(pkg, train, dev_holdout, PACKAGE_CARD, meta, evidence)
 
     # capstone packages
     cap = LABS / "capstone"
@@ -317,8 +317,8 @@ def main() -> None:
         d.to_csv(folder / "applications.csv", index=False, lineterminator="\n")
         lb.to_csv(folder / "later_batch.csv", index=False, lineterminator="\n")
         tr = d[d.split == "train"]
-        title = {"renewal": "Amana-R top-up model, version 1.0", "farm": "Amana-F seasonal farm model, version 1.0"}[name]
-        card = AMANA_CARD.replace("Amana default model, version 2.1", title)
+        title = {"renewal": "Top-up default model, version 1.0", "farm": "Seasonal farm default model, version 1.0"}[name]
+        card = PACKAGE_CARD.replace("credit default model, version 2.1", title)
         m2 = dict(meta, package=title.split(",")[0], version="1.0",
                   outputs={"model_default.txt": "probability of default", "model_grade.txt": "probabilities of grades A, B, C",
                            "model_loss.txt": "loss in riyals if the loan defaults"})

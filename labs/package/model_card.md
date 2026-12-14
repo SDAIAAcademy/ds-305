@@ -1,6 +1,6 @@
-# Model card: Amana default model, version 2.1
+# Model card: credit default model, version 2.1
 
-Prepared by the credit analytics team of Mizan Community Lending. Synthetic, for training only.
+Prepared by the lender's credit analytics team. Synthetic, for training only.
 
 ## Intended use
 

@@ -7,8 +7,8 @@
 #
 # Day 1 · Session 1 (What a validator needs) · 25 min.
 #
-# You are a validator in the model risk team at Mizan Community Lending. The credit analytics
-# team has sent you **Amana**, its credit model package, for independent validation. Before any method,
+# You are a validator in the model risk team of a fictional community microfinance lender (the case
+# organisation). The credit analytics team has sent you its **credit model package** for independent validation. Before any method,
 # read what the package claims and decide, for each claim, whether the evidence supports it, contradicts
 # it or could never test it.
 #
@@ -34,14 +34,14 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 # %% [markdown]
 # ## 1 · Open the package (5')

@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 4 (Calibration by subgroup) · 25 min.
 #
-# After Platt scaling, Amana's mean prediction matches the default rate. Does it match for every group of
+# After Platt scaling, the credit model package's mean prediction matches the default rate. Does it match for every group of
 # applicants? The model cannot see region or age band: they are excluded on purpose. That does not stop
 # the risk from differing between them.
 #
@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 hold = U.load("holdout")

@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 2 (Proper scores and recalibration maps) · 25 min.
 #
-# Amana ranks applicants reasonably well (AUC 0.755 on the holdout). Credit officers, though, read its
+# The credit model package ranks applicants reasonably well (AUC 0.755 on the holdout). Credit officers, though, read its
 # output as a probability. In AE-201 you drew a calibration plot and calibrated your own model on a
 # held-out block. Here you judge someone else's: two proper scores against the simplest honest forecast,
 # the reliability bins and what the Brier score is made of, the cause in the metadata, and two maps
@@ -15,11 +15,11 @@
 #
 # **AI policy: AI-off for the first reading of the reliability table.** Write down what it shows before you ask anyone.
 #
-# **Reference state.** `package/amana_default.txt`, the calib and holdout rows. Nothing from another lab.
+# **Reference state.** `package/model_default.txt`, the calib and holdout rows. Nothing from another lab.
 #
 # **Tasks**
 # - [ ] 1 · Write the Brier score and log loss (4')
-# - [ ] 2 · Score Amana against the base-rate forecast (4')
+# - [ ] 2 · Score the package against the base-rate forecast (4')
 # - [ ] 3 · Reliability bins, the decomposition and the cause (6')
 # - [ ] 4 · Fit Platt and isotonic maps on the calib rows (6')
 # - [ ] 5 · Choose a map and name what it cannot repair (5')
@@ -36,14 +36,14 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 cal, hold = U.load("calib"), U.load("holdout")
@@ -85,7 +85,7 @@ except NotImplementedError:
 U.check(abs(b - 0.0467) < 1e-3 and abs(ll - 0.2284) < 1e-3, f"toy case: Brier {b:.4f}, log loss {ll:.4f}")
 
 # %% [markdown]
-# ## 2 · Amana against the base rate (4')
+# ## 2 · The package against the base rate (4')
 #
 # The **base-rate forecast** gives every applicant the default rate of the calib rows. It knows nothing
 # about anyone, and it is calibrated on average. A model that loses to it on a proper score is doing harm
@@ -95,11 +95,11 @@ U.check(abs(b - 0.0467) < 1e-3 and abs(ll - 0.2284) < 1e-3, f"toy case: Brier {b
 base_rate = y_cal.mean()
 const = np.full(len(y), base_rate)
 scores = pd.DataFrame({
-    "Amana": {"Brier": brier(y, p), "log loss": log_loss(y, p), "AUC": U.auc(y, p)},
+    "package": {"Brier": brier(y, p), "log loss": log_loss(y, p), "AUC": U.auc(y, p)},
     "base rate": {"Brier": brier(y, const), "log loss": log_loss(y, const), "AUC": 0.5},
 }).T.round(4)
 print(scores.to_string())
-U.check(scores.loc["Amana", "Brier"] > 2 * scores.loc["base rate", "Brier"], "Amana's Brier score is more than twice the base rate's")
+U.check(scores.loc["package", "Brier"] > 2 * scores.loc["base rate", "Brier"], "the package's Brier score is more than twice the base rate's")
 U.keep("d1_2_scores", scores.to_dict())
 
 # %% [markdown]
@@ -143,7 +143,7 @@ resol = float(np.sum(rel.n * (rel.observed - ybar) ** 2) / len(y))
 unc = float(ybar * (1 - ybar))
 print(f"reliability {reliab:.4f} | resolution {resol:.4f} | uncertainty {unc:.4f} | "
       f"sum {reliab - resol + unc:.4f} | Brier {brier(y, p):.4f}")
-U.check(reliab > resol, "Amana loses more to miscalibration than it gains from resolution")
+U.check(reliab > resol, "the package loses more to miscalibration than it gains from resolution")
 
 meta = json.loads(U.package_file("metadata.json"))
 setting = meta["training_settings"]["rebalanced"]
@@ -193,7 +193,7 @@ def score(q):
 table = pd.DataFrame({"raw": score(p), "Platt": score(p_platt), "isotonic": score(p_iso),
                       "base rate": score(const)}).T.round(4)
 print(table.to_string())
-U.check(table.loc["Platt", "Brier"] < table.loc["base rate", "Brier"], "after Platt, Amana beats the base rate")
+U.check(table.loc["Platt", "Brier"] < table.loc["base rate", "Brier"], "after Platt, the package beats the base rate")
 U.check(abs(table.loc["Platt", "AUC"] - table.loc["raw", "AUC"]) < 1e-6, "a monotone map leaves the AUC exactly where it was")
 U.keep("d1_2_table", table.to_dict())
 

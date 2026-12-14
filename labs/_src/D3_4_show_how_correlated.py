@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 4 (When explanations mislead) · 25 min.
 #
-# The credit analytics team proposes version 2.2 of Amana with one new feature: **mobile-wallet months**, how long the
+# The credit analytics team proposes version 2.2 of the credit model package with one new feature: **mobile-wallet months**, how long the
 # applicant has used a mobile wallet. It slightly improves the AUC. Age is excluded from the model on
 # purpose. You check what the new feature does to the reasons officers see, and for whom.
 #
@@ -32,13 +32,13 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 hold = U.load("holdout")

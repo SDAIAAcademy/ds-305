@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-305 · Level 300
 
 Produce the evidence an independent validator needs: calibrated probabilities, intervals with guarantees, honest explanations and a fit-for-use decision
 
-Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For Mizan Community Lending, a fictional microfinance lender, they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.
+Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For a fictional community microfinance lender (the case organisation), they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -39,7 +39,7 @@ Participants produce the evidence an independent validator needs about a trained
 
 ## Case study
 
-**Mizan Community Lending** (ميزان للإقراض المجتمعي) is a fictional microfinance lender. Its credit analytics team has built **Amana**, a package of three models (the probability of default, a grade of on time, late or default, and the loss in riyals if a loan defaults), and hands it to the model risk team for independent validation. Participants are that team.
+The case organisation is **a fictional community microfinance lender** (جهة خيالية للإقراض المجتمعي متناهي الصغر). Its credit analytics team has built **a credit model package** of three models (the probability of default, a grade of on time, late or default, and the loss in riyals if a loan defaults), and hands it to the model risk team for independent validation. Participants are that team.
 
 The data are synthetic and generated with a fixed seed by `labs/prepare_data.py`: 50,000 applications from 2023 and 2024 (30,000 the developers trained on, 10,000 calibration rows and 10,000 holdout rows for the validator), a later batch of 10,000 applications from the first half of 2025, the package with its model card, metadata and evidence, and two further packages for the capstone. Problems are planted in all of them for the labs to find.
 
@@ -74,7 +74,7 @@ An independent validation of another participant's or a course model package, in
 
 **Submission:** a link to a public GitHub repository holding the validation notebooks, the run logs, and a README that reports calibration, coverage, explanation stability, subgroup and decay findings and the fit-for-use decision. The defence is eight minutes, then four minutes of questions, in which the panel picks one finding for the participant to rerun and explain what would change its rating.
 
-Packages to validate: Amana-R, the renewal top-up model (`labs/capstone/renewal/`), Amana-F, the seasonal farm-loan model (`labs/capstone/farm/`), or another participant's package with their agreement. Rubric: calibration and coverage 25, explanations 20, subgroup and decay findings 25, decision 20, reproducibility 10.
+Packages to validate: the top-up package, for repeat borrowers' renewal top-up loans (`labs/capstone/renewal/`), the farm package, for seasonal farm loans (`labs/capstone/farm/`), or another participant's package with their agreement. Rubric: calibration and coverage 25, explanations 20, subgroup and decay findings 25, decision 20, reproducibility 10.
 
 ## Prerequisites
 

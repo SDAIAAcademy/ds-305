@@ -1,7 +1,7 @@
 {
- "package": "Amana-R top-up model",
+ "package": "Top-up default model",
  "version": "1.0",
- "owner": "Credit analytics team, Mizan Community Lending",
+ "owner": "Credit analytics team",
  "target": "default within 12 months of disbursement (1) or not (0)",
  "features": [
   "years_in_business",

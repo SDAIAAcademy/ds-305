@@ -7,10 +7,11 @@
 #
 # Day 2 · Session 4 (Decay and retraining cadence) · 25 min.
 #
-# Every number so far was measured on 2023 and 2024. How long will it hold? Mizan's loan book answers for
-# the version before: **Amana 1.0**, trained on 2019 and the first half of 2020, calibrated on the second
+# Every number so far was measured on 2023 and 2024. How long will it hold? The loan book of the lender
+# (a fictional community microfinance lender, the case organisation) answers for the version of the
+# credit model package before: **version 1.0**, trained on 2019 and the first half of 2020, calibrated on the second
 # half, and used for 2021 and 2022 without ever being retrained. The recipe is in the metadata, so you can
-# rebuild 1.0 on its own months and replay its two years. In October 2021 Mizan moved instalments from
+# rebuild 1.0 on its own months and replay its two years. In October 2021 the lender moved instalments from
 # cash at the branch to automatic deductions on a fixed date.
 #
 # **Reference state.** `data/history.csv` (60,000 applications of 2019 to 2022 with outcomes) and the
@@ -36,22 +37,22 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 hist = U.load("history")
 used = U.months_between(hist, U.USED).copy()
 used["quarter"] = U.quarter(used.month)
-v1 = U.v1()   # Amana 1.0: default model, Platt map, loss model and its 90% conformal threshold
+v1 = U.v1()   # version 1.0: default model, Platt map, loss model and its 90% conformal threshold
 calib_rows = U.months_between(hist, U.V1_CALIB)
 auc_ref = U.auc(calib_rows["default"], v1["model"].predict(U.X(calib_rows)))
-print(f"{len(hist):,} applications; Amana 1.0 used on {len(used):,} of them (2021 and 2022)")
+print(f"{len(hist):,} applications; version 1.0 used on {len(used):,} of them (2021 and 2022)")
 print(f"AUC of 1.0 on its own calib rows (its validation evidence): {auc_ref:.3f}; "
       f"loss interval half-width {v1['q']:,.0f} SAR; the change: {U.HISTORY_CHANGE}")
 
@@ -155,7 +156,7 @@ plt.show()
 # ## 4 · A cadence by expected cost (6')
 #
 # Each retraining cycle costs developer time and an independent validation before the new model may be
-# used. For a boosted model like Amana, Mizan's model risk team prices one cycle at **150,000 SAR** (about
+# used. For a boosted model like the package, the lender's model risk team prices one cycle at **150,000 SAR** (about
 # six weeks of validation). The cadence to recommend is the one with the lowest losses plus cycle costs.
 #
 # ✏️ **Exercise** · Add `cycle cost` and `total` columns to `summary` for a given cost per cycle, and return
@@ -199,7 +200,7 @@ U.keep("d2_4_cost", costed.round(0).to_dict())
 # ## 5 · The monitoring rule (4')
 #
 # A rule names a trigger and an action. Outcomes arrive late, so it acts on matured quarters, and it does
-# not wait for them when Mizan itself changes something.
+# not wait for them when the lender itself changes something.
 #
 # ✏️ **Exercise** · For one quarter, return `"revalidate"` if a product, collections or data-feed change
 # happened in it; else `"retrain"` if the AUC is more than 0.03 below the validation AUC; else
@@ -241,7 +242,7 @@ print(late.round(0).to_string())
 
 # %% [markdown]
 # **Look at.** The holdout evidence of 1.0 was true when it was measured and stopped being true within a
-# quarter of one decision Mizan made about collections. The loss intervals held throughout: one measure
+# quarter of one decision the lender made about collections. The loss intervals held throughout: one measure
 # staying green says nothing about the others. With outcomes six months late, no calendar schedule pays for
 # itself: after a known change the trigger is the change, and the fix is a model built on rows after it.
 #
@@ -256,7 +257,7 @@ print(late.round(0).to_string())
 # is cheaper to validate, such as a scorecard, crosses that line sooner.</details>
 #
 # <details><summary>3 · Which trigger would have caught the change soonest?</summary>
-# The event itself: Mizan knew in advance that collections would change. Outcome-based triggers wait for
+# The event itself: the lender knew in advance that collections would change. Outcome-based triggers wait for
 # loans to mature; a change trigger does not.</details>
 #
 # ## Carry forward

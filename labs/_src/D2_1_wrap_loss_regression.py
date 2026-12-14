@@ -7,12 +7,13 @@
 #
 # Day 2 · Session 1 (Conformal intervals) · 25 min.
 #
-# Amana's loss model predicts how many riyals Mizan loses if a loan defaults: one number per loan, with
+# The credit model package's loss model predicts how many riyals the lender (a fictional community
+# microfinance lender, the case organisation) loses if a loan defaults: one number per loan, with
 # no statement of how wrong it can be. You wrap it in split conformal intervals from the calib defaults
 # and check, on the holdout defaults, that 90% of real losses fall inside. Then you confirm the same
 # numbers with a library, MAPIE.
 #
-# **Reference state.** `package/amana_loss.txt`; the defaulted loans of the calib and holdout rows.
+# **Reference state.** `package/model_loss.txt`; the defaulted loans of the calib and holdout rows.
 #
 # **Tasks**
 # - [ ] 1 · Score the calib defaults: absolute residuals (4')
@@ -33,13 +34,13 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 cal, hold = U.defaults("calib"), U.defaults("holdout")
@@ -138,7 +139,7 @@ ax.set_title("Split conformal intervals, holdout defaults", loc="left"); plt.sho
 # ## 5 · The same with MAPIE (6')
 #
 # MAPIE expects a scikit-learn regressor. `prefit=True` tells it the model is already trained, so it only
-# conformalizes. The wrapper below hands it Amana's loss model.
+# conformalizes. The wrapper below hands it the package's loss model.
 #
 # ✏️ **Exercise** · Conformalize on the calib defaults and return MAPIE's intervals for the holdout
 # defaults, shape `(n, 2)`.
@@ -147,8 +148,8 @@ ax.set_title("Split conformal intervals, holdout defaults", loc="left"); plt.sho
 from sklearn.base import BaseEstimator, RegressorMixin
 
 
-class AmanaLoss(RegressorMixin, BaseEstimator):
-    """Amana's loss model, already trained, seen by scikit-learn as a fitted regressor."""
+class PackageLoss(RegressorMixin, BaseEstimator):
+    """The package's loss model, already trained, seen by scikit-learn as a fitted regressor."""
 
     def fit(self, X, y=None):
         self.fitted_ = True
@@ -161,7 +162,7 @@ class AmanaLoss(RegressorMixin, BaseEstimator):
 def mapie_intervals(cal: pd.DataFrame, hold: pd.DataFrame) -> np.ndarray:
     # BEGIN SOLUTION
     from mapie.regression import SplitConformalRegressor
-    scr = SplitConformalRegressor(estimator=AmanaLoss().fit(None), confidence_level=0.9, prefit=True)
+    scr = SplitConformalRegressor(estimator=PackageLoss().fit(None), confidence_level=0.9, prefit=True)
     scr.conformalize(U.X(cal), cal.loss_sar)
     _, iv = scr.predict_interval(U.X(hold))
     return iv[:, :, 0]

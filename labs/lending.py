@@ -1,12 +1,12 @@
 """Helpers shared by every lab of Uncertainty, Interpretability and Model Validation (DS-305).
 
-The case: Mizan Community Lending, a fictional microfinance lender, and Amana, the model package its
-credit analytics team hands to the model risk team for validation. All data is synthetic
+The case: a fictional community microfinance lender (the case organisation) and its credit model package,
+which the lender's credit analytics team hands to the model risk team for validation. All data is synthetic
 (prepare_data.py, seed 305).
 
-    import mizan as U
+    import lending as U
     hold = U.load("holdout")                  # the validator's held-out rows (also "calib", "train", "later")
-    p = U.p_default(hold)                     # Amana's probability of default
+    p = U.p_default(hold)                     # the package's probability of default
     U.brier(hold["default"], p)               # proper scores, reliability, recalibration
     U.check(cond, "what is true")             # prints a tick, or stops with what went wrong
 
@@ -29,8 +29,8 @@ DATA = LABS / "data"
 PKG = LABS / "package"
 REF = DATA / "reference"
 OUT = LABS / "out"
-QUICK = os.getenv("MIZAN_QUICK", "0") == "1"
-WRITE_REF = os.getenv("MIZAN_WRITE_REF", "0") == "1"
+QUICK = os.getenv("LENDING_QUICK", "0") == "1"
+WRITE_REF = os.getenv("LENDING_WRITE_REF", "0") == "1"
 
 BUSINESS = ["retail", "food", "services", "crafts", "agriculture"]
 FEATURES = ["years_in_business", "household_size", "prior_loans", "prior_missed", "declared_income",
@@ -42,7 +42,7 @@ SEED = 305
 
 
 def pick(full, quick):
-    """The small value in quick mode (MIZAN_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (LENDING_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -70,7 +70,7 @@ _cache: dict = {}
 
 def load(part: str = "holdout") -> pd.DataFrame:
     """'train', 'calib', 'holdout' (rows of applications.csv), 'all', 'later' (the 2025 batch) or
-    'history' (Amana 1.0's record, 2019 to 2022)."""
+    'history' (the record of the package's version 1.0, 2019 to 2022)."""
     if part == "history":
         if "history" not in _cache:
             _cache["history"] = pd.read_csv(DATA / "history.csv")
@@ -100,7 +100,7 @@ def model(name: str = "default", folder: Path | None = None):
     import lightgbm as lgb
     key = (name, str(folder))
     if key not in _cache:
-        f = (folder or PKG) / (f"amana_{name}.txt" if folder is None else f"model_{name}.txt")
+        f = (folder or PKG) / f"model_{name}.txt"
         _cache[key] = lgb.Booster(model_file=str(f))
     return _cache[key]
 
@@ -123,7 +123,7 @@ def package_file(name: str) -> str:
 
 
 def keep(name: str, value) -> None:
-    """Save a reference result (only when MIZAN_WRITE_REF=1, which the course authors use)."""
+    """Save a reference result (only when LENDING_WRITE_REF=1, which the course authors use)."""
     if WRITE_REF:
         REF.mkdir(parents=True, exist_ok=True)
         (REF / f"{name}.json").write_text(json.dumps(value, indent=1, default=float) + "\n", encoding="utf-8",
@@ -394,10 +394,10 @@ def coverage_by(df: pd.DataFrame, covered, col: str, extra: dict | None = None) 
 
 # ------------------------------------------------------------------ Day 2: decay and retraining cadence
 HISTORY_CHANGE = "2021-10"          # instalments move to automatic deductions (prepare_data.history())
-V1_TRAIN = ("2019-01", "2020-07")   # Amana 1.0 trained on these months (start included, end excluded)
+V1_TRAIN = ("2019-01", "2020-07")   # version 1.0 trained on these months (start included, end excluded)
 V1_CALIB = ("2020-07", "2021-01")   # and calibrated on these
 USED = ("2021-01", "2023-01")       # the two years it was used
-V1_ROUNDS = 150                     # the developers' recipe for Amana 1.0 (the same in quick mode)
+V1_ROUNDS = 150                     # the developers' recipe for version 1.0 (the same in quick mode)
 SCHEDULES = {"never": [], "yearly": ["2022-01"], "half-yearly": ["2021-07", "2022-01", "2022-07"],
              "quarterly": ["2021-04", "2021-07", "2021-10", "2022-01", "2022-04", "2022-07", "2022-10"]}
 
@@ -418,7 +418,7 @@ def quarter(month) -> pd.Series:
 
 
 def v1() -> dict:
-    """Amana 1.0 rebuilt from its record: the developers' recipe on 2019-01 to 2020-06, Platt scaling and a
+    """Version 1.0 of the package rebuilt from its record: the developers' recipe on 2019-01 to 2020-06, Platt scaling and a
     90% split conformal threshold for its loss model on 2020-07 to 2020-12. Deterministic."""
     if "v1" not in _cache:
         import lightgbm as lgb
@@ -447,7 +447,7 @@ def retrain(month: str, window: int = 12, delay: int = 0, rounds: int | None = N
 
 
 def replay(retrain_months: list[str], window: int = 12, delay: int = 0, approve: float = 0.8) -> pd.DataFrame:
-    """Use Amana 1.0 from January 2021, retrain it in the listed months, and each month approve the
+    """Use version 1.0 from January 2021, retrain it in the listed months, and each month approve the
     `approve` share of applicants the model in use ranks safest. Per month: the model's age, its AUC
     and the losses (SAR) of the approved loans that defaulted."""
     h = months_between(load("history"), USED)

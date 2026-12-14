@@ -10,7 +10,7 @@
 # A reporting checklist turns "is it documented?" into items that are each present, partial or missing,
 # with the file that shows it. The course checklist has twelve items in three parts (conceptual soundness,
 # outcomes, monitoring), written for this course from the REFORMS reporting standards and model cards. You
-# score Amana against it and turn the gaps into a request to the developers.
+# score the credit model package against it and turn the gaps into a request to the developers.
 #
 # **Reference state.** `package/` and `data/checklist.json`.
 #
@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import mizan as U
+import lending as U
 
 checklist = U.checklist()
 card = U.package_file("model_card.md")

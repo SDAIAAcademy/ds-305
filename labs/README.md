@@ -1,7 +1,7 @@
 # Uncertainty, Interpretability and Model Validation: labs
 
-Every lab works on **Amana**, the credit model package that Mizan Community Lending (a fictional
-microfinance lender) has sent to its model risk team for validation. All data are synthetic, written by
+Every lab works on **the credit model package** that a fictional community microfinance lender (the case
+organisation) has sent to its model risk team for validation. All data are synthetic, written by
 `prepare_data.py` with seed 305 (the replay file by `_tools/replay_examples.py` from the later batch), and every lab runs on a laptop CPU or in Colab. No lab calls a language
 model, downloads a model or needs a key.
 
@@ -15,7 +15,7 @@ model, downloads a model or needs a key.
   outside the repository (for example `C:\uv305`) before `uv sync`.
 - **Check the setup first:** `00_setup_check.ipynb` loads the data and the package in under a minute.
 
-**Quick mode.** Set the environment variable `MIZAN_QUICK=1` to run the slower labs (refits, repeats)
+**Quick mode.** Set the environment variable `LENDING_QUICK=1` to run the slower labs (refits, repeats)
 with fewer rounds; the order of results is the same and the answer key notes the numbers that change.
 
 **Each lab starts from a reference state** that it rebuilds itself from `data/` and `package/`, so a
@@ -24,10 +24,10 @@ numbers and the capstone packages' planted problems are in `solutions/answer_key
 
 | Folder | Contents |
 |---|---|
-| `data/` | applications (train, calib, holdout), the 2025 later batch, the 2019 to 2022 record of Amana 1.0 (`history.csv`), a replay of 60 of its app applications through both feature paths, the checklist, the bias guide's types, the week's findings |
-| `package/` | Amana: three LightGBM models (default, grade, loss), model card, metadata, evidence |
-| `capstone/` | two more packages for the capstone: `renewal` (Amana-R) and `farm` (Amana-F) |
-| `mizan.py` | the course functions the labs import as `U` |
+| `data/` | applications (train, calib, holdout), the 2025 later batch, the 2019 to 2022 record of the package's version 1.0 (`history.csv`), a replay of 60 of its app applications through both feature paths, the checklist, the bias guide's types, the week's findings |
+| `package/` | the credit model package: three LightGBM models (default, grade, loss), model card, metadata, evidence |
+| `capstone/` | two more packages for the capstone: `renewal` (the top-up package) and `farm` (the farm package) |
+| `lending.py` | the course functions the labs import as `U` |
 
 | Unit | Session | Notebook |
 |---|---|---|

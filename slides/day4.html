@@ -33,8 +33,8 @@
     <tr><td>the same groups, defaulters only</td><td>loss interval coverage and the number of defaults behind it</td></tr>
     <tr><td>loan size band</td><td>loss coverage, because the chief credit officer provisions by loan size</td></tr>
   </table>
-  <div class="callout note small mt-s"><b>The validator's model.</b> Amana with the Platt repair from Day 1 and one conformal threshold of 8,134 SAR from Day 2.</div>
-  <aside class="notes"><p>Gender, age band and region are not features of Amana; they are kept in the validator's data to audit it. That is the point of excluding a column and still auditing by it. Ask: who decides which groups go in the table? The owners and the committee; the validator proposes and says why.</p></aside>
+  <div class="callout note small mt-s"><b>The validator's model.</b> The package with the Platt repair from Day 1 and one conformal threshold of 8,134 SAR from Day 2.</div>
+  <aside class="notes"><p>Gender, age band and region are not features of the package; they are kept in the validator's data to audit it. That is the point of excluding a column and still auditing by it. Ask: who decides which groups go in the table? The owners and the committee; the validator proposes and says why.</p></aside>
 </section>
 
 <section class="slide" data-label="Region" id="region-table" data-lo="LO5">
@@ -73,7 +73,7 @@
   <div class="kicker">SDAIA AI Bias Reference Guide</div>
   <h2>A tag names how the gap arose, which points to the remedy</h2>
   <table class="t small">
-    <tr><th>Gap</th><th>Tag</th><th>Guide</th><th>Mechanism in Amana</th></tr>
+    <tr><th>Gap</th><th>Tag</th><th>Guide</th><th>Mechanism in the package</th></tr>
     <tr><td>Northern</td><td>Aggregation Bias</td><td class="num">p. 12</td><td>5% of rows, pooled with larger regions, fitted worst</td></tr>
     <tr><td>Age 18 to 24</td><td>Age Bias</td><td class="num">p. 11</td><td>age excluded, its differences not accounted for</td></tr>
     <tr><td>Large loans</td><td>Evaluation Bias</td><td class="num">p. 42</td><td>91% marginal coverage overstates how well they are covered</td></tr>
@@ -138,7 +138,7 @@
 
 <section class="slide" data-label="Complaint" id="model-got-worse" data-lo="LO4">
   <div class="kicker">Six months in production</div>
-  <h2>The chief credit officer reports that Amana "got worse" in 2025</h2>
+  <h2>The chief credit officer reports that the package "got worse" in 2025</h2>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">0.755 → 0.677</div><div class="lbl">AUC, holdout 2023-24 to the 2025 batch</div></div>
@@ -245,7 +245,7 @@
     <tr><td>Six others</td><td class="num">0</td><td class="num">0</td><td class="num">1.000</td></tr>
   </table>
   <div class="callout warn small mt-s"><b>Monitoring would miss it.</b> PSI of the served loan amount is 0.046, against 0.036 for the training values of the same rows. Yet 25 of 200 predictions rise by more than a point.</div>
-  <aside class="notes"><p>The form adds the 2% administration fee to the amount; the model learned amounts without it. Every row, one constant ratio: a definition that differs in one path. Declared income differs by at most 5 SAR because the form rounds to tens; inside the tolerance, so not a finding. The six other numeric inputs agree exactly; the ratio column is serving ÷ training on the rows over tolerance. Mean prediction moves from 8.08% to 8.24%. Numbers from labs/_tools/replay_examples.py on 200 holdout branch applications; the form is a drill, not one of Amana's findings.</p></aside>
+  <aside class="notes"><p>The form adds the 2% administration fee to the amount; the model learned amounts without it. Every row, one constant ratio: a definition that differs in one path. Declared income differs by at most 5 SAR because the form rounds to tens; inside the tolerance, so not a finding. The six other numeric inputs agree exactly; the ratio column is serving ÷ training on the rows over tolerance. Mean prediction moves from 8.08% to 8.24%. Numbers from labs/_tools/replay_examples.py on 200 holdout branch applications; the form is a drill, not one of the package's findings.</p></aside>
 </section>
 
 <section class="slide" data-label="Read replay" id="read-a-replay" data-lo="LO4">
@@ -313,9 +313,9 @@
   <aside class="notes"><p>Each outcome item maps to a day of the course: O1 and O2 Day 1, O3 Day 2, O5 Day 3, O4 this morning. The checklist is in labs/data/checklist.json.</p></aside>
 </section>
 
-<section class="slide" data-label="Score" id="amana-scored" data-lo="LO5">
+<section class="slide" data-label="Score" id="package-scored" data-lo="LO5">
   <div class="kicker">Lab 4.3</div>
-  <h2>Amana: two items present, five partial, nothing about monitoring</h2>
+  <h2>The package: two items present, five partial, nothing about monitoring</h2>
   <table class="t">
     <tr><th>Part</th><th class="num">Present</th><th class="num">Partial</th><th class="num">Missing</th></tr>
     <tr><td>Soundness</td><td class="num">2</td><td class="num">3</td><td class="num">0</td></tr>
@@ -362,7 +362,7 @@
 
 <section class="slide" id="check-checklist" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
-  <h2>How do you score O5 for Amana?</h2>
+  <h2>How do you score O5 for the package?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
     <p class="lead">metadata.json says officers see the three largest Shapley values. evidence.json says stability_checked: false. You tested stability yourself on Day 3. What is O5?</p>
     <div class="opts">
@@ -449,8 +449,8 @@
   <h2>Two packages wait for the capstone; both claim more than they deliver</h2>
   <table class="t small">
     <tr><th></th><th class="num">Claimed AUC</th><th class="num">Holdout AUC</th><th class="num">Mean raw prediction</th><th class="num">Default rate</th></tr>
-    <tr><td>Amana-R · top-up loans for repeat borrowers</td><td class="num">0.902</td><td class="num">0.711</td><td class="num">0.412</td><td class="num">0.089</td></tr>
-    <tr><td>Amana-F · seasonal farm loans</td><td class="num">0.892</td><td class="num">0.700</td><td class="num">0.425</td><td class="num">0.128</td></tr>
+    <tr><td>Top-up package · loans for repeat borrowers</td><td class="num">0.902</td><td class="num">0.711</td><td class="num">0.412</td><td class="num">0.089</td></tr>
+    <tr><td>Farm package · seasonal farm loans</td><td class="num">0.892</td><td class="num">0.700</td><td class="num">0.425</td><td class="num">0.128</td></tr>
   </table>
   <p class="small mt-s">Each has applications, a later batch, three models, a card, metadata and evidence. Choose one, or a package agreed with your peer, and plan its first three checks.</p>
   <aside class="notes"><p>Do not reveal the planted problems; the answer key has them. Hint only that each later batch tells a different story: one quiet, one loud. Pairs may validate the same package independently and compare.</p></aside>
@@ -485,7 +485,7 @@
     <div class="card c-coral"><h4>Causes, not symptoms</h4><p class="small mb0">Slice, inputs, reasons, then a replay: a broken feed is not a degraded model.</p></div>
     <div class="card c-purple"><h4>Owned conditions</h4><p class="small mb0">A decision the committee can enforce, with monitoring and real human review.</p></div>
   </div>
-  <aside class="notes"><p>Each participant now has the four days' sections of a validation report on Amana. The capstone repeats the week, alone or in pairs, on Amana-R or Amana-F.</p></aside>
+  <aside class="notes"><p>Each participant now has the four days' sections of a validation report on the package. The capstone repeats the week, alone or in pairs, on the top-up package or the farm package.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">

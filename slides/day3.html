@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Recap in one sentence: probabilities repaired and benchmarked against a scorecard, intervals that hold on average and fail for large loans, and evidence with a shelf life. Today: the reasons. Every application at Mizan is shown to an officer with three reasons. The model card says they are the causes of risk. By the end of the day participants can say what they are instead.</p></aside>
+  <aside class="notes"><p>Recap in one sentence: probabilities repaired and benchmarked against a scorecard, intervals that hold on average and fail for large loans, and evidence with a shelf life. Today: the reasons. Every application at the lender (the case organisation, a fictional community microfinance lender) is shown to an officer with three reasons. The model card says they are the causes of risk. By the end of the day participants can say what they are instead.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -9,7 +9,7 @@
   <div class="kicker">Review of Day 2</div>
   <h2>Which statement about the loss intervals is supported?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">Amana's loss intervals cover 91% of holdout defaults and 77% of loans above 25,000 SAR. Amana 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence can go in the report?</p>
+    <p class="lead">The package's loss intervals cover 91% of holdout defaults and 77% of loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence belongs in the report?</p>
     <div class="opts">
       <div class="opt" data-why="Reads marginal coverage as a promise for every group">Every loan's interval holds 90% of the time</div>
       <div class="opt" data-ok>Coverage holds overall, not for large loans, and says nothing about ranking</div>
@@ -47,7 +47,7 @@
     return log_loss(y, predict(d)) - base</code></pre>
     <ul class="bullets small">
       <li>On the <b>holdout</b>: importance for new applicants, not memorised noise.</li>
-      <li>On the validator's model: Amana with the Platt repair, log loss 0.284.</li>
+      <li>On the validator's model: the package with the Platt repair, log loss 0.284.</li>
       <li>One shuffle is one draw: repeat and report the spread.</li>
     </ul>
   </div>
@@ -102,11 +102,11 @@
   <div class="kicker">Writing it up</div>
   <h2>Importance is not a causal lever</h2>
   <div class="cols cols-2">
-    <div class="card c-green"><h4>Supported</h4><p class="small mb0">Amana's holdout log loss depends most on the two income features, then on term and loan size.</p></div>
+    <div class="card c-green"><h4>Supported</h4><p class="small mb0">The package's holdout log loss depends most on the two income features, then on term and loan size.</p></div>
     <div class="card c-coral"><h4>Not supported</h4><p class="small mb0">"Bank inflow matters more than declared income", or "raise inflow and defaults fall".</p></div>
   </div>
-  <div class="callout warn small mt-s"><b>The lever test.</b> An applicant parks 5,000 SAR in their account the month before applying. Amana's score falls, because inflow rose. Their ability to repay does not change: the model moved, the risk did not.</div>
-  <aside class="notes"><p>Lab 3.1 step 5. The first unsupported sentence ranks members of a correlated pair; the second is causal. Importance measures what the model loses without a feature on these rows. It says nothing about what happens to defaults if Mizan or an applicant changes that feature: that needs a designed change or a causal argument, and a credit policy built on importance invites gaming. The same holds for a scorecard's points from Day 1. The SDAIA AI Ethics Principles ask that AI systems be explainable to those affected: an explanation that ranks the wrong thing is not one.</p></aside>
+  <div class="callout warn small mt-s"><b>The lever test.</b> An applicant parks 5,000 SAR in their account the month before applying. The package's score falls, because inflow rose. Their ability to repay does not change: the model moved, the risk did not.</div>
+  <aside class="notes"><p>Lab 3.1 step 5. The first unsupported sentence ranks members of a correlated pair; the second is causal. Importance measures what the model loses without a feature on these rows. It says nothing about what happens to defaults if the lender or an applicant changes that feature: that needs a designed change or a causal argument, and a credit policy built on importance invites gaming. The same holds for a scorecard's points from Day 1. The SDAIA AI Ethics Principles ask that AI systems be explainable to those affected: an explanation that ranks the wrong thing is not one.</p></aside>
 </section>
 
 <section class="slide" id="check-permutation" data-lo="LO3">
@@ -242,16 +242,16 @@
       <li>For trees it is computed exactly and fast (TreeSHAP).</li>
       <li>They <b>add up</b>: base value plus the features' values equals the raw score of that applicant.</li>
     </ul>
-    <pre class="code s" data-file="Lab 3.3 · step 1"><code class="language-python">v = amana.predict(X10, pred_contrib=True)
+    <pre class="code s" data-file="Lab 3.3 · step 1"><code class="language-python">v = model.predict(X10, pred_contrib=True)
 # columns: one per feature, then the base
-raw = amana.predict(X10, raw_score=True)
+raw = model.predict(X10, raw_score=True)
 np.allclose(v.sum(axis=1), raw)   # True</code></pre>
   </div>
   <aside class="notes"><p>LightGBM computes TreeSHAP itself; the SHAP library's TreeExplainer gives the same numbers and nicer plots. The values are on the log-odds scale of the raw model, before the Platt repair; a monotone map after the model does not change which features push risk up.</p><p>Sources: Lundberg and Lee, A Unified Approach to Interpreting Model Predictions; LightGBM documentation.</p></aside>
 </section>
 
 <section class="slide" data-label="Reasons" id="reasons-to-officers" data-lo="LO3">
-  <div class="kicker">How Mizan uses them</div>
+  <div class="kicker">How the lender uses them</div>
   <h2>Officers see the three features that pushed risk up most</h2>
   <table class="t small">
     <tr><th>Applicant</th><th>Reasons shown</th></tr>
@@ -425,7 +425,7 @@ np.allclose(v.sum(axis=1), raw)   # True</code></pre>
 <!-- ======================= CLOSE ======================= -->
 <section class="slide" data-label="Wrap-up" id="wrap-up">
   <div class="kicker">Day 3 · three things to keep</div>
-  <h2>What today showed about Amana's explanations</h2>
+  <h2>What today showed about the package's explanations</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal"><h4>Correlated features</h4><p class="small mb0">Group them: one importance, one reason. Single numbers measure reactions to impossible rows.</p></div>
     <div class="card c-cyan"><h4>Stability</h4><p class="small mb0">Top reasons survive five refits for 8 of 10 applicants; full sets of three for 1.</p></div>

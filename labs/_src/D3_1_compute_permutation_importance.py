@@ -7,11 +7,11 @@
 #
 # Day 3 · Session 1 (Permutation importance) · 25 min.
 #
-# Which features does Amana rely on? Permutation importance answers by breaking one feature at a time on
+# Which features does the credit model package rely on? Permutation importance answers by breaking one feature at a time on
 # the holdout and measuring how much worse the predictions get. You write it, repeat it to see its
 # spread, and then meet what it does with two income features that move together.
 #
-# **Reference state.** `package/amana_default.txt` with the Platt repair (`U.recalibrated`), the holdout rows.
+# **Reference state.** `package/model_default.txt` with the Platt repair (`U.recalibrated`), the holdout rows.
 #
 # **Tasks**
 # - [ ] 1 · Write permutation importance for one feature (7')
@@ -32,18 +32,18 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 hold = U.load("holdout")
 y = hold["default"].to_numpy()
-predict = U.recalibrated                     # the validator's version of Amana: Platt on the calib rows
+predict = U.recalibrated                     # the validator's version of the package: Platt on the calib rows
 base = U.log_loss(y, predict(hold))
 REPEATS = U.pick(10, 5)
 print(f"holdout log loss {base:.4f}; corr(log declared income, log bank inflow) = "
@@ -139,7 +139,7 @@ U.check(outside > 0.3, "single-feature shuffling sends many rows outside the dat
 # %%
 def may_and_may_not() -> dict:
     # BEGIN SOLUTION
-    return {"supported": "Amana's holdout log loss depends most on the two income features, and next on loan size and term.",
+    return {"supported": "The package's holdout log loss depends most on the two income features, and next on loan size and term.",
             "not supported": "Bank inflow matters more than declared income: each single-feature score mostly measures "
                              "how badly the model handles impossible combinations of the two."}
     # END SOLUTION

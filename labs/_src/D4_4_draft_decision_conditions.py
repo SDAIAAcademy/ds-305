@@ -7,7 +7,7 @@
 #
 # Day 4 · Session 4 (The fit-for-use decision) · 25 min.
 #
-# The model approval committee meets on Amana next week. It needs one of three decisions
+# The model approval committee meets on the credit model package next week. It needs one of three decisions
 # (fit, fit with conditions, not fit), the conditions, who reviews which applicants, and what is monitored.
 # You draft it from the week's findings, test that every high finding is answered, and then choose the
 # package you will validate in the capstone.
@@ -34,14 +34,14 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 findings = pd.DataFrame(json.loads((U.DATA / "findings.json").read_text(encoding="utf-8"))).set_index("id")
 print(findings[["lab", "impact", "supported"]].to_string())
@@ -127,8 +127,8 @@ U.keep("d4_4", decision)
 # %% [markdown]
 # ## 4 · The capstone packages (4')
 #
-# Two course packages wait in `capstone/`: **Amana-R** (top-up loans for repeat borrowers) and **Amana-F**
-# (seasonal farm loans). Each has applications, a later batch, three models, a card, metadata and evidence.
+# Two course packages wait in `capstone/`: **the top-up package** (top-up loans for repeat borrowers) and
+# **the farm package** (seasonal farm loans). Each has applications, a later batch, three models, a card, metadata and evidence.
 # A first look tells you where each one's validation will spend its time.
 #
 # ✏️ **Exercise** · For each package, return the claimed AUC, the holdout AUC, the mean raw prediction
@@ -188,7 +188,7 @@ U.check(pick in ("renewal", "farm", "peer") and len(plan) >= 1, "a package and a
 # **Stretch, done.**
 
 # %%
-print("If the committee approves Amana without conditions, Northern and young applicants will keep being "
+print("If the committee approves the package without conditions, Northern and young applicants will keep being "
       "priced on risks 5 to 7 points lower than they are, and every app application since March is being "
       "scored on a broken input. The conditions are what make the model's evidence true in use.")
 

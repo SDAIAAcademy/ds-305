@@ -8,8 +8,9 @@
 - Day 3 session 1: "Importance is not a causal lever", stated as a heading with the example of what changing a feature would and would not do.
 - Day 4: session 1 recalls AE-201's interval rule without re-teaching it; session 3 is "The validator's checklist" only, with one recall line for the model card; the decision lab adds the cadence finding (F7) and a change trigger in condition C5.
 - Outcomes: LO1 to LO4 rewritten; new LO6 for the scorecard. Capstone rubric line "Subgroup and decay findings".
-- Data: `labs/data/history.csv`, four years of applications with a collections change in October 2021 (`prepare_data.py history`). Helpers for scorecards and replays in `mizan.py`; the income-shift helpers removed.
+- Data: `labs/data/history.csv`, four years of applications with a collections change in October 2021 (`prepare_data.py history`). Helpers for scorecards and replays in the course helper module; the income-shift helpers removed.
 - Practice questions: 22 added across all 16 sessions; `d1-calib-rows`, `d2-shift-width` and `d2-monitor` removed; `d1-platt-auc` moved to session 2.
+- Case names: the case organisation and its model package are described instead of named (a fictional community microfinance lender, "the lender"; "the credit model package", its version 1.0, the top-up package and the farm package). The course helper is now `labs/lending.py` (environment variables `LENDING_QUICK` and `LENDING_WRITE_REF`) and the package's model files are `labs/package/model_*.txt`.
 - Sources: Siddiqi, Intelligent Credit Scoring; Gama and others, A Survey on Concept Drift Adaptation. Tibshirani and others on covariate-shift conformal prediction removed with the shift session.
 
 ## 2027.2.0 (2026-11-24)

@@ -7,21 +7,21 @@
 #
 # Day 1 · Session 3 (Scorecards when reasons must be given) · 25 min.
 #
-# Mizan must tell a declined applicant why. Amana is a boosted model with a calibration map in front of
-# it; its reasons have to be computed afterwards. A points scorecard is its own reason: every applicant's
+# The lender (a fictional community microfinance lender, the case organisation) must tell a declined
+# applicant why. Its credit model package is a boosted model with a calibration map in front of it; its reasons have to be computed afterwards. A points scorecard is its own reason: every applicant's
 # score is a sum of points, and the points lost are the reasons. As the validator you build one as a
 # benchmark, on your calib rows, and judge both on the holdout. If the scorecard is as good within noise,
 # the case for the boosted model has to be made on something else.
 #
-# **Reference state.** The calib and holdout rows, `U.recalibrated` (Amana after the Platt map of Lab 1.2)
-# and the scorecard helpers in `mizan.py`. Nothing from another lab.
+# **Reference state.** The calib and holdout rows, `U.recalibrated` (the package after the Platt map of Lab 1.2)
+# and the scorecard helpers in `lending.py`. Nothing from another lab.
 #
 # **Tasks**
 # - [ ] 1 · Bin four characteristics and check each is monotone (5')
 # - [ ] 2 · Fit the logistic regression on the bins (4')
 # - [ ] 3 · Turn the coefficients into points: 20 points double the odds (6')
 # - [ ] 4 · Read two reasons straight from the points (4')
-# - [ ] 5 · Compare with Amana on the same rows, with a paired interval (6')
+# - [ ] 5 · Compare with the package on the same rows, with a paired interval (6')
 # - [ ] ✱ Stretch · Add business type as a fifth characteristic and see whether the gap moves
 
 # %%
@@ -35,13 +35,13 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 cal, hold = U.load("calib"), U.load("holdout")
@@ -170,7 +170,7 @@ lead = pd.Series([r[0] if r else "none" for r in U.reasons(hold, table)]).value_
 print("\nfirst reason across the holdout:\n" + lead.to_string())
 
 # %% [markdown]
-# ## 5 · Against Amana, on the same rows (6')
+# ## 5 · Against the package, on the same rows (6')
 #
 # Both models are judged on the holdout, row for row. The paired bootstrap resamples the applicants once
 # per draw and recomputes both AUCs on the same draw, so the interval is for the **difference**.
@@ -179,14 +179,14 @@ print("\nfirst reason across the holdout:\n" + lead.to_string())
 # `"scorecard"` or `"boosted"`, given the table and the interval.
 
 # %%
-p_amana = U.recalibrated(hold)
+p_pkg = U.recalibrated(hold)
 compare = pd.DataFrame({
-    "Amana (boosted + Platt)": {"AUC": U.auc(y, p_amana), "Brier": U.brier(y, p_amana), "log loss": U.log_loss(y, p_amana)},
+    "package (boosted + Platt)": {"AUC": U.auc(y, p_pkg), "Brier": U.brier(y, p_pkg), "log loss": U.log_loss(y, p_pkg)},
     "scorecard (4 characteristics)": {"AUC": U.auc(y, p_card), "Brier": U.brier(y, p_card), "log loss": U.log_loss(y, p_card)},
 }).T.round(4)
 print(compare.to_string())
-d, lo, hi = U.paired_auc_difference(y, p_amana, p_card, n_boot=U.pick(1000, 200))
-print(f"\nAUC of Amana minus the scorecard: {d:+.4f}, 95% paired interval {lo:+.4f} to {hi:+.4f}")
+d, lo, hi = U.paired_auc_difference(y, p_pkg, p_card, n_boot=U.pick(1000, 200))
+print(f"\nAUC of the package minus the scorecard: {d:+.4f}, 95% paired interval {lo:+.4f} to {hi:+.4f}")
 U.keep("d1_3", {"compare": compare.to_dict(), "auc_diff": [round(d, 4), round(lo, 4), round(hi, 4)]})
 
 
@@ -221,12 +221,12 @@ A_cal["business_type"], A_hold["business_type"] = cal.business_type, hold.busine
 Xc = pd.get_dummies(A_cal.astype(str), drop_first=True)
 Xh = pd.get_dummies(A_hold.astype(str), drop_first=True).reindex(columns=Xc.columns, fill_value=0)
 p5 = LogisticRegression(C=1e6, max_iter=3000).fit(Xc, y_cal).predict_proba(Xh)[:, 1]
-d5, lo5, hi5 = U.paired_auc_difference(y, p_amana, p5, n_boot=U.pick(1000, 200))
+d5, lo5, hi5 = U.paired_auc_difference(y, p_pkg, p5, n_boot=U.pick(1000, 200))
 print(f"five characteristics: AUC {U.auc(y, p5):.4f}, Brier {U.brier(y, p5):.4f}; "
-      f"Amana minus this card {d5:+.4f} ({lo5:+.4f} to {hi5:+.4f})")
+      f"package minus this card {d5:+.4f} ({lo5:+.4f} to {hi5:+.4f})")
 
 # %% [markdown]
-# **Look at.** The comparison is on the validator's rows, with the same map in front of Amana that the
+# **Look at.** The comparison is on the validator's rows, with the same map in front of the package that the
 # report recommends. "Within noise" is a statement about these 10,000 rows; it is not a claim that the two
 # models are equal everywhere, and the subgroup checks of Lab 1.4 apply to the scorecard too.
 #
@@ -246,4 +246,4 @@ print(f"five characteristics: AUC {U.auc(y, p5):.4f}, Brier {U.brier(y, p5):.4f}
 # ## Carry forward
 #
 # A benchmark, not a replacement: the report says the boosted model's advantage is not shown on these rows.
-# Lab 1.4 continues with Amana's Platt-repaired probabilities.
+# Lab 1.4 continues with the package's Platt-repaired probabilities.

@@ -7,7 +7,7 @@ Writes data/replay_app.csv for the stretch of Lab 4.2 and prints the numbers of 
 examples (the slides on replay and the practice question). Seed 3052; reads data/ only, so
 prepare_data.py and every other file stay as they are. All values are synthetic.
 
-The training path is the warehouse job that built Amana's training table: it rebuilds each feature from
+The training path is the warehouse job that built the package's training table: it rebuilds each feature from
 the source records, in riyals, to the riyal. The serving path is what the scoring service received and
 logged on the day. A replay takes applications that were scored, runs them through both paths and
 compares the values row by row: the records are the same, so any difference is in the paths.
@@ -22,7 +22,7 @@ import pandas as pd
 
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
-import mizan as U  # noqa: E402
+import lending as U  # noqa: E402
 
 SEED = 3052
 NUMERIC = [f for f in U.FEATURES if f not in U.CATEGORICAL]

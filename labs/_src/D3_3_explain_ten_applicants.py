@@ -12,7 +12,7 @@
 # ask whether the reasons would be the same if the developers had trained the same model again on a
 # slightly different sample.
 #
-# **Reference state.** `package/amana_default.txt`, the training rows (for the refits) and the holdout rows.
+# **Reference state.** `package/model_default.txt`, the training rows (for the refits) and the holdout rows.
 # The refits follow the developers' recipe in `metadata.json` (`U.refit_default`).
 #
 # **Tasks**
@@ -34,18 +34,18 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 ten = U.load("holdout").sample(n=10, random_state=U.SEED).reset_index(drop=True)
 X10 = U.X(ten)
-amana = U.model("default")
+model = U.model("default")
 print(ten[["app_id", "declared_income", "bank_inflow", "loan_amount", "term_months", "prior_missed"]].to_string(index=False))
 
 # %% [markdown]
@@ -67,9 +67,9 @@ def shapley(booster, X: pd.DataFrame) -> pd.DataFrame:
 
 # %%
 try:
-    sv = shapley(amana, X10)
+    sv = shapley(model, X10)
 except NotImplementedError:
-    sv = U.shap_values(amana, X10)
+    sv = U.shap_values(model, X10)
 print(sv.round(2).to_string())
 
 # %% [markdown]
@@ -79,7 +79,7 @@ print(sv.round(2).to_string())
 # the property that makes Shapley values an accounting of one prediction.
 
 # %%
-raw = amana.predict(X10, raw_score=True)
+raw = model.predict(X10, raw_score=True)
 U.check(np.allclose(sv.sum(axis=1), raw, atol=1e-6), "for every applicant, the values add up to the raw score")
 reasons = U.top_reasons(sv, 3)
 for app, r in zip(ten.app_id, reasons):

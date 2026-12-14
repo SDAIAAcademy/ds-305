@@ -7,12 +7,12 @@
 #
 # Day 2 · Session 2 (Prediction sets) · 25 min.
 #
-# Amana's grade model gives each applicant three probabilities: on time (A), late but repaid (B) and
+# The credit model package's grade model gives each applicant three probabilities: on time (A), late but repaid (B) and
 # default (C). A branch officer sees the top grade only. You turn the probabilities into **prediction
 # sets** that contain the true grade 90% of the time, and read the size of each set as the model's
 # uncertainty about that applicant.
 #
-# **Reference state.** `package/amana_grade.txt`; the calib and holdout rows.
+# **Reference state.** `package/model_grade.txt`; the calib and holdout rows.
 #
 # **Tasks**
 # - [ ] 1 · Write the LAC score and its sets (7')
@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 cal, hold = U.load("calib"), U.load("holdout")

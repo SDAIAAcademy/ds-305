@@ -1,7 +1,7 @@
 {
- "package": "Amana",
+ "package": "Credit model package",
  "version": "2.1",
- "owner": "Credit analytics team, Mizan Community Lending",
+ "owner": "Credit analytics team",
  "target": "default within 12 months of disbursement (1) or not (0)",
  "features": [
   "years_in_business",
@@ -51,9 +51,9 @@
   "force_col_wise": true
  },
  "outputs": {
-  "amana_default.txt": "probability of default",
-  "amana_grade.txt": "probabilities of grades A, B, C",
-  "amana_loss.txt": "loss in riyals if the loan defaults"
+  "model_default.txt": "probability of default",
+  "model_grade.txt": "probabilities of grades A, B, C",
+  "model_loss.txt": "loss in riyals if the loan defaults"
  },
  "reasons_shown_to_officers": "the three features with the largest positive Shapley values",
  "monitoring": "none defined"

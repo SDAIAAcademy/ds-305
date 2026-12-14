@@ -14,7 +14,7 @@
 #
 # **AI policy: AI-off for the first reading of the coverage table.**
 #
-# **Reference state.** `package/amana_loss.txt`; the defaulted loans of the calib and holdout rows.
+# **Reference state.** `package/model_loss.txt`; the defaulted loans of the calib and holdout rows.
 #
 # **Tasks**
 # - [ ] 1 · Coverage and width by loan size and region (6')
@@ -35,13 +35,13 @@ if IN_COLAB:
     os.chdir("/content/ds-305/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("mizan.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("lending.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import mizan as U
+import lending as U
 
 plt = U.style()
 cal, hold = U.defaults("calib"), U.defaults("holdout")
