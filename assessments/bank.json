@@ -772,7 +772,7 @@
     {
       "id": "d2-recal-or-retrain",
       "type": "single",
-      "prompt": "Three months after a known collections change, a validator compares repairs for a default model, scoring each on all rows of the following year:\nas validated: AUC 0.69, mean predicted 8.8%;\nmap refitted on the three months since the change: AUC 0.69, mean predicted 9.5%;\nretrained on the last 12 months: AUC 0.71;\nretrained on the 3 months since the change: AUC 0.73.\nThe observed default rate is 10.2%, and AUC is the area under the curve. Which recommendation does the table support best?",
+      "prompt": "In a replay of last year, a validator compares repairs made three months after a known collections change, scoring each on the nine months that followed:\nas validated: AUC 0.69, mean predicted 8.8%;\nmap refitted on the three months since the change: AUC 0.69, mean predicted 9.5%;\nretrained on the last 12 months: AUC 0.71;\nretrained on the 3 months since the change: AUC 0.73.\nThe observed default rate is 10.2%, and AUC is the area under the curve. Which recommendation does the table support best?",
       "options": [
         "Refit the map only, since it moves the mean prediction 0.7 points towards the observed rate",
         "Retrain on the last 12 months, since more rows always give the better model",
