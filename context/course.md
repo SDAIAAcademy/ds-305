@@ -204,7 +204,7 @@ Lab 1.1 · 25 min
 
 Read Amana's model card, metadata and evidence, recompute the claimed AUC on the validator's held-out rows, and mark each of six claims supported, unsupported or untestable with the evidence that decides it.
 
-[D1_1_mark_six_model.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D1_1_mark_six_model.ipynb)
+[D1_1_mark_six_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_1_mark_six_model.ipynb)
 
 - [ ] Open the package: card, metadata, evidence (5 min)
 - [ ] Recompute the AUC on the holdout (6 min)
@@ -318,7 +318,7 @@ Lab 1.2 · 25 min
 
 Write the Brier score, log loss and equal-count reliability bins, score Amana against the constant base-rate forecast on the holdout, and draw the diagram that shows its probabilities are about four times too high.
 
-[D1_2_compute_brier_score.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D1_2_compute_brier_score.ipynb)
+[D1_2_compute_brier_score.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb)
 
 - [ ] Write the Brier score and log loss (5 min)
 - [ ] Score Amana and the base-rate forecast (5 min)
@@ -417,7 +417,7 @@ Lab 1.3 · 25 min
 
 Fit Platt scaling and isotonic regression on the calib rows, score both on the holdout against the raw model, show that AUC does not move, and see what fitting on the wrong rows would have reported.
 
-[D1_3_recalibrate_two_methods.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D1_3_recalibrate_two_methods.ipynb)
+[D1_3_recalibrate_two_methods.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_3_recalibrate_two_methods.ipynb)
 
 - [ ] Fit Platt scaling on the calib rows (6 min)
 - [ ] Fit isotonic regression on the same rows (4 min)
@@ -513,7 +513,7 @@ Lab 1.4 · 25 min
 
 Break the recalibrated probabilities down by region and age band, put a 95% interval on each observed rate, and name the worst group: the young applicants and the small Northern region, which the model cannot see.
 
-[D1_4_break_calibration_down.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D1_4_break_calibration_down.ipynb)
+[D1_4_break_calibration_down.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_4_break_calibration_down.ipynb)
 
 - [ ] Write the calibration table by group (7 min)
 - [ ] Add a 95% interval to each observed rate (5 min)
@@ -666,7 +666,7 @@ Lab 2.1 · 25 min
 
 Wrap Amana's loss model in split conformal intervals from the calib defaults, check 90% coverage and width on the holdout defaults, and confirm the same numbers with MAPIE.
 
-[D2_1_wrap_loss_regression.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D2_1_wrap_loss_regression.ipynb)
+[D2_1_wrap_loss_regression.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_1_wrap_loss_regression.ipynb)
 
 - [ ] Score the calib defaults: absolute residuals (4 min)
 - [ ] Write the conformal threshold (6 min)
@@ -770,7 +770,7 @@ Lab 2.2 · 25 min
 
 Build LAC and adaptive prediction sets for grades A, B and C from the grade model, check 90% coverage on the holdout, and measure how set sizes differ by method and by true grade.
 
-[D2_2_build_prediction_sets.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D2_2_build_prediction_sets.ipynb)
+[D2_2_build_prediction_sets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_2_build_prediction_sets.ipynb)
 
 - [ ] Write the LAC score and its sets (7 min)
 - [ ] Coverage and set sizes (4 min)
@@ -866,7 +866,7 @@ Lab 2.3 · 25 min
 
 Measure the loss intervals' coverage by loan size and region, find the large loans near 77%, then compute one threshold per loan-size band and show every band back near 90% with wider intervals where they are needed.
 
-[D2_3_measure_subgroup_coverage.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D2_3_measure_subgroup_coverage.ipynb)
+[D2_3_measure_subgroup_coverage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_3_measure_subgroup_coverage.ipynb)
 
 - [ ] Coverage and width by loan size and region (6 min)
 - [ ] Write group-conditional thresholds (7 min)
@@ -962,7 +962,7 @@ Lab 2.4 · 25 min
 
 Tilt the holdout towards higher declared incomes at three strengths, measure the coverage the loss intervals and the grade sets lose, and see that the cost falls on the large loans.
 
-[D2_4_simulate_income_shift.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D2_4_simulate_income_shift.ipynb)
+[D2_4_simulate_income_shift.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_simulate_income_shift.ipynb)
 
 - [ ] Write the shifted sample (5 min)
 - [ ] Loss interval coverage at three strengths (7 min)
@@ -1117,7 +1117,7 @@ Lab 3.1 · 25 min
 
 Write permutation importance on the holdout with ten repeats, report the spread, then permute the two correlated income features together and see the pair matter less than either one shuffled alone.
 
-[D3_1_compute_permutation_importance.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D3_1_compute_permutation_importance.ipynb)
+[D3_1_compute_permutation_importance.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_1_compute_permutation_importance.ipynb)
 
 - [ ] Write permutation importance for one feature (7 min)
 - [ ] All features, ten repeats, with spread (5 min)
@@ -1219,7 +1219,7 @@ Lab 3.2 · 25 min
 
 Draw partial dependence and accumulated local effects for declared income, find where they disagree, and trace the disagreement to applicants whose declared income is set far from their bank inflow.
 
-[D3_2_show_where_partial.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D3_2_show_where_partial.ipynb)
+[D3_2_show_where_partial.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_2_show_where_partial.ipynb)
 
 - [ ] Write partial dependence for declared income (6 min)
 - [ ] Accumulated local effects from the helper (4 min)
@@ -1325,7 +1325,7 @@ Lab 3.3 · 25 min
 
 Explain ten applicants with LightGBM's exact tree Shapley values, check they add up to the prediction, then refit the model five times on bootstrap samples and build a stability panel of each applicant's top reason.
 
-[D3_3_explain_ten_applicants.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D3_3_explain_ten_applicants.ipynb)
+[D3_3_explain_ten_applicants.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_3_explain_ten_applicants.ipynb)
 
 - [ ] Shapley values for ten applicants (5 min)
 - [ ] Check that they add up (4 min)
@@ -1414,7 +1414,7 @@ Lab 3.4 · 25 min
 
 Refit the model with mobile-wallet months added, show that the new feature becomes a top reason far more often for older applicants, check its link with age, and write the caution for the validation report.
 
-[D3_4_show_how_correlated.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D3_4_show_how_correlated.ipynb)
+[D3_4_show_how_correlated.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_4_show_how_correlated.ipynb)
 
 - [ ] Refit with wallet months added (5 min)
 - [ ] Shapley values with and without it (5 min)
@@ -1570,7 +1570,7 @@ Lab 4.1 · 25 min
 
 Build one audit table of calibration, loss-interval coverage and error by region, age band, gender and channel, flag the gaps an interval supports, and tag each with a bias type from the national guide and a reason.
 
-[D4_1_tabulate_calibration_coverage.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D4_1_tabulate_calibration_coverage.ipynb)
+[D4_1_tabulate_calibration_coverage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_1_tabulate_calibration_coverage.ipynb)
 
 - [ ] The audit table for one column (7 min)
 - [ ] All four columns (4 min)
@@ -1708,7 +1708,7 @@ Lab 4.2 · 25 min
 
 Score the 2025 batch, find that the decline sits in the app channel from March, trace it to bank inflow arriving a thousand times too small, reject the income rise as a decoy, and write a memo with the cause and the action.
 
-[D4_2_find_seeded_cause.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D4_2_find_seeded_cause.ipynb)
+[D4_2_find_seeded_cause.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_2_find_seeded_cause.ipynb)
 
 - [ ] Score the batch by month and channel (6 min)
 - [ ] Feature stability in the failing slice (5 min)
@@ -1804,7 +1804,7 @@ Lab 4.3 · 25 min
 
 Score Amana against a 12-item course checklist drawn from REFORMS and model cards, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers.
 
-[D4_3_score_model_package.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D4_3_score_model_package.ipynb)
+[D4_3_score_model_package.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_3_score_model_package.ipynb)
 
 - [ ] Read the checklist (4 min)
 - [ ] Score each item with its evidence (9 min)
@@ -1900,7 +1900,7 @@ Lab 4.4 · 25 min
 
 Collect the week's findings, rate them, draft Amana's decision with conditions of use, human review and monitoring, test that every high finding has a condition, and choose the package for the capstone.
 
-[D4_4_draft_decision_conditions.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D4_4_draft_decision_conditions.ipynb)
+[D4_4_draft_decision_conditions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_4_draft_decision_conditions.ipynb)
 
 - [ ] Collect and rate the findings (6 min)
 - [ ] Draft the decision and its conditions (8 min)

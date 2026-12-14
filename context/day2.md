@@ -139,7 +139,7 @@ Lab 2.1 · 25 min
 
 Wrap Amana's loss model in split conformal intervals from the calib defaults, check 90% coverage and width on the holdout defaults, and confirm the same numbers with MAPIE.
 
-[D2_1_wrap_loss_regression.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D2_1_wrap_loss_regression.ipynb)
+[D2_1_wrap_loss_regression.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_1_wrap_loss_regression.ipynb)
 
 - [ ] Score the calib defaults: absolute residuals (4 min)
 - [ ] Write the conformal threshold (6 min)
@@ -243,7 +243,7 @@ Lab 2.2 · 25 min
 
 Build LAC and adaptive prediction sets for grades A, B and C from the grade model, check 90% coverage on the holdout, and measure how set sizes differ by method and by true grade.
 
-[D2_2_build_prediction_sets.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D2_2_build_prediction_sets.ipynb)
+[D2_2_build_prediction_sets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_2_build_prediction_sets.ipynb)
 
 - [ ] Write the LAC score and its sets (7 min)
 - [ ] Coverage and set sizes (4 min)
@@ -339,7 +339,7 @@ Lab 2.3 · 25 min
 
 Measure the loss intervals' coverage by loan size and region, find the large loans near 77%, then compute one threshold per loan-size band and show every band back near 90% with wider intervals where they are needed.
 
-[D2_3_measure_subgroup_coverage.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D2_3_measure_subgroup_coverage.ipynb)
+[D2_3_measure_subgroup_coverage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_3_measure_subgroup_coverage.ipynb)
 
 - [ ] Coverage and width by loan size and region (6 min)
 - [ ] Write group-conditional thresholds (7 min)
@@ -435,7 +435,7 @@ Lab 2.4 · 25 min
 
 Tilt the holdout towards higher declared incomes at three strengths, measure the coverage the loss intervals and the grade sets lose, and see that the cost falls on the large loans.
 
-[D2_4_simulate_income_shift.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D2_4_simulate_income_shift.ipynb)
+[D2_4_simulate_income_shift.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_simulate_income_shift.ipynb)
 
 - [ ] Write the shifted sample (5 min)
 - [ ] Loss interval coverage at three strengths (7 min)

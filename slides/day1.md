@@ -189,7 +189,7 @@ Lab 1.1 · 25 min
 
 Read Amana's model card, metadata and evidence, recompute the claimed AUC on the validator's held-out rows, and mark each of six claims supported, unsupported or untestable with the evidence that decides it.
 
-[D1_1_mark_six_model.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D1_1_mark_six_model.ipynb)
+[D1_1_mark_six_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_1_mark_six_model.ipynb)
 
 - [ ] Open the package: card, metadata, evidence (5 min)
 - [ ] Recompute the AUC on the holdout (6 min)
@@ -303,7 +303,7 @@ Lab 1.2 · 25 min
 
 Write the Brier score, log loss and equal-count reliability bins, score Amana against the constant base-rate forecast on the holdout, and draw the diagram that shows its probabilities are about four times too high.
 
-[D1_2_compute_brier_score.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D1_2_compute_brier_score.ipynb)
+[D1_2_compute_brier_score.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb)
 
 - [ ] Write the Brier score and log loss (5 min)
 - [ ] Score Amana and the base-rate forecast (5 min)
@@ -402,7 +402,7 @@ Lab 1.3 · 25 min
 
 Fit Platt scaling and isotonic regression on the calib rows, score both on the holdout against the raw model, show that AUC does not move, and see what fitting on the wrong rows would have reported.
 
-[D1_3_recalibrate_two_methods.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D1_3_recalibrate_two_methods.ipynb)
+[D1_3_recalibrate_two_methods.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_3_recalibrate_two_methods.ipynb)
 
 - [ ] Fit Platt scaling on the calib rows (6 min)
 - [ ] Fit isotonic regression on the same rows (4 min)
@@ -498,7 +498,7 @@ Lab 1.4 · 25 min
 
 Break the recalibrated probabilities down by region and age band, put a 95% interval on each observed rate, and name the worst group: the young applicants and the small Northern region, which the model cannot see.
 
-[D1_4_break_calibration_down.ipynb](https://sdaiaacademy.github.io/ds-305/labs/D1_4_break_calibration_down.ipynb)
+[D1_4_break_calibration_down.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_4_break_calibration_down.ipynb)
 
 - [ ] Write the calibration table by group (7 min)
 - [ ] Add a 95% interval to each observed rate (5 min)
