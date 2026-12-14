@@ -1,5 +1,17 @@
 # Changes
 
+## 2027.3.0 (2026-12-14)
+
+- Prerequisite: AE-201 Machine Learning Foundations and Model Evaluation replaces DS-204; slides that recalled DS-204 now recall AE-201 in one line.
+- Day 1: sessions 2 and 3 merged into session 2, "Proper scores and recalibration maps", with one lab (Lab 1.2, "Proper scores and a recalibration map"). New session 3, "Scorecards when reasons must be given": a points scorecard with reason codes, benchmarked against the package model with a paired bootstrap (new Lab 1.3, `D1_3_build_points_scorecard`). Session 4 now starts from AE-201's slice intervals and no longer teaches them.
+- Day 2: title "Intervals, and how long evidence holds". Session 4, "Coverage under shift", replaced by "Decay and retraining cadence": decay of the predecessor model across a collections change, recalibrate or retrain, replayed schedules priced by cost per cycle, and a monitoring trigger (new Lab 2.4, `D2_4_replay_decay_cadence`). The simulated-shift reweighting and weighted-calibration slides moved out (DS-404 owns coverage under shift).
+- Day 3 session 1: "Importance is not a causal lever", stated as a heading with the example of what changing a feature would and would not do.
+- Day 4: session 1 recalls AE-201's interval rule without re-teaching it; session 3 is "The validator's checklist" only, with one recall line for the model card; the decision lab adds the cadence finding (F7) and a change trigger in condition C5.
+- Outcomes: LO1 to LO4 rewritten; new LO6 for the scorecard. Capstone rubric line "Subgroup and decay findings".
+- Data: `labs/data/history.csv`, four years of applications with a collections change in October 2021 (`prepare_data.py history`). Helpers for scorecards and replays in `mizan.py`; the income-shift helpers removed.
+- Practice questions: 22 added across all 16 sessions; `d1-calib-rows`, `d2-shift-width` and `d2-monitor` removed; `d1-platt-auc` moved to session 2.
+- Sources: Siddiqi, Intelligent Credit Scoring; Gama and others, A Survey on Concept Drift Adaptation. Tibshirani and others on covariate-shift conformal prediction removed with the shift session.
+
 ## 2027.2.0 (2026-11-24)
 
 - Added: replaying the same applications through the training path and the serving path to tell a broken path from a changed population, `replay-same-records`, `replay-diff-table` and `read-a-replay` (day 4, session 2), with a parallel example of a new branch tablet form.
