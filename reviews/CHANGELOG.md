@@ -12,6 +12,10 @@
 - Practice questions: 22 added across all 16 sessions; `d1-calib-rows`, `d2-shift-width` and `d2-monitor` removed; `d1-platt-auc` moved to session 2.
 - Case names: the case organisation and its model package are described instead of named (a fictional community microfinance lender, "the lender"; "the credit model package", its version 1.0, the top-up package and the farm package). The course helper is now `labs/lending.py` (environment variables `LENDING_QUICK` and `LENDING_WRITE_REF`) and the package's model files are `labs/package/model_*.txt`.
 - Sources: Siddiqi, Intelligent Credit Scoring; Gama and others, A Survey on Concept Drift Adaptation. Tibshirani and others on covariate-shift conformal prediction removed with the shift session.
+- Review (2026-12-15): three practice items rewritten as cases with a stakeholder and a constraint
+  (`d2-cadence-cost`, `d2-decay-after-change`, `d4-cadence-condition`); the notes of `monotone-attributes` say that
+  weight of evidence coding is more constrained than one indicator per attribute; the answer key gives the
+  full-mode interval of the Lab 1.3 stretch (-0.0133 to +0.0105). Every solution notebook was run in full mode.
 
 ## 2027.2.0 (2026-11-24)
 

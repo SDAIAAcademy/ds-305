@@ -111,7 +111,7 @@ uv run jupyter lab</code></pre>
     <li>It will remain accurate for the next three years.</li>
     <li>The reasons shown to officers are the causes of an applicant's risk.</li>
   </ol>
-  <div class="callout note small mt-s"><b>Also in the package.</b> <code>metadata.json</code> (what they did) and <code>evidence.json</code> (what they measured). Read all three before computing anything.</div>
+  <div class="callout note small mt-s"><b>Also in the package.</b> <code>metadata.json</code> (what they did) and <code>evidence.json</code> (what they measured). Read all three first.</div>
   <aside class="notes"><p>Read the six claims aloud and take a show of hands on claim 2: who believes it? Do not resolve any claim now; the lab does. The answer key is in the lab notebook's check cell and in labs/solutions/answer_key.md: unsupported 1, 2, 4; supported 3; untestable 5, 6.</p></aside>
 </section>
 
@@ -335,7 +335,7 @@ def log_loss(y, p):
     <tr><td>Years in business</td><td>0 to 2: 14.0% · 3 to 8: 8.6% · 9 or more: 5.7%</td></tr>
   </table>
   <div class="callout warn small mt-s"><b>What goes wrong.</b> Bins that go up and down: read as a reason, more debt helped.</div>
-  <aside class="notes"><p>From the Lab 1.3 solution run. The instalment share is the monthly instalment (loan amount over term) divided by monthly bank inflow. The bins are cut by hand, which is part of a scorecard's cost: someone must own them. Weight of evidence coding gives the same fit for bins as one indicator per attribute; the lab uses indicators because they read directly.</p></aside>
+  <aside class="notes"><p>From the Lab 1.3 solution run. The instalment share is the monthly instalment (loan amount over term) divided by monthly bank inflow. The bins are cut by hand, which is part of a scorecard's cost: someone must own them. Weight of evidence coding, common in practice, fits one coefficient per characteristic instead of one per attribute, so it is more constrained; the lab uses indicators because they read directly.</p></aside>
 </section>
 
 <section class="slide" data-label="Points" id="points-double-odds" data-lo="LO6">

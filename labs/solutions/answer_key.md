@@ -47,7 +47,7 @@ business. First reason across the holdout: years in business 3,464, instalment s
 inflow 1,768, prior missed 493, none 839. Holdout: the package after Platt AUC 0.7555, Brier 0.0809; scorecard
 AUC 0.7521, Brier 0.0806, log loss 0.2837. AUC difference +0.0034, paired 95% interval -0.0085 to +0.0148
 (quick mode, 200 draws: -0.0082 to +0.0145). Recommendation with reasons required: the scorecard.
-Stretch, business type added: AUC 0.7566, difference -0.0011 (-0.0139 to +0.0109).
+Stretch, business type added: AUC 0.7566, difference -0.0011 (-0.0133 to +0.0105; quick mode -0.0139 to +0.0109).
 
 **Lab 1.4.** After Platt, by region: Northern 508 rows, 8.66% predicted, 15.35% observed, interval
 12.48 to 18.75, outside; the other regions inside. By age band: 18-24, 1,201 rows, 12.71% predicted,
