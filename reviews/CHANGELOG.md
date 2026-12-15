@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.3.1 (2026-12-15)
+
+- Day 1, session 4: the notes of `calibration-by-region`, the first use of the Wilson interval, now say that DS-309 teaches it and why it suits a proportion (it stays inside 0 to 1 and keeps its coverage for small groups). The interval is used here as a tool; DS-309 is not a prerequisite.
+
 ## 2027.3.0 (2026-12-14)
 
 - Prerequisite: AE-201 Machine Learning Foundations and Model Evaluation replaces DS-204; slides that recalled DS-204 now recall AE-201 in one line.
