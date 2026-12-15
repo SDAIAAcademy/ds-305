@@ -2,21 +2,23 @@
 
 DS-305 Uncertainty, Interpretability and Model Validation. Everything here is synthetic:
 `labs/prepare_data.py`, seed 305. The numbers below are those of the solution runs in full mode, which is
-what participants run. Quick mode (`MIZAN_QUICK=1`) changes only Labs 3.1 to 3.4 (fewer repeats, a smaller
-sample, refits with fewer rounds); their quick-mode numbers are given where they differ.
+what participants run. Quick mode (`LENDING_QUICK=1`) changes only Labs 3.1 to 3.4 (fewer repeats, a smaller
+sample, refits with fewer rounds) and the number of bootstrap draws in Lab 1.3; their quick-mode numbers
+are given where they differ. Lab 2.4 gives the same numbers in both modes.
 
 ## What is planted
 
 | Planted problem | Where | Found in |
 |---|---|---|
-| The default model was trained on a 50/50 rebalanced sample: probabilities about four times too high | `package/metadata.json`, `training_settings.rebalanced` | Labs 1.1, 1.2, 1.3 |
+| The default model was trained on a 50/50 rebalanced sample: probabilities about four times too high | `package/metadata.json`, `training_settings.rebalanced` | Labs 1.1, 1.2 |
 | The claimed AUC (0.864) was measured on 4,000 training rows the shipped model was then retrained on | `package/evidence.json` against `metadata.json` | Lab 1.1 |
 | Region, age band and gender are not features; default risk is higher in the small Northern region (5% of applicants) and in the 18 to 24 band | the generator's risk terms | Labs 1.4, 4.1 |
-| Loss given default is wider for large loans and in the North (heteroscedastic) | the generator's loss spread | Labs 2.1, 2.3, 2.4, 4.1 |
+| Loss given default is wider for large loans and in the North (heteroscedastic) | the generator's loss spread | Labs 2.1, 2.3, 4.1 |
 | Declared income and bank inflow correlate (about 0.84 on the log scale); overstating income (declared far above inflow) raises risk | the generator's risk terms | Labs 3.1, 3.2, 3.3 |
-| Mobile-wallet months (not a feature of Amana) is longer for younger applicants and works as an age proxy when added | the generator | Lab 3.4 |
+| Mobile-wallet months (not a feature of the package) is longer for younger applicants and works as an age proxy when added | the generator | Lab 3.4 |
 | Later batch: from 2025-03, bank inflow of the app channel arrives in thousands of riyals (a feed change); a harmless nominal income rise of 8% is a decoy | `data/later_batch.csv` | Lab 4.2 |
-| Amana has no subgroup results, no calibration evidence, no stability check, no monitoring plan | `package/evidence.json`, `metadata.json` | Lab 4.3 |
+| Version 1.0's record, 2019 to 2022: in October 2021 instalments move to automatic deductions, so past missed payments weigh less (2.0 to 0.85 on the log-odds scale) and the instalment share more (2.0 to 9.0); incomes grow 0.3% a month and the base risk rises through 2022 | `data/history.csv`, `prepare_data.history()` | Lab 2.4 |
+| The package has no subgroup results, no calibration evidence, no stability check, no monitoring plan | `package/evidence.json`, `metadata.json` | Lab 4.3 |
 
 ## Day 1
 
@@ -28,13 +30,24 @@ unsupported because of proxies; as written it is supported, and Lab 3.4 is where
 
 **Lab 1.2.** Holdout: Brier 0.1986, log loss 0.5858, AUC 0.7555; base-rate forecast Brier 0.0895, log
 loss 0.3241. Ten bins of 1,000: lowest 0.076 predicted against 0.020 observed, highest 0.854 against
-0.314. ECE 0.304. Prior correction: Brier 0.0815. Murphy decomposition on the bins: reliability 0.117,
-resolution 0.008, uncertainty 0.089.
+0.314. ECE 0.304. Murphy decomposition on the bins: reliability 0.1174, resolution 0.0078, uncertainty
+0.0894 (sum 0.1990 against a Brier score of 0.1986). Prior correction: mean 0.098, Brier 0.0815. Maps on
+the calib rows, judged on the holdout: Platt Brier 0.0809, log loss 0.2840, ECE 0.0105, AUC 0.7555
+(unchanged), mean predicted 0.090; isotonic Brier 0.0809, log loss 0.2866, ECE 0.0115, AUC 0.7536. No map
+repairs the ranking, a group the score cannot see, or later drift. Stretch, 500 calib rows: log loss Platt
+0.2861, isotonic 0.3060. Either map is accepted with a reason; the reference repair (`U.recalibrated`) is
+Platt on the calib rows.
 
-**Lab 1.3.** Platt: Brier 0.0809, log loss 0.2840, ECE 0.0105, AUC 0.7555 (unchanged), mean predicted
-0.090. Isotonic: Brier 0.0809, log loss 0.2866, ECE 0.0115, AUC 0.7536. Isotonic fitted and scored on
-the holdout: ECE 0.0016. With 500 calib rows: log loss Platt 0.2861, isotonic 0.3060. Either choice is
-accepted with a reason; the reference repair (`U.recalibrated`) is Platt on the calib rows.
+**Lab 1.3.** Attribute default rates on the calib rows: instalment share below 20% 4.6%, 20 to 35% 11.2%,
+35% or more 26.6%; declared to inflow up to 1.3 6.6%, above 1.3 18.7%; prior missed none 8.2%, one or
+more 13.1%; years in business 0 to 2 14.0%, 3 to 8 8.6%, 9 or more 5.7%: all monotone. Points (20 double
+the odds, 600 at 50 to 1): 57, 29, 0 / 34, 0 / 19, 0 / 0, 18, 33; base points 461; holdout scores 461 to
+604, 33 distinct. First holdout applicant (M000009): 561, reasons instalment share then years in
+business. First reason across the holdout: years in business 3,464, instalment share 3,436, declared to
+inflow 1,768, prior missed 493, none 839. Holdout: the package after Platt AUC 0.7555, Brier 0.0809; scorecard
+AUC 0.7521, Brier 0.0806, log loss 0.2837. AUC difference +0.0034, paired 95% interval -0.0085 to +0.0148
+(quick mode, 200 draws: -0.0082 to +0.0145). Recommendation with reasons required: the scorecard.
+Stretch, business type added: AUC 0.7566, difference -0.0011 (-0.0133 to +0.0105; quick mode -0.0139 to +0.0109).
 
 **Lab 1.4.** After Platt, by region: Northern 508 rows, 8.66% predicted, 15.35% observed, interval
 12.48 to 18.75, outside; the other regions inside. By age band: 18-24, 1,201 rows, 12.71% predicted,
@@ -59,9 +72,20 @@ on 78 defaults. Per-band thresholds: large 13,256, medium 4,332, small 1,536 SAR
 476, 79). After: large 90.6%, medium 92.5%, small 86.1%; overall 91.2%; large-loan width 16,268 to
 26,422 SAR. Stretch (normalised score): large 86.1%, medium 97.6%, small 97.5%.
 
-**Lab 2.4.** Loss interval coverage at strengths 0, 0.5, 1, 1.5: 91.0, 88.4, 83.2, 77.1%; large-loan
-share 38.5, 47.5, 58.1, 69.4%; width moves less than 5%. Grade sets: 89.2, 89.3, 88.7, 88.0%. Within
-large loans at strength 1: 71.1%. Weighted conformal at strength 1: 93.6%.
+**Lab 2.4.** Version 1.0 rebuilt (150 rounds, the same in quick mode): AUC on its calib rows 0.773, loss
+interval half-width 7,384 SAR. By quarter (AUC, predicted, observed, coverage): 2021 Q1 0.764, 8.8%,
+8.4%, 89.7%; Q2 0.753, 8.9%, 9.3%, 89.0%; Q3 0.757, 9.0%, 10.1%, 89.4%; Q4 0.704, 8.7%, 9.5%, 92.0%;
+2022 Q1 0.698, 8.7%, 9.6%, 88.9%; Q2 0.691, 8.7%, 10.0%, 89.2%; Q3 0.695, 9.0%, 10.6%, 91.6%; Q4 0.684,
+8.9%, 10.6%, 87.7%. On 2022: as validated AUC 0.692, mean 8.8%; map refitted on 2021 Q4 0.692, 9.5%;
+retrained on 2021 0.710; retrained on October to December 2021 0.727; observed 10.2%. Replay losses on
+approved loans: never 22,292,400 SAR (mean monthly AUC 0.718), yearly 22,092,010 (0.727), half-yearly
+21,271,130 (0.734), quarterly 20,941,770 (0.734). At 150,000 SAR a cycle: half-yearly 21,721,130 lowest,
+then quarterly 21,991,770, yearly 22,242,010, never 22,292,400; break-even for quarterly 82,340 SAR a
+cycle. Savings against never with intervals over months: yearly 200,390 (-332,102 to 707,391),
+half-yearly 1,021,270 (323,085 to 1,753,476), quarterly 1,350,630 (820,668 to 1,943,691). Rule: none,
+none, recalibrate, revalidate, then retrain for every 2022 quarter. Stretch, six-month outcome delay:
+yearly saves -491,070, half-yearly 49,370, quarterly 222,480, none above its cycle cost. Trap: refitting
+the map on 2022 rows, whose outcomes are not known at the start of 2022.
 
 ## Day 3
 
@@ -116,7 +140,8 @@ feed. Cause: unit change in the app channel's bank inflow feed. Bias type: Measu
 missing, O4 missing, O5 partial, M1 missing, M2 missing. By part: soundness 2 present, 3 partial;
 outcomes 2 partial, 3 missing; monitoring 2 missing. Blocking gap: M1 (M2 accepted with a reason).
 
-**Lab 4.4.** High findings: F2, F3, F4, F8, F10, F11. Reference decision: fit with conditions, five
+**Lab 4.4.** High findings: F2, F3, F4, F8, F10, F11. F7 (no retraining cadence or change trigger,
+with version 1.0's decay as evidence) is medium: supported, medium impact. Reference decision: fit with conditions, five
 conditions with owners. Capstone first look: renewal claimed AUC 0.902, holdout 0.711, mean raw
 prediction 0.412 against 0.089, later batch AUC 0.713 with 0.081 predicted against 0.080 observed; farm
 claimed 0.892, holdout 0.700, mean raw 0.425 against 0.128, later batch AUC 0.686 with 0.140 predicted
@@ -124,16 +149,16 @@ against 0.173 observed.
 
 ## Capstone packages (trainer only)
 
-Both packages share Amana's planted problems: the claimed AUC was measured on training rows, the
+Both packages share the main package's planted problems: the claimed AUC was measured on training rows, the
 probabilities come from a 50/50 rebalanced sample, and no calibration, subgroup or stability evidence is
 supplied. In addition:
 
-- **Amana-R (renewal).** From April 2025 the app channel's prior-missed-payments feed stops arriving
-  (recorded as zero), so repeat borrowers who missed payments look clean. It is quieter than Amana's
+- **The top-up package (`renewal`).** From April 2025 the app channel's prior-missed-payments feed stops arriving
+  (recorded as zero), so repeat borrowers who missed payments look clean. It is quieter than the main package's
   fault: the overall later batch is calibrated (0.081 against 0.080), but the app channel's AUC falls
   from about 0.70 to 0.64 by June while its mean prior missed payments drop from about 0.25 to 0.00
   (PSI 1.6). The slice-by-month table and the PSI of prior missed payments find it.
-- **Amana-F (farm).** The later batch comes from a dry season: default rises for everyone (17.3% observed
+- **The farm package (`farm`).** The later batch comes from a dry season: default rises for everyone (17.3% observed
   against 14.0% predicted) with no change in the inputs, a shift in the base rate rather than a broken
   feed. The Northern region is under-predicted (24.0% observed against 15.1%). A good report says that
   recalibration on recent matured loans, not a feed fix, is the remedy, and that the North needs review.

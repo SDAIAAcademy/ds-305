@@ -2,10 +2,12 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "lightgbm>=4.5"]
 # ///
-"""Write the synthetic data and the model packages of Mizan Community Lending (DS-305).
+"""Write the synthetic data and the model packages of the case organisation, a fictional community
+microfinance lender (DS-305).
 
     cd labs
-    uv run python prepare_data.py
+    uv run python prepare_data.py            # everything
+    uv run python prepare_data.py history    # only data/history.csv
 
 Seed 305; the same files on every run. Everything is invented: the lender, the applicants and
 the models. What it writes:
@@ -14,7 +16,10 @@ the models. What it writes:
                                train 30,000 (the developers' rows), calib 10,000 and holdout 10,000
                                (the validator's rows)
     data/later_batch.csv       10,000 applications from January to June 2025, with outcomes
-    package/                   Amana, the package under validation: three LightGBM models as text files,
+    data/history.csv           the record of version 1.0, the version before: 24,000 applications of 2019
+                               and 2020 (its training and calib rows) and 36,000 of 2021 and 2022 (the
+                               two years it was used), with a change in October 2021 (history())
+    package/                   the credit model package under validation: three LightGBM models as text files,
                                the model card, metadata.json and the developers' evidence
     capstone/renewal/          a second package for the capstone (repeat borrowers' top-up loans)
     capstone/farm/             a third package for the capstone (seasonal farm loans)
@@ -52,8 +57,12 @@ CATEGORICAL = ["business_type", "channel"]
 def applicants(rng: np.random.Generator, n: int, months: list[str], *, base: float = -2.55,
                income_scale: float = 1.0, inflow_feed_fault_from: str | None = None,
                missed_feed_fault_from: str | None = None,
-               farm: bool = False, renewal: bool = False) -> pd.DataFrame:
-    """Draw n applications and their outcomes. All risk effects are on the log-odds scale."""
+               farm: bool = False, renewal: bool = False, pti_w: float = 9.0,
+               missed_w: float = 0.85) -> pd.DataFrame:
+    """Draw n applications and their outcomes. All risk effects are on the log-odds scale.
+
+    pti_w and missed_w weigh the instalment share and past missed payments; the defaults are the
+    world of 2023 and later. The history of version 1.0 (history()) uses other weights before its change."""
     region = rng.choice(REGIONS, n, p=REGION_P)
     age = rng.choice(AGES, n, p=AGE_P)
     age_i = np.array([AGES.index(a) for a in age])
@@ -80,7 +89,7 @@ def applicants(rng: np.random.Generator, n: int, months: list[str], *, base: flo
     loan = np.clip(np.round(true_income * rng.uniform(1.2, 4.0, n) * (term / 12) ** 0.5, -2), 3000, 90000)
     pti = loan / term / true_income                       # share of monthly income the instalment takes
 
-    z = (base + 9.0 * (pti - 0.2) - 0.45 * np.log1p(years) + 0.85 * prior_missed - 0.12 * np.minimum(prior_loans, 4)
+    z = (base + pti_w * (pti - 0.2) - 0.45 * np.log1p(years) + missed_w * prior_missed - 0.12 * np.minimum(prior_loans, 4)
          + 3.2 * np.maximum(np.log(declared / inflow) - 0.12, 0)
          + np.vectorize(BUSINESS_RISK.get)(business) + np.vectorize(REGION_RISK.get)(region)
          + np.vectorize(AGE_RISK.get)(age) - 0.08 * (gender == "F") + 0.12 * (channel == "app")
@@ -117,6 +126,43 @@ def applicants(rng: np.random.Generator, n: int, months: list[str], *, base: flo
     return df
 
 
+HISTORY_CHANGE = "2021-10"
+HISTORY_COLUMNS = ["month", "channel", "business_type", "years_in_business", "household_size", "prior_loans",
+                   "prior_missed", "declared_income", "bank_inflow", "loan_amount", "term_months", "default",
+                   "loss_sar"]
+
+
+def history(seed: int = SEED + 7) -> pd.DataFrame:
+    """The record of version 1.0 of the package, the version that 2.1 replaced (Day 2, Session 4).
+
+    1,000 applications a month in 2019 and 2020 (version 1.0 was trained and calibrated on them) and 1,500 a
+    month in 2021 and 2022, the two years it was used. Two things change:
+    - slowly: incomes grow 0.3% a month, and from January 2021 the base default risk rises a little each month;
+    - once, in October 2021: instalments move from cash at the branch, where officers rescheduled them freely,
+      to automatic deductions on a fixed date. Before, past missed payments weigh heavily and the instalment
+      share little (2.0 and 2.0); from October 2021 they weigh as in the data of 2023 and later (0.85 and 9.0).
+    Its own generator, so the other files do not change when it is added.
+    """
+    rng = np.random.default_rng(seed)
+    months = [f"{y}-{m:02d}" for y in (2019, 2020, 2021, 2022) for m in range(1, 13)]
+    parts = []
+    for i, month in enumerate(months):
+        after = month >= HISTORY_CHANGE
+        d = applicants(rng, 1000 if month < "2021-01" else 1500, [month], base=-2.70 + 0.016 * max(0, i - 24),
+                       income_scale=0.86 * 1.003 ** i, pti_w=9.0 if after else 2.0, missed_w=0.85 if after else 2.0)
+        parts.append(d[HISTORY_COLUMNS])
+    out = pd.concat(parts, ignore_index=True)
+    out.insert(0, "app_id", [f"H{i:06d}" for i in range(1, len(out) + 1)])
+    return out
+
+
+def write_history() -> None:
+    h = history()
+    h.to_csv(LABS / "data" / "history.csv", index=False, lineterminator="\n")
+    print("history:", len(h), "applications, default rate by year",
+          h.groupby(h.month.str[:4])["default"].mean().round(3).to_dict())
+
+
 def X(df: pd.DataFrame) -> pd.DataFrame:
     out = df[FEATURES].copy()
     out["business_type"] = out.business_type.map({b: i for i, b in enumerate(BUSINESS)}).astype(int)
@@ -150,17 +196,16 @@ def write_package(folder: Path, train: pd.DataFrame, holdout: pd.DataFrame, card
                   evidence: dict, grade_and_loss: bool = True) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     m = train_default(train)
-    prefix = "amana_" if folder.name == "package" else "model_"
-    m.save_model(folder / f"{prefix}default.txt")
+    m.save_model(folder / f"model_default.txt")
     if grade_and_loss:
         gcode = train.grade.map({"A": 0, "B": 1, "C": 2})
         g = lgb.train({**PARAMS, "objective": "multiclass", "num_class": 3},
                       lgb.Dataset(X(train), gcode, categorical_feature=CATEGORICAL), num_boost_round=250)
-        g.save_model(folder / f"{prefix}grade.txt")
+        g.save_model(folder / f"model_grade.txt")
         d = train[train["default"] == 1]
         loss = lgb.train({**PARAMS, "objective": "regression", "min_data_in_leaf": 30},
                          lgb.Dataset(X(d), d.loss_sar, categorical_feature=CATEGORICAL), num_boost_round=250)
-        loss.save_model(folder / f"{prefix}loss.txt")
+        loss.save_model(folder / f"model_loss.txt")
     # the developers' own headline numbers, measured on their holdout sample
     p = m.predict(X(holdout))
     evidence = {**evidence, "auc_holdout": round(auc(holdout["default"].to_numpy(), p), 3),
@@ -177,9 +222,9 @@ def auc(y: np.ndarray, p: np.ndarray) -> float:
     return float((ranks[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
 
 
-AMANA_CARD = """# Model card: Amana default model, version 2.1
+PACKAGE_CARD = """# Model card: credit default model, version 2.1
 
-Prepared by the credit analytics team of Mizan Community Lending. Synthetic, for training only.
+Prepared by the lender's credit analytics team. Synthetic, for training only.
 
 ## Intended use
 
@@ -228,7 +273,7 @@ def main() -> None:
     dev_holdout = train.sample(n=4000, random_state=SEED)       # the developers held out part of their own rows
     dev_train = train.drop(dev_holdout.index)
     meta = {
-        "package": "Amana", "version": "2.1", "owner": "Credit analytics team, Mizan Community Lending",
+        "package": "Credit model package", "version": "2.1", "owner": "Credit analytics team",
         "target": "default within 12 months of disbursement (1) or not (0)",
         "features": FEATURES, "categorical": {"business_type": BUSINESS, "channel": ["branch", "app"]},
         "excluded_on_purpose": ["gender", "age_band", "region", "wallet_months"],
@@ -236,8 +281,8 @@ def main() -> None:
         "training_settings": {"rebalanced": "non-defaults dropped at random to a 50/50 sample",
                               "library": "LightGBM", "rounds": 300, **{k: v for k, v in PARAMS.items()
                                                                      if k not in ("verbose", "num_threads")}},
-        "outputs": {"amana_default.txt": "probability of default", "amana_grade.txt": "probabilities of grades A, B, C",
-                    "amana_loss.txt": "loss in riyals if the loan defaults"},
+        "outputs": {"model_default.txt": "probability of default", "model_grade.txt": "probabilities of grades A, B, C",
+                    "model_loss.txt": "loss in riyals if the loan defaults"},
         "reasons_shown_to_officers": "the three features with the largest positive Shapley values",
         "monitoring": "none defined",
     }
@@ -247,7 +292,7 @@ def main() -> None:
     if pkg.exists():
         shutil.rmtree(pkg)
     # the package itself is trained on all training rows; its evidence was measured by the developers
-    write_package(pkg, train, dev_holdout, AMANA_CARD, meta, evidence)
+    write_package(pkg, train, dev_holdout, PACKAGE_CARD, meta, evidence)
 
     # capstone packages
     cap = LABS / "capstone"
@@ -272,8 +317,8 @@ def main() -> None:
         d.to_csv(folder / "applications.csv", index=False, lineterminator="\n")
         lb.to_csv(folder / "later_batch.csv", index=False, lineterminator="\n")
         tr = d[d.split == "train"]
-        title = {"renewal": "Amana-R top-up model, version 1.0", "farm": "Amana-F seasonal farm model, version 1.0"}[name]
-        card = AMANA_CARD.replace("Amana default model, version 2.1", title)
+        title = {"renewal": "Top-up default model, version 1.0", "farm": "Seasonal farm default model, version 1.0"}[name]
+        card = PACKAGE_CARD.replace("credit default model, version 2.1", title)
         m2 = dict(meta, package=title.split(",")[0], version="1.0",
                   outputs={"model_default.txt": "probability of default", "model_grade.txt": "probabilities of grades A, B, C",
                            "model_loss.txt": "loss in riyals if the loan defaults"})
@@ -281,7 +326,12 @@ def main() -> None:
         write_package(folder, tr, tr.sample(n=2000, random_state=SEED), card, m2, ev2)
     print("applications:", len(apps), "default rate", round(apps["default"].mean(), 4),
           "| later batch:", len(later), "default rate", round(later["default"].mean(), 4))
+    write_history()
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["history"]:
+        write_history()                                       # only data/history.csv; nothing else is rewritten
+    else:
+        main()

@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,29 +12,30 @@ source: "https://sdaiaacademy.github.io/ds-305/"
 
 Produce the evidence an independent validator needs: calibrated probabilities, intervals with guarantees, honest explanations and a fit-for-use decision
 
-Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, what drives its predictions, where it stops working and whom it fails. For Mizan Community Lending, a fictional microfinance lender, they repair calibration, wrap models in conformal intervals and prediction sets, test coverage by subgroup and under shift, show where explanations mislead, tabulate subgroup error and write a validation report against a published checklist. Fairness mitigation and documentation are DS-309.
+Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For a fictional community microfinance lender (the case organisation), they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.
 
 - **Audience:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
-- **Prerequisites:** DS-204 Machine Learning for Tabular Data: Baselines and Validation; DS-301 Regression and Generalised Linear Modelling; Trains and cross-validates a gradient-boosted classifier
-- **Case study:** Mizan Community Lending: Mizan Community Lending is a fictional microfinance lender whose credit analytics team hands its model package Amana (a default model, a three-grade model and a loss model) to the model risk team for independent validation. Participants are that team: on 50,000 synthetic applications, a held-out set and a later batch from 2025, they test the package's claims, repair calibration, wrap the models in conformal intervals and prediction sets, test what the explanations say and how stable they are, find the seeded cause of a decline, and decide whether Amana is fit for use and under which conditions. All data is synthetic and generated with a fixed seed.
+- **Prerequisites:** AE-201 Machine Learning Foundations and Model Evaluation; DS-301 Regression and Generalised Linear Modelling; Trains and cross-validates a gradient-boosted classifier
+- **Case study:** A fictional community microfinance lender: The lender's credit analytics team hands its credit model package (a default model, a three-grade model and a loss model) to the model risk team for independent validation. Participants are that team: on 50,000 synthetic applications, a held-out set, a later batch from 2025 and the record of the version before, they test the package's claims, repair calibration, benchmark it against a scorecard, wrap the models in conformal intervals and prediction sets, measure how long the evidence holds, test what the explanations say and how stable they are, find the seeded cause of a decline, and decide whether the package is fit for use and under which conditions. All data is synthetic and generated with a fixed seed.
 
 ## Outcomes
 
-- LO1 (Applied): Measure calibration with proper scores and reliability diagrams, recalibrate, and report the effect by subgroup, given a trained default classifier and a held-out set
-- LO2 (Applied): Implement conformal intervals and prediction sets and test coverage overall, by subgroup and under simulated shift, given a loss-amount regression and a three-grade risk classifier
-- LO3 (Applied): Apply permutation, accumulated-local-effect and Shapley-value explanations and test their stability across refits, given a boosted model with two correlated income features
-- LO4 (Performance): Diagnose why a model degrades on a later batch from slice metrics, coverage loss and changed explanations, given a shifted batch with a seeded cause
+- LO1 (Applied): Measure calibration with proper scores, reliability bins and the Brier decomposition, choose and apply a recalibration map, and report its effect by subgroup, given a trained default classifier and a held-out set
+- LO2 (Applied): Implement conformal intervals and prediction sets and test their coverage overall, by subgroup and over the model's life, given a loss-amount regression and a three-grade risk classifier
+- LO3 (Applied): Apply permutation, accumulated-local-effect and Shapley-value explanations, test their stability across refits and state what they cannot say about causes, given a boosted model with two correlated income features
+- LO4 (Performance): Diagnose why a model degrades over time from slice metrics, calibration and coverage by period and changed explanations, and set a retraining cadence and a monitoring trigger by expected cost, given a later batch with a seeded cause and a predecessor's two-year record
 - LO5 (Performance): Audit a model package for conceptual soundness, outcome performance and monitoring readiness and decide whether it is fit for use, given another team's model, documentation and data, with a reporting checklist and the national bias guide
+- LO6 (Applied): Build a points scorecard with reason codes and compare it with a boosted model on the same held-out rows with a paired interval, and recommend one where reasons must be given to applicants, given binned monotone characteristics
 
 ## Day 1: Can the probabilities be trusted
 
-Read the package as a validator, score its probabilities with proper scores, repair them and check the repair in every group
+Read the package as a validator, score and repair its probabilities, benchmark it against a scorecard that gives reasons, and check the repair in every group
 
 #### [day1#title] Can the probabilities be trusted
 
 *SDAIA Academy · Uncertainty, Interpretability and Model Validation*
 
-Day 1: Read the package as a validator, score its probabilities with proper scores, repair them and check the repair in every group
+Day 1: Read the package as a validator, score and repair its probabilities, benchmark it against a scorecard that gives reasons, and check the repair in every group
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-305
 
@@ -42,12 +43,12 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The course at a glance*
 
-- **Day 1 · Probabilities.** Read the claims, score the probabilities, repair them, check every group.
-- **Day 2 · Intervals.** Conformal intervals and prediction sets, by group and under shift.
+- **Day 1 · Probabilities.** Read the claims, score and repair the probabilities, benchmark a scorecard, check every group.
+- **Day 2 · Intervals.** Conformal intervals and sets by group, and how long the evidence holds.
 - **Day 3 · Explanations.** Importance, effect plots, Shapley values, and where they mislead.
 - **Day 4 · Decide.** Subgroup findings, a decline diagnosed, a checklist, a decision.
 
-> **Day 5 · Capstone.** An independent validation of another package, in a public repository, defended before a panel for eight minutes plus questions.
+> **Day 5 · Capstone.** An independent validation of another package, in a public repository, defended before a panel.
 
 #### [day1#evidence-not-opinion] A validator's job is evidence, and every number is rerun
 
@@ -59,11 +60,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **AI policy.** AI off for the entry and exit checks and for your first reading of a diagram or a coverage table. In labs an AI tutor may explain, not write code or findings. In the capstone anything goes, defended live.
 
-#### [day1#mizan-and-amana] Mizan Community Lending hands you Amana to validate
+#### [day1#lender-and-package] A lender hands you its credit model package to validate
 
 *One case study all week*
 
-A fictional microfinance lender. Its credit analytics team built **Amana** (أمانة); you are the independent model risk team.
+A fictional community microfinance lender (the case organisation). Its credit analytics team built **the credit model package**; you are the independent model risk team.
 
 - **Three models.** Probability of default, a grade (on time, late, default) and the loss in riyals if a loan defaults.
 - **Your data.** 50,000 applications from 2023 and 2024: 30,000 the developers trained on, 10,000 calib and 10,000 holdout rows that are yours.
@@ -75,7 +76,7 @@ A fictional microfinance lender. Its credit analytics team built **Amana** (أم
 
 1. **Colab:** open a notebook from the course page. Its first cell clones the repository and installs one package.
 2. **Locally:** the commands on the right, then `00_setup_check.ipynb` once.
-3. Every lab starts from a **supplied reference state**: the package, the data and the course functions in `mizan.py`. No lab needs your earlier run.
+3. Every lab starts from a **supplied reference state**: the package, the data and the course functions in `lending.py`. No lab needs your earlier run.
 
 ```bash
 # file: terminal (local option)
@@ -90,9 +91,9 @@ uv run jupyter lab
 *Today*
 
 - **Session 1 · What a validator needs**: Validation is evidence on conceptual soundness, outcomes and monitoring, and each claim in a model card is supported, unsupported or untestable
-- **Session 2 · Proper scores and reliability**: A proper score rewards honest probabilities; the Brier score, log loss and a reliability diagram show what AUC hides
-- **Session 3 · Recalibration**: Platt scaling and isotonic regression repair probabilities on rows the model never saw, and leave the ranking untouched
-- **Session 4 · Calibration by subgroup**: A model calibrated on average can be miscalibrated for a group it never saw as a feature; small groups need intervals
+- **Session 2 · Proper scores and recalibration maps**: Proper scores against the base rate show what AUC hides; a map fitted on held-out rows repairs the level, not the ranking
+- **Session 3 · Scorecards when reasons must be given**: Where reasons are owed to applicants, a scorecard that matches the boosted model within noise is the defensible choice
+- **Session 4 · Calibration by subgroup**: Calibrated on average can hide a group the model never saw; each group's gap needs its interval
 
 ### Session 1: What a validator needs
 
@@ -123,9 +124,9 @@ uv run jupyter lab
 | Question | Does my model work? | Where does it stop working, and for whom? |
 | Rows | Their training and test split | Rows they never touched: calib and holdout |
 | Output | A model and a card | Rated findings, conditions of use, a decision |
-| At Mizan | The credit analytics team | Your model risk team, reporting to the head of model risk |
+| At the lender | The credit analytics team | Your model risk team, reporting to the head of model risk |
 
-> **What goes wrong.** A validator who retrains the model has become a second developer. Repairs are recommended, and the developers own them.
+> **What goes wrong.** A validator who retrains the model has become a second developer; repairs belong to the developers.
 
 #### [day1#claims-evidence-verdicts] Every claim gets one of three verdicts
 
@@ -137,7 +138,7 @@ uv run jupyter lab
 
 > **The habit.** "Supported" needs evidence. Silence is not support.
 
-#### [day1#amana-six-claims] Amana's card makes six claims
+#### [day1#package-six-claims] The package's card makes six claims
 
 *The package you received*
 
@@ -148,7 +149,7 @@ uv run jupyter lab
 5. It will remain accurate for the next three years.
 6. The reasons shown to officers are the causes of an applicant's risk.
 
-> **Also in the package.** `metadata.json` (what they did) and `evidence.json` (what they measured). Read all three before computing anything.
+> **Also in the package.** `metadata.json` (what they did) and `evidence.json` (what they measured). Read all three first.
 
 #### [day1#headline-auc-rows] The claimed AUC came from rows the shipped model had seen
 
@@ -175,7 +176,7 @@ uv run jupyter lab
 | Conformal intervals | 90% coverage on average | Rows are exchangeable |
 | An explanation | What the model does | Not what causes default |
 
-> **What goes wrong.** A report that quotes the guarantee and drops the condition. The condition is where the next failure comes from.
+> **What goes wrong.** Quoting the guarantee and dropping the condition, where the next failure comes from.
 
 #### [day1#credit-data-personal] Validation data is applicants' personal data, even in a model risk team
 
@@ -185,24 +186,24 @@ uv run jupyter lab
 - A validator needs outcomes and predictions, not names: ask for the minimum, and ask the data protection officer.
 - Subgroup columns (age band, gender, region) are needed to audit the model and must not leak into it.
 
-- **In this course.** Every applicant is synthetic. The capstone uses the course packages or a peer's synthetic package; no real borrower data enters a repository.
+- **In this course.** Every applicant is synthetic; no real borrower data enters a repository.
 
 #### [day1#check-supported-claim] Which verdict does claim 4 get?
 
 *Checkpoint*
 
-**Question:** Amana's card says "performance is consistent across all customer groups". The evidence file has an overall AUC and no subgroup results. You have not yet computed anything by group. What is the verdict today?
+**Question:** The package's card says "performance is consistent across all customer groups". The evidence file has an overall AUC and no subgroup results. You have not yet computed anything by group. What is the verdict today?
 
 - A. Supported, since no gap has been found
 - B. Unsupported, since the package has no evidence for it
 - C. Untestable, since groups were not measured
-- D. No verdict until the subgroup tables of Lab 1.4 exist and are read
+- D. No verdict until Lab 1.4's subgroup tables exist
 
 #### [day1#lab-1-1] Six claims, three verdicts
 
 Lab 1.1 · 25 min
 
-Read Amana's model card, metadata and evidence, recompute the claimed AUC on the validator's held-out rows, and mark each of six claims supported, unsupported or untestable with the evidence that decides it.
+Read the package's model card, metadata and evidence, recompute the claimed AUC on the validator's held-out rows, and mark each of six claims supported, unsupported or untestable with the evidence that decides it.
 
 [D1_1_mark_six_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_1_mark_six_model.ipynb)
 
@@ -213,30 +214,19 @@ Read Amana's model card, metadata and evidence, recompute the claimed AUC on the
 - [ ] Rewrite one untestable claim as a test (3 min)
 - [ ] ✱ Stretch: Find out on which rows the developers measured their AUC, and say why it is higher
 
-### Session 2: Proper scores and reliability
+### Session 2: Proper scores and recalibration maps
 
-#### [day1#s2] Proper scores and reliability
+#### [day1#s2] Proper scores and recalibration maps
 
 *Session 2*
 
-- Compute the Brier score and log loss by hand and against a constant forecast
-- Draw a reliability diagram from equal-count bins
-- Explain why a model can rank well and still be miscalibrated
-
-#### [day1#ranking-not-probability] A model can rank applicants well and still state the wrong risk
-
-*Two different properties*
-
-- **0.755** AUC on the holdout: who is riskier than whom
-- **0.40** mean predicted default probability, against 0.10 observed
-
-- **Discrimination**: do defaulters get higher scores? AUC answers it, and ignores the scale.
-- **Calibration**: when the model says 20%, do 20% default? AUC is blind to it.
-- Officers read the score as a probability, so both matter.
+- Score probabilities with the Brier score and log loss against the base-rate forecast
+- Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample
+- Choose between a Platt and an isotonic map and state what no map can repair
 
 #### [day1#proper-scores] A proper score rewards the forecaster for saying what they believe
 
-*Scoring a probability*
+*From AE-201's calibration plot to a validator's score*
 
 ```python
 # file: Lab 1.2 · step 1
@@ -251,20 +241,20 @@ def log_loss(y, p):
 
 - Both are **proper**: the expected score is best when the forecast equals the true probability.
 - Accuracy at 0.5 is not: 0.51 and 0.99 score the same.
-- Log loss punishes a confident miss hard; Brier is bounded and easier to explain.
+- Log loss punishes a confident miss hard; Brier is bounded.
 
-#### [day1#beaten-by-base-rate] As a probability, Amana loses to the base rate
+#### [day1#beaten-by-base-rate] As a probability, the package loses to the base rate
 
 *A forecast that knows nothing*
 
 | Forecast on the holdout | Brier | Log loss | AUC |
 | --- | --- | --- | --- |
-| Amana, as shipped | 0.199 | 0.586 | 0.755 |
+| The package, as shipped | 0.199 | 0.586 | 0.755 |
 | Everyone gets the calib default rate | 0.090 | 0.324 | 0.500 |
 
 > **What goes wrong.** Reporting AUC alone. The model that ranks better is the worse probability by both proper scores.
 
-#### [day1#reliability-diagram-bins] A reliability diagram puts predicted against observed, bin by bin
+#### [day1#reliability-diagram-bins] Reliability bins put predicted against observed, bin by bin
 
 *Seeing calibration*
 
@@ -275,19 +265,9 @@ def log_loss(y, p):
 | Seventh | 0.484 | 0.108 |
 | Highest | 0.854 | 0.314 |
 
-- Sort by prediction, cut into **equal-count** bins, compare the means.
-- Perfect calibration lies on the diagonal.
-- Every Amana bin lies far below it. Expected calibration error: **0.30**.
-
-#### [day1#rebalancing-inflates] Trained on a 50/50 sample, applied where one in ten defaults
-
-*Why the curve is so low*
-
-1. **1 · Rebalance** Non-defaults dropped until half the rows default
-2. **2 · Train** The model learns odds for a world with 50% defaults
-3. **3 · Apply** About 10% default: every probability is inflated
-
-> **A quick check.** Rescaling the odds back to the true base rate brings the Brier score from 0.199 to 0.082. The proper repair is fitted on held-out rows: Session 3.
+- **Equal-count** bins: every observed rate rests on 1,000 applicants.
+- Every bin of the package lies far below the diagonal.
+- Expected calibration error: **0.30**. A summary, not a proper score.
 
 #### [day1#brier-decomposition] Brier = reliability minus resolution plus uncertainty
 
@@ -299,132 +279,178 @@ def log_loss(y, p):
 | Uncertainty (the base rate) | 0.089 |
 | Resolution (separation) | 0.008 |
 
-> **Read it.** Amana loses more to miscalibration than it gains from separating applicants. Recalibration removes most of the first term and leaves the other two.
+> **Read it.** The package loses more to miscalibration than it gains from separating applicants. A map can remove most of the first term; no model changes the second.
 
-#### [day1#check-proper-score] Which number shows that the probabilities are too high?
+#### [day1#rebalancing-inflates] Trained on a 50/50 sample, applied where one in ten defaults
 
-*Checkpoint*
+*Why every bin is so high*
 
-**Question:** A second team's model has AUC 0.78 on your holdout and accuracy 90% at a threshold of 0.5. Its mean predicted default probability is 0.31; the default rate is 0.09. Which result tells the committee the probabilities cannot be read as rates?
+1. **1 · Rebalance** Non-defaults dropped until half the rows default
+2. **2 · Train** The model learns odds for a world with 50% defaults
+3. **3 · Apply** About 10% default: every probability is inflated
 
-- A. The AUC of 0.78, which is high for a credit model
-- B. The accuracy of 90%
-- C. The model's training loss, reported by the developers at the end of fitting
-- D. A reliability diagram and a Brier score against the base rate
+> **A quick check.** Rescaling the odds to the true base rate takes Brier from 0.199 to 0.082; the report still uses a map fitted on set-aside rows.
 
-#### [day1#lab-1-2] Scores and a reliability diagram
+#### [day1#platt-and-isotonic] Platt and isotonic maps, fitted on the calib rows, judged on the holdout
 
-Lab 1.2 · 25 min
-
-Write the Brier score, log loss and equal-count reliability bins, score Amana against the constant base-rate forecast on the holdout, and draw the diagram that shows its probabilities are about four times too high.
-
-[D1_2_compute_brier_score.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb)
-
-- [ ] Write the Brier score and log loss (5 min)
-- [ ] Score Amana and the base-rate forecast (5 min)
-- [ ] Write equal-count reliability bins (6 min)
-- [ ] Draw the reliability diagram (5 min)
-- [ ] Name the cause in the metadata (4 min)
-- [ ] ✱ Stretch: Split the Brier score into reliability, resolution and uncertainty
-
-### Session 3: Recalibration
-
-#### [day1#s3] Recalibration
-
-*Session 3*
-
-- Fit Platt scaling and isotonic regression on a calibration split
-- Score both on separate held-out rows, never on the rows that fitted them
-- Choose a method and state what it cannot repair
-
-#### [day1#recap-ds204-calibration] You calibrated your own model before; now you repair someone else's
-
-*From DS-204*
-
-- **DS-204, Day 4.** Calibration measured by decile on your own model, repaired on unseen rows, lost again under drift.
-- **Here.** Two maps compared with proper scores, the rows each may touch, what no map can repair, and the check by group.
-
-#### [day1#repair-without-retraining] A recalibration map sits after the model and changes only the meaning of the score
-
-*Recalibration*
-
-**Amana** score, unchanged → **Map** fitted on the calib rows → **Probability** judged on the holdout
-
-- The map is monotone, so the ranking and the AUC do not move.
-- The developers can adopt it without retraining: it is a recommendation with evidence.
-
-#### [day1#platt-and-isotonic] Platt scaling fits one smooth curve; isotonic regression can step anywhere
-
-*Two methods*
-
-- **Platt scaling.** A logistic regression of the outcome on the logit of the score: two parameters, a smooth S-shaped map. Steady with few rows.
-- **Isotonic regression.** Any non-decreasing step function of the score. Flexible, needs many rows, can overfit a small calib set.
-
-```python
-# file: Lab 1.3 · step 1
-lr = LogisticRegression(C=1e6).fit(logit(p_cal).reshape(-1, 1), y_cal)
-platt = lambda q: lr.predict_proba(logit(q).reshape(-1, 1))[:, 1]
-```
-
-#### [day1#recalibration-results] Both maps cut the Brier score by more than half, and the AUC stays at 0.755
-
-*Lab 1.3 on the holdout*
+*Recalibration as a choice*
 
 | Holdout | Brier | Log loss | ECE | AUC |
 | --- | --- | --- | --- | --- |
-| Raw Amana | 0.199 | 0.586 | 0.304 | 0.755 |
-| Platt | 0.081 | 0.284 | 0.011 | 0.755 |
-| Isotonic | 0.081 | 0.287 | 0.012 | 0.754 |
+| Raw package | 0.199 | 0.586 | 0.304 | 0.755 |
+| Platt: logistic on the logit, two parameters | 0.081 | 0.284 | 0.011 | 0.755 |
+| Isotonic: any non-decreasing step | 0.081 | 0.287 | 0.012 | 0.754 |
 
-Both now beat the base rate (Brier 0.090, log loss 0.324).
-
-#### [day1#map-on-wrong-rows] A map judged on the rows that fitted it looks perfect
-
-*What goes wrong*
-
-- **0.002** ECE of isotonic fitted and scored on the holdout
-- **0.012** ECE of isotonic fitted on calib, scored on the holdout
-
-- Isotonic regression can follow the noise of the rows it was fitted on.
-- The honest error is six times larger.
-- Same mistake as the claimed AUC of Lab 1.1, one step later.
+- On 10,000 calib rows they tie; on 500, isotonic's log loss is 0.306, Platt's 0.286.
+- Choose Platt: as good, steadier, and it keeps the AUC exactly.
 
 #### [day1#what-no-map-repairs] A map of the score cannot see what the score cannot see
 
 *The limit of the repair*
 
-- It fixes the **average** relation between score and outcome.
-- It cannot fix a group whose risk differs at the **same score**: a column the model never had.
+- It fixes the **average** relation between score and outcome: the 50/50 inflation.
 - It cannot improve the ranking.
-- It holds while new applicants resemble the calib rows; a shift breaks it again.
+- It cannot fix a group whose risk differs at the **same score**.
+- It holds while new applicants resemble the calib rows; Day 2 asks how long.
 
-> **Next session.** Amana excludes region and age band on purpose. Is it calibrated within them?
-
-#### [day1#check-recalibration-rows] Where should the recalibration map be fitted?
+#### [day1#check-proper-score] Which number shows that the probabilities are too high?
 
 *Checkpoint*
 
-**Question:** You recommend Platt scaling for Amana. You have the 30,000 training rows, 10,000 calib rows and 10,000 holdout rows. Where do you fit the map, and where do you report its effect?
+**Question:** Another team's model has holdout AUC 0.78 and accuracy 90% at 0.5. Its mean predicted default probability is 0.31; the default rate is 0.09. Which result shows the probabilities cannot be read as rates?
 
-- A. Fit on the calib rows, report on the holdout
-- B. Fit on the training rows, report on the holdout
-- C. Fit and report on the holdout
-- D. Fit and report on the calib rows
+- A. The AUC of 0.78, high for a credit model
+- B. The accuracy of 90%
+- C. The training loss reported by the developers
+- D. Reliability bins and a Brier score against the base rate
 
-#### [day1#lab-1-3] Platt and isotonic on held-out rows
+#### [day1#lab-1-2] Proper scores and a recalibration map
+
+Lab 1.2 · 25 min
+
+Score the package against the base-rate forecast with the Brier score and log loss, read its reliability bins and Brier decomposition, find the 50/50 training sample in the metadata, then fit Platt and isotonic maps on the calib rows and choose one on the holdout.
+
+[D1_2_compute_brier_score.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb)
+
+- [ ] Write the Brier score and log loss (4 min)
+- [ ] Score the package against the base-rate forecast (4 min)
+- [ ] Reliability bins, the decomposition and the cause (6 min)
+- [ ] Fit Platt and isotonic maps on the calib rows (6 min)
+- [ ] Choose a map and name what it cannot repair (5 min)
+- [ ] ✱ Stretch: Fit both maps on only 500 calib rows and compare them again
+
+### Session 3: Scorecards when reasons must be given
+
+#### [day1#s3] Scorecards when reasons must be given
+
+*Session 3*
+
+- Build a points scorecard from binned, monotone characteristics, with 20 points to double the odds
+- Read an applicant's reasons straight from the points
+- Compare the scorecard with a boosted model on the same held-out rows with a paired interval, and recommend one
+
+#### [day1#reasons-must-be-given] A declined applicant is owed a reason the lender can defend
+
+*When the applicant must be told why*
+
+- **The package.** 300 boosted trees and a map. Its reasons are estimated afterwards and move between refits (Day 3).
+- **A points scorecard.** A few characteristics, a few bins each, points that add up. The points lost are the reasons.
+
+> **The validator's question.** Does the boosted model earn its opacity on these rows? A scorecard benchmark answers it.
+
+#### [day1#monotone-attributes] Four characteristics, cut into bins whose default rate moves one way
+
+*Lab 1.3 · step 1*
+
+| Characteristic (calib rows) | Attributes and default rate |
+| --- | --- |
+| Instalment share of inflow | below 20%: 4.6% · 20 to 35%: 11.2% · 35% or more: 26.6% |
+| Declared income to inflow | up to 1.3: 6.6% · above 1.3: 18.7% |
+| Prior missed payments | none: 8.2% · one or more: 13.1% |
+| Years in business | 0 to 2: 14.0% · 3 to 8: 8.6% · 9 or more: 5.7% |
+
+> **What goes wrong.** Bins that go up and down: read as a reason, more debt helped.
+
+#### [day1#points-double-odds] A logistic regression on the bins, scaled so 20 points double the odds
+
+*Lab 1.3 · steps 2 and 3*
+
+```python
+# file: Lab 1.3 · step 3
+factor = 20 / np.log(2)      # about 28.9
+worst = t.groupby("characteristic").beta.transform("max")
+t["points"] = (factor * (worst - t.beta)).round()
+```
+
+| Attribute | Points |
+| --- | --- |
+| Instalment share below 20% | 57 |
+| Declared to inflow up to 1.3 | 34 |
+| Nine or more years in business | 33 |
+| No prior missed payment | 19 |
+
+The riskiest attribute of each characteristic scores 0. Base points 461; scores 461 to 604.
+
+#### [day1#reasons-from-points] The reasons are the points the applicant lost, read straight from the card
+
+*Lab 1.3 · step 4*
+
+| One holdout applicant | Points | Lost |
+| --- | --- | --- |
+| Instalment share 20 to 35% | 29 | 28 |
+| Declared to inflow up to 1.3 | 34 | 0 |
+| No prior missed payment | 19 | 0 |
+| 3 to 8 years in business | 18 | 15 |
+
+- Score 461 + 100 = 561. Reasons: instalment share, then years in business.
+- Nothing is estimated afterwards: the same applicant always gets the same reasons.
+
+#### [day1#scorecard-vs-boosted] On the same 10,000 rows the scorecard matches the package within noise
+
+*Lab 1.3 · step 5*
+
+| Holdout | AUC | Brier | Log loss |
+| --- | --- | --- | --- |
+| The package, boosted, after the Platt map | 0.755 | 0.081 | 0.284 |
+| Scorecard, four characteristics | 0.752 | 0.081 | 0.284 |
+
+AUC difference, package minus scorecard: **+0.003**, 95% paired interval **-0.009 to +0.015**.
+
+> **The decision.** The interval contains zero and reasons must be given: the scorecard is the defensible choice for this product.
+
+#### [day1#what-a-scorecard-costs] A scorecard trades detail and upkeep for reasons anyone can check
+
+*What the scorecard costs*
+
+- **Detail.** 33 distinct scores on the holdout, so many ties; no interactions unless someone builds them.
+- **Upkeep.** Bins cut by hand, revisited when the population moves. A left-out characteristic is simply absent.
+- **What it buys.** Exact reasons, a short validation, and a model cheap enough to rebuild often.
+
+#### [day1#check-scorecard] Which recommendation does the evidence support?
+
+*Checkpoint*
+
+**Question:** A boosted model has holdout AUC 0.781, a four-characteristic scorecard 0.774; the paired 95% interval for the difference is -0.004 to +0.018. Declined applicants must be told their reasons. What do you recommend?
+
+- A. The boosted model: its AUC is 0.007 higher
+- B. The scorecard: the gap is within noise and its reasons are exact
+- C. Compare the two separate AUC intervals first
+- D. The boosted model, with Shapley values as reasons
+
+#### [day1#lab-1-3] A points scorecard against the package model
 
 Lab 1.3 · 25 min
 
-Fit Platt scaling and isotonic regression on the calib rows, score both on the holdout against the raw model, show that AUC does not move, and see what fitting on the wrong rows would have reported.
+Bin four characteristics, fit a logistic regression on the calib rows, turn it into points, read reasons from them, and compare with the repaired package on the holdout with a paired interval.
 
-[D1_3_recalibrate_two_methods.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_3_recalibrate_two_methods.ipynb)
+[D1_3_build_points_scorecard.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_3_build_points_scorecard.ipynb)
 
-- [ ] Fit Platt scaling on the calib rows (6 min)
-- [ ] Fit isotonic regression on the same rows (4 min)
-- [ ] Score raw, Platt and isotonic on the holdout (6 min)
-- [ ] Draw the three reliability curves (5 min)
-- [ ] Choose one and write why (4 min)
-- [ ] ✱ Stretch: Recalibrate with only 500 calib rows and compare the two methods again
+- [ ] Bin four characteristics and check each is monotone (5 min)
+- [ ] Fit the logistic regression on the bins (4 min)
+- [ ] Turn the coefficients into points (6 min)
+- [ ] Read two reasons straight from the points (4 min)
+- [ ] Compare with the package on the same rows, with a paired interval (6 min)
+- [ ] ✱ Stretch: Add business type as a fifth characteristic and see whether the gap moves
 
 ### Session 4: Calibration by subgroup
 
@@ -433,35 +459,18 @@ Fit Platt scaling and isotonic regression on the calib rows, score both on the h
 *Session 4*
 
 - Break calibration down by a grouping column with an interval for each group
-- Tell a real gap from noise in a small group
 - Name the worst group and the evidence that it is not chance
+- Say why a map of the score cannot repair a group the model cannot see
 
 #### [day1#calibrated-on-average] Calibrated on average can hide a group the model under-predicts
 
 *Calibration by subgroup*
 
 - After Platt, mean predicted 0.090 against 0.099 observed on the holdout.
-- Region and age band are **not features** of Amana, by design.
+- Region and age band are **not features** of the package, by design.
 - If risk differs between them at the same score, the average hides it.
 
-- **Why it matters at Mizan.** An under-predicted group gets loans priced below its risk; an over-predicted one is declined more than it should be. Both are harms to people.
-
-#### [day1#intervals-for-small-groups] A gap in a group of 500 needs an interval before it is a finding
-
-*Noise in small groups*
-
-```python
-# file: mizan.py
-def wilson(k, n, z=1.96):
-    ph = k / n
-    c = (ph + z*z/(2*n)) / (1 + z*z/n)
-    h = z * np.sqrt(ph*(1-ph)/n + z*z/(4*n*n)) / (1 + z*z/n)
-    return c - h, c + h
-```
-
-- The Northern region has 508 holdout applicants; 78 defaulted.
-- The 95% Wilson interval for its rate: **12.5% to 18.8%**.
-- A finding is a prediction **outside** the interval, not any gap.
+- **Why it matters at the lender.** An under-predicted group gets loans priced below its risk; an over-predicted one is declined too often. Both harm people.
 
 #### [day1#calibration-by-region] The Northern region defaults 6.7 points more often than predicted
 
@@ -474,6 +483,8 @@ def wilson(k, n, z=1.96):
 | Eastern | 1,951 | 9.2% | 9.0% | 7.8 to 10.4 |
 | Southern | 1,386 | 9.2% | 9.7% | 8.2 to 11.3 |
 | Northern | 508 | 8.7% | 15.4% | 12.5 to 18.8 |
+
+As in AE-201, every slice gets an interval before it is compared: here a Wilson interval on the observed rate. A finding is a prediction outside it.
 
 #### [day1#calibration-by-age] Applicants aged 18 to 24 are under-predicted by about 5 points
 
@@ -494,7 +505,7 @@ def wilson(k, n, z=1.96):
 
 - **The finding.** Northern applicants: 15.4% observed against 8.7% predicted, interval 12.5 to 18.8.
 - **The likely cause.** Region is excluded and the North is 5% of the data: the model never learned it.
-- **The options.** A condition of use, a group-aware calibration, more data: a policy choice for the chief credit officer and the head of model risk.
+- **The options.** A condition of use, a group-aware calibration, more data: the owners' policy choice.
 
 #### [day1#check-group-gap] Which gap is a finding?
 
@@ -522,44 +533,44 @@ Break the recalibrated probabilities down by region and age band, put a 95% inte
 - [ ] Name the worst group and why (4 min)
 - [ ] ✱ Stretch: Run the same table for gender and channel and say which gap you would report
 
-#### [day1#wrap-up] What today showed about Amana's probabilities
+#### [day1#wrap-up] What today showed about the package's probabilities
 
 *Day 1 · three things to keep*
 
 - **Claims need rows.** The 0.864 was in-sample. On the holdout, 0.755.
-- **Ranking is not risk.** Probabilities four times too high, repaired by Platt on calib rows: Brier 0.199 to 0.081.
+- **Ranking is not risk.** Probabilities four times too high, repaired by Platt: Brier 0.199 to 0.081. A scorecard matches the package within noise.
 - **Average is not every group.** The North and the 18 to 24 band stay under-predicted after the repair.
 
-#### [day1#next] Day 2: intervals with guarantees
+#### [day1#next] Day 2: intervals, and how long evidence holds
 
 *Tomorrow*
 
 - A point prediction of a loss amount says nothing about how wrong it can be.
-- Tomorrow: conformal intervals and prediction sets, and the condition their 90% rests on.
+- Tomorrow: conformal intervals and prediction sets, the condition their 90% rests on, and how fast a model's evidence decays.
 - Prepare: reread the bootstrap pre-work; bring one question about today's diagram.
 
-## Day 2: Intervals with guarantees
+## Day 2: Intervals, and how long evidence holds
 
-Wrap the loss model and the grade model in conformal intervals and prediction sets, then test the guarantee by group and under shift
+Wrap the loss model and the grade model in conformal intervals and prediction sets, test the guarantee by group, then measure how fast a model's evidence decays and choose a retraining cadence
 
-#### [day2#title] Intervals with guarantees
+#### [day2#title] Intervals, and how long evidence holds
 
 *SDAIA Academy · Uncertainty, Interpretability and Model Validation*
 
-Day 2: Wrap the loss model and the grade model in conformal intervals and prediction sets, then test the guarantee by group and under shift
+Day 2: Wrap the loss model and the grade model in conformal intervals and prediction sets, test the guarantee by group, then measure how fast a model's evidence decays and choose a retraining cadence
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-305
 
-#### [day2#agenda] Intervals with guarantees
+#### [day2#agenda] Intervals, and how long evidence holds
 
 *Today*
 
 - **Session 1 · Conformal intervals**: Split conformal prediction turns any regression into intervals with 90% coverage, as long as the rows are exchangeable
 - **Session 2 · Prediction sets**: For the three risk grades, conformal prediction returns a set of grades, and the size of the set is the uncertainty
 - **Session 3 · Coverage by group**: The 90% is an average over everyone: large loans and the Northern region can sit far below it, and a group-conditional variant repairs that
-- **Session 4 · Coverage under shift**: When the population moves, the rows are no longer exchangeable and the guarantee quietly fails; a simulated shift measures how much
+- **Session 4 · Decay and retraining cadence**: Ranking, level and coverage decay at different speeds; the cadence is a cost decision bounded by validation time
 
-#### [day2#review-day1] Which statement about Amana after Platt scaling is right?
+#### [day2#review-day1] Which statement about the package after Platt scaling is right?
 
 *Review of Day 1*
 
@@ -584,7 +595,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The problem*
 
-- Amana's loss model predicts the riyals lost **if** a loan defaults.
+- The package's loss model predicts the riyals lost **if** a loan defaults.
 - Finance provisions on it; collections plan on it.
 - A point prediction is silent about its error: 12,000 could mean 11,000 to 13,000 or 2,000 to 30,000.
 
@@ -598,7 +609,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - No assumption on the model, the shape of the errors or the features.
 - The guarantee breaks when the population moves: a new product, a new region, a shift in incomes.
 
-> **What goes wrong.** Quoting "90% guaranteed" for applicants who no longer look like the calib rows. Session 4 measures how much is lost.
+> **What goes wrong.** Quoting "90% guaranteed" for applicants who no longer look like the calib rows. Session 4 asks how long any of this evidence holds.
 
 #### [day2#split-conformal-steps] Score the calib rows, take a quantile, widen every prediction by it
 
@@ -653,10 +664,10 @@ def conformal_quantile(scores, alpha=0.1):
 
 *Checkpoint*
 
-**Question:** Split conformal on 895 calib defaults gives Amana's loss model intervals of plus or minus 8,134 riyals. A provisioning analyst asks what the "90%" means. What do you tell her?
+**Question:** Split conformal on 895 calib defaults gives the package's loss model intervals of plus or minus 8,134 riyals. A provisioning analyst asks what the "90%" means. What do you tell her?
 
 - A. Each loan has a 90% chance of a loss inside its own interval
-- B. Nine in ten losses fall inside, whoever applies to Mizan next year
+- B. Nine in ten losses fall inside, whoever applies to the lender next year
 - C. The loss model is now 90% accurate
 - D. Over new loans like the calib loans, at least 90% fall inside
 
@@ -664,7 +675,7 @@ def conformal_quantile(scores, alpha=0.1):
 
 Lab 2.1 · 25 min
 
-Wrap Amana's loss model in split conformal intervals from the calib defaults, check 90% coverage and width on the holdout defaults, and confirm the same numbers with MAPIE.
+Wrap the package's loss model in split conformal intervals from the calib defaults, check 90% coverage and width on the holdout defaults, and confirm the same numbers with MAPIE.
 
 [D2_1_wrap_loss_regression.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_1_wrap_loss_regression.ipynb)
 
@@ -689,7 +700,7 @@ Wrap Amana's loss model in split conformal intervals from the calib defaults, ch
 
 *Classification*
 
-- Amana's grade model gives three probabilities: on time (A), late but repaid (B), default (C).
+- The package's grade model gives three probabilities: on time (A), late but repaid (B), default (C).
 - The top grade is right for **74.4%** of holdout applicants.
 - For some it is a near-certainty; for others three grades are close. The top grade looks the same.
 
@@ -707,7 +718,7 @@ in_set = P_hold >= 1 - q              # 0.166
 ```
 
 - Score: one minus the probability of the true grade.
-- On Amana: a grade enters the set if its probability is at least **0.166**.
+- On the package: a grade enters the set if its probability is at least **0.166**.
 - Smallest sets on average; can be empty.
 
 #### [day2#aps-sets] APS adds grades from most to least likely until their total reaches the threshold
@@ -797,7 +808,7 @@ Build LAC and adaptive prediction sets for grades A, B and C from the grade mode
 - **Conditional** coverage: within a group (large loans, a region), 90%. Not guaranteed.
 - One width for all loans is too wide for loans whose losses vary little and too narrow for those that vary a lot.
 
-- **The question at Mizan.** The chief credit officer provisions large loans separately and needs their intervals to hold, not the average.
+- **The question at the lender.** The chief credit officer provisions large loans separately and needs their intervals to hold, not the average.
 
 #### [day2#coverage-by-loan-size] Large loans are covered 77% of the time, the others 100%
 
@@ -853,7 +864,7 @@ Overall coverage stays at 91.2%. Small loans' 86.1% is on 79 defaults: within ch
 
 *Checkpoint*
 
-**Question:** Split conformal with one threshold reaches 91% coverage overall on Amana's loss intervals, 77% on large loans and 100% on medium and small loans. What explains it?
+**Question:** Split conformal with one threshold reaches 91% coverage overall on the package's loss intervals, 77% on large loans and 100% on medium and small loans. What explains it?
 
 - A. The conformal threshold was computed wrongly
 - B. Losses on large loans vary more, and one width averages over groups
@@ -875,109 +886,130 @@ Measure the loss intervals' coverage by loan size and region, find the large loa
 - [ ] Write one finding for the report (3 min)
 - [ ] ✱ Stretch: Scale the residuals by the predicted loss and compare with the group-conditional repair
 
-### Session 4: Coverage under shift
+### Session 4: Decay and retraining cadence
 
-#### [day2#s4] Coverage under shift
+#### [day2#s4] Decay and retraining cadence
 
 *Session 4*
 
-- Simulate a covariate shift by reweighting a held-out sample
-- Measure the coverage lost for intervals and for sets
-- Explain why the guarantee needs exchangeability and what restores it
+- Measure AUC, calibration in the large and interval coverage by the model's age
+- Tell what recalibration fixes from what only retraining fixes
+- Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action
 
-#### [day2#when-population-moves] When applicants change, the interval does not know
+#### [day2#evidence-shelf-life] Every number this week was measured on 2023 and 2024; how long will it stay true?
 
-*Coverage under shift*
+*How long the evidence holds*
 
-- A conformal threshold is a fact about the **calib rows**.
-- If next year's applicants earn more, borrow more or come from a new region, the rows are no longer exchangeable.
-- The interval keeps its width and quietly loses coverage.
+- The lender's loan book also holds **version 1.0** of the package, the version before.
+- Trained on 2019 to mid-2020, calibrated on late 2020, then used for 2021 and 2022. Never retrained.
+- The recipe is in the metadata: rebuild 1.0 on its own months and replay its two years.
 
-- **At Mizan.** A planned campaign for salaried applicants with higher incomes. Higher incomes mean larger loans.
+- **One known change.** October 2021: instalments move from cash at the branch to automatic deductions on a fixed date.
 
-#### [day2#simulating-a-shift] Tilt the holdout towards higher incomes and measure what is lost
+#### [day2#decay-by-quarter] The ranking fell in the quarter of the change, the level slid, the intervals held
 
-*A shift you control*
+*Lab 2.4 · step 1*
 
-```python
-# file: Lab 2.4 · step 1
-z = standardise(log(declared_income))
-w = exp(strength * z)
-shifted = hold.iloc[rng.choice(n, n, p=w / w.sum())]
-```
+| Version 1.0, quarter | AUC | Predicted | Observed | Loss interval coverage |
+| --- | --- | --- | --- | --- |
+| 2021 Q1 (age 6 to 8 months) | 0.764 | 8.8% | 8.4% | 89.7% |
+| 2021 Q3 | 0.757 | 9.0% | 10.1% | 89.4% |
+| 2021 Q4 (the change) | 0.704 | 8.7% | 9.5% | 92.0% |
+| 2022 Q2 | 0.691 | 8.7% | 10.0% | 89.2% |
+| 2022 Q4 | 0.684 | 8.9% | 10.6% | 87.7% |
 
-- Strength 0: the holdout as it is.
-- Strength 1: median declared income of defaulters from 9,400 to 16,100 riyals.
-- The truth of every resampled row is known, so coverage can be measured exactly.
+Three measures, three promises: ranking, level, interval. One staying green says nothing about the others.
 
-#### [day2#coverage-lost-under-shift] A strong income shift costs the loss intervals 14 points; the grade sets lose 1
+#### [day2#recalibrate-or-retrain] Recalibration fixes the level; only a new model fixes the ranking
 
-*Lab 2.4*
+*Lab 2.4 · step 2*
 
-| Shift strength | Loss interval coverage | Large-loan share | Grade set coverage |
+| Scored on all of 2022 | AUC | Mean predicted |
+| --- | --- | --- |
+| Version 1.0 as validated | 0.692 | 8.8% |
+| Platt map refitted on 2021 Q4 | 0.692 | 9.5% |
+| Retrained on the 12 months of 2021 | 0.710 | · |
+| Retrained on October to December 2021 | 0.727 | · |
+
+Observed default rate in 2022: 10.2%. Recalibration is cheap and leaves no new model to validate.
+
+#### [day2#replay-cadences] Replaying four schedules: retraining more often lowers the losses
+
+*Lab 2.4 · step 3*
+
+| Schedule, 2021 to 2022 | Retrains | Mean monthly AUC | Losses on approved loans (SAR) |
 | --- | --- | --- | --- |
-| 0 (holdout) | 91.0% | 38.5% | 89.2% |
-| 0.5 | 88.4% | 47.5% | 89.3% |
-| 1.0 | 83.2% | 58.1% | 88.7% |
-| 1.5 | 77.1% | 69.4% | 88.0% |
+| Never | 0 | 0.718 | 22,292,400 |
+| Yearly | 1 | 0.727 | 22,092,010 |
+| Half-yearly | 3 | 0.734 | 21,271,130 |
+| Quarterly | 7 | 0.734 | 20,941,770 |
 
-The loss intervals' mean width moves by less than 5% across the four rows.
+Each month the model in use approves the 80% it ranks safest. Outcomes are assumed known at once: this flatters retraining.
 
-#### [day2#weighted-conformal] Weighting the calib scores by the shift restores the coverage
+#### [day2#cadence-by-cost] At 150,000 SAR a cycle, half-yearly has the lowest expected cost
 
-*When the shift is known*
+*Lab 2.4 · step 4*
 
-- **83.2%** plain split conformal at strength 1
-- **93.6%** weighted conformal with the true weights
+| Schedule | Losses (SAR) | Cycles × 150,000 | Total (SAR) |
+| --- | --- | --- | --- |
+| Never | 22,292,400 | 0 | 22,292,400 |
+| Yearly | 22,092,010 | 150,000 | 22,242,010 |
+| Half-yearly | 21,271,130 | 450,000 | 21,721,130 |
+| Quarterly | 20,941,770 | 1,050,000 | 21,991,770 |
 
-- Each calib score counts as much as its row is more likely after the shift.
-- Needs the weights: in a simulation you know them; with real applicants you estimate them.
-- The guarantee then rests on that estimate.
+Four more cycles save 329,360 SAR: quarterly pays only below about 82,000 SAR a cycle.
 
-#### [day2#monitoring-rule] The result becomes a monitoring rule with a trigger and an action
+#### [day2#validation-time-limits] A model that takes longer to validate cannot be retrained as often
 
-*From a stress test to a condition*
+*What bounds the cadence*
 
-| Watch | Monthly: the share of new loans above 25,000 riyals and the median declared income |
+- **Validation time.** Six weeks per boosted model: a quarterly cycle keeps one in validation half the time. Day 1's scorecard validates faster, so its break-even is easier to reach.
+- **Outcome delay.** With outcomes six months late, every retrain learns the old world. No schedule then saves more than its cycles cost.
+
+#### [day2#trigger-and-action] A monitoring rule names its trigger and its action
+
+*Lab 2.4 · step 5*
+
+| Trigger | Action |
 | --- | --- |
-| Trigger | Large-loan share above 48% (holdout: 38%) |
-| Action | Recompute the per-band thresholds on recent defaults, or stop quoting the 90% |
+| Any change to products, collections or data feeds | Revalidate on the first matured months after it |
+| Matured-quarter AUC more than 0.03 below the validation AUC | Retrain, on rows after any change, and validate before use |
+| Predicted rate outside the observed rate's 95% interval | Refit the map on the latest matured quarter |
+| None of these, six months since the last cycle | The scheduled half-yearly retrain |
 
-> **What goes wrong.** Monitoring coverage itself: losses are known only months after a default. Watch the inputs that predict the loss of coverage.
-
-#### [day2#check-shift] Why did the grade sets survive the shift that broke the loss intervals?
+#### [day2#check-cadence] Which cadence has the lowest expected cost?
 
 *Checkpoint*
 
-**Question:** Under the same income shift, loss interval coverage falls from 91% to 77% while grade set coverage falls from 89% to 88%. Which explanation is right?
+**Question:** A replay of two years shows quarterly retraining (8 cycles) saving 1,200,000 SAR in losses against never retraining, and half-yearly (4 cycles) saving 900,000 SAR. One retrain and validation costs 60,000 SAR. Which do you recommend?
 
-- A. Prediction sets keep their guarantee under shift; intervals for amounts do not
-- B. The grade model was calibrated on more rows
-- C. Loss errors grow with income through loan size; grade errors barely do
-- D. Richer applicants default less, so the sets are easier
+- A. Quarterly: it saves 720,000 SAR net, against 660,000
+- B. Half-yearly, because it needs half as many cycles
+- C. Quarterly, because it saves 300,000 SAR more in losses
+- D. Never, because each retrain adds a model to validate
 
-#### [day2#lab-2-4] An income shift, measured
+#### [day2#lab-2-4] Decay and a retraining cadence
 
 Lab 2.4 · 25 min
 
-Tilt the holdout towards higher declared incomes at three strengths, measure the coverage the loss intervals and the grade sets lose, and see that the cost falls on the large loans.
+Rebuild the package's version 1.0 from its recipe and replay its two years of use through a collections change: decay by quarter, recalibrating against retraining, four retraining schedules costed in SAR, and the rule that triggers each action.
 
-[D2_4_simulate_income_shift.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_simulate_income_shift.ipynb)
+[D2_4_replay_decay_cadence.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_replay_decay_cadence.ipynb)
 
-- [ ] Write the shifted sample (5 min)
-- [ ] Loss interval coverage at three strengths (7 min)
-- [ ] Grade set coverage at three strengths (5 min)
-- [ ] Which loans lose coverage (5 min)
-- [ ] A monitoring rule from the result (3 min)
-- [ ] ✱ Stretch: Reweight the calib scores by the known shift and restore the coverage (weighted conformal)
+- [ ] Decay by quarter: AUC, level and coverage (6 min)
+- [ ] Recalibrate or retrain: what each fixes (5 min)
+- [ ] Replay four retraining schedules (4 min)
+- [ ] Choose a cadence by expected cost in SAR (6 min)
+- [ ] Write the monitoring rule: trigger and action (4 min)
+- [ ] ✱ Stretch: Replay the schedules with outcomes known six months late
 
-#### [day2#wrap-up] What today showed about Amana's intervals and sets
+#### [day2#wrap-up] What today showed about the package's intervals and their shelf life
 
 *Day 2 · three things to keep*
 
 - **The guarantee is marginal.** 91% overall; 77% for large loans; defaulters' grade covered 45% of the time.
 - **Groups need their own threshold.** Per-band thresholds restore 91% for large loans, at 1.6 times the width.
-- **Shift breaks it silently.** A strong income shift: 77% coverage, same width. Watch the loan mix.
+- **Evidence has a shelf life.** Version 1.0 lost 0.05 of AUC in one quarter. Retrain half-yearly; revalidate on any change.
 
 #### [day2#next] Day 3: what drives the predictions
 
@@ -1003,7 +1035,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Permutation importance**: Permutation importance measures what the model loses without a feature, and with correlated features it measures something else
+- **Session 1 · Permutation importance**: Permutation importance measures what the model loses without a feature; with correlated features it measures something else, and it never says what changing a feature would do
 - **Session 2 · Effect plots**: Partial dependence averages over combinations that never occur; accumulated local effects stay inside the data
 - **Session 3 · Shapley values**: Shapley values split one prediction among the features, add up exactly, and can change when the model is refitted
 - **Session 4 · When explanations mislead**: A feature correlated with a protected attribute takes its attribution, and the reason shown to an applicant then names a proxy
@@ -1012,12 +1044,12 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 2*
 
-**Question:** Split conformal intervals for Amana's loss model cover 91% of holdout defaults, 77% of large loans, and 77% of all defaults after a strong simulated income shift. Which sentence can go in the report?
+**Question:** The package's loss intervals cover 91% of holdout defaults and 77% of loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence belongs in the report?
 
 - A. Every loan's interval holds 90% of the time
-- B. Coverage holds overall, not for large loans or a richer population
+- B. Coverage holds overall, not for large loans, and says nothing about ranking
 - C. The loss model must be retrained before any of its intervals can be used
-- D. Under a shift the intervals widen to keep 90%
+- D. Coverage held for two years, so the default model needs no retraining
 
 ### Session 1: Permutation importance
 
@@ -1025,9 +1057,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Session 1*
 
-- Compute permutation importance on held-out rows with repeats
-- Report its spread, not a single number
+- Compute permutation importance on held-out rows with repeats and report its spread
 - Permute correlated features together and explain the difference
+- Say why importance is not a causal lever on an applicant's risk
 
 #### [day3#three-explanation-questions] Each explanation method answers a different question
 
@@ -1054,7 +1086,7 @@ def rise_one(df, col, rng):
 ```
 
 - On the **holdout**: importance for new applicants, not memorised noise.
-- On the validator's model: Amana with the Platt repair, log loss 0.284.
+- On the validator's model: the package with the Platt repair, log loss 0.284.
 - One shuffle is one draw: repeat and report the spread.
 
 #### [day3#importance-with-spread] Two income features lead; the last two cannot be told from zero
@@ -1093,12 +1125,14 @@ def rise_one(df, col, rng):
 
 > **For the report.** Give features that travel together one grouped importance. Do not rank them against each other.
 
-#### [day3#what-importance-may-say] The table supports a statement about the model, never about the world
+#### [day3#what-importance-may-say] Importance is not a causal lever
 
 *Writing it up*
 
-- **Supported.** Amana's holdout log loss depends most on the two income features, then on term and loan size.
-- **Not supported.** "Bank inflow matters more than declared income", or "income drives default".
+- **Supported.** The package's holdout log loss depends most on the two income features, then on term and loan size.
+- **Not supported.** "Bank inflow matters more than declared income", or "raise inflow and defaults fall".
+
+> **The lever test.** An applicant parks 5,000 SAR in their account the month before applying. The package's score falls, because inflow rose. Their ability to repay does not change: the model moved, the risk did not.
 
 #### [day3#check-permutation] What do the two single-income importances tell you?
 
@@ -1248,15 +1282,15 @@ Draw partial dependence and accumulated local effects for declared income, find 
 
 ```python
 # file: Lab 3.3 · step 1
-v = amana.predict(X10, pred_contrib=True)
+v = model.predict(X10, pred_contrib=True)
 # columns: one per feature, then the base
-raw = amana.predict(X10, raw_score=True)
+raw = model.predict(X10, raw_score=True)
 np.allclose(v.sum(axis=1), raw)   # True
 ```
 
 #### [day3#reasons-to-officers] Officers see the three features that pushed risk up most
 
-*How Mizan uses them*
+*How the lender uses them*
 
 | Applicant | Reasons shown |
 | --- | --- |
@@ -1423,7 +1457,7 @@ Refit the model with mobile-wallet months added, show that the new feature becom
 - [ ] Write the caution (5 min)
 - [ ] ✱ Stretch: Remove the proxy and check whether the age-band calibration gap of Lab 1.4 changed
 
-#### [day3#wrap-up] What today showed about Amana's explanations
+#### [day3#wrap-up] What today showed about the package's explanations
 
 *Day 3 · three things to keep*
 
@@ -1441,13 +1475,13 @@ Refit the model with mobile-wallet months added, show that the new feature becom
 
 ## Day 4: Validate and decide
 
-Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against a checklist and decide
+Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against the validator's checklist and decide
 
 #### [day4#title] Validate and decide
 
 *SDAIA Academy · Uncertainty, Interpretability and Model Validation*
 
-Day 4: Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against a checklist and decide
+Day 4: Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against the validator's checklist and decide
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-305
 
@@ -1457,7 +1491,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **Session 1 · Subgroup validation**: Calibration, coverage and error by subgroup are validation evidence, and each gap gets a cause and a bias type from the national guide
 - **Session 2 · Diagnosing degradation**: A decline is diagnosed from slices, coverage and explanations together, and the cause decides the action
-- **Session 3 · Checklists and model cards**: A reporting checklist turns "is it documented?" into items with evidence, and the missing evidence is a finding
+- **Session 3 · The validator's checklist**: A reporting checklist turns "is it documented?" into items with evidence, and the missing evidence is a finding with its own request
 - **Session 4 · The fit-for-use decision**: A validation ends in a decision: fit, fit with conditions, or not fit, with conditions of use, human review and monitoring
 
 #### [day4#review-day3] Which explanation statement can go in the report?
@@ -1478,7 +1512,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Session 1*
 
 - Tabulate calibration, coverage and error by subgroup in one table
-- Separate a gap from noise with an interval
+- Put AE-201's slice interval on every gap before flagging it
 - Tag each gap with a bias type from the SDAIA AI Bias Reference Guide
 
 #### [day4#one-audit-table] One table, every group the lender answers for, every measure with its uncertainty
@@ -1491,7 +1525,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | the same groups, defaulters only | loss interval coverage and the number of defaults behind it |
 | loan size band | loss coverage, because the chief credit officer provisions by loan size |
 
-> **The validator's model.** Amana with the Platt repair from Day 1 and one conformal threshold of 8,134 SAR from Day 2.
+> **The validator's model.** The package with the Platt repair from Day 1 and one conformal threshold of 8,134 SAR from Day 2.
 
 #### [day4#region-table] The Northern region defaults at 15.4% against 8.7% predicted
 
@@ -1505,7 +1539,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | Southern | 1,386 | 9.2% | 9.7% (8.2 to 11.3) | 0.751 | 93.3% |
 | Western | 2,707 | 8.9% | 9.8% (8.8 to 11.0) | 0.740 | 91.0% |
 
-#### [day4#flag-rules] Flag a gap only when an interval supports it
+#### [day4#flag-rules] The rule from AE-201: flag a gap only when its interval supports it
 
 *From numbers to flags*
 
@@ -1524,7 +1558,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *SDAIA AI Bias Reference Guide*
 
-| Gap | Tag | Guide | Mechanism in Amana |
+| Gap | Tag | Guide | Mechanism in the package |
 | --- | --- | --- | --- |
 | Northern | Aggregation Bias | p. 12 | 5% of rows, pooled with larger regions, fitted worst |
 | Age 18 to 24 | Age Bias | p. 11 | age excluded, its differences not accounted for |
@@ -1590,7 +1624,7 @@ Build one audit table of calibration, loss-interval coverage and error by region
 - Replay the same applications through the training and serving paths to tell a broken path from a changed population
 - Write a memo that names one cause and one action
 
-#### [day4#model-got-worse] The chief credit officer reports that Amana "got worse" in 2025
+#### [day4#model-got-worse] The chief credit officer reports that the package "got worse" in 2025
 
 *Six months in production*
 
@@ -1717,15 +1751,15 @@ Score the 2025 batch, find that the decline sits in the app channel from March, 
 - [ ] Write the memo (5 min)
 - [ ] ✱ Stretch: Write the input check that would have stopped the batch on the first day, then replay 60 app applications through both feature paths
 
-### Session 3: Checklists and model cards
+### Session 3: The validator's checklist
 
-#### [day4#s3] Checklists and model cards
+#### [day4#s3] The validator's checklist
 
 *Session 3*
 
-- Score a package against a reporting checklist item by item
-- Distinguish missing evidence from evidence of a problem
-- List what the developers must supply before a decision
+- Score a package against a reporting checklist item by item, with the file that shows each
+- Treat missing evidence as a finding, distinct from evidence of a problem
+- Write the request for what the developers must supply before a decision
 
 #### [day4#why-a-checklist] A checklist turns "is it documented?" into twelve answerable items
 
@@ -1733,7 +1767,7 @@ Score the 2025 batch, find that the decline sits in the app channel from March, 
 
 - Each item is **present**, **partial** or **missing**, with the file and field that decide it.
 - Two validators reach the same score; the developers know what to send.
-- The course list adapts REFORMS (reporting standards for science that uses machine learning) and model cards to a credit model.
+- The course list adapts REFORMS (reporting standards for science that uses machine learning) to a credit model. The model card is the developers' document from AE-201; the list tests it.
 
 - **Three parts.** Conceptual soundness (S1 to S5), outcomes (O1 to O5), monitoring (M1, M2): the three elements of validation in SR 11-7.
 
@@ -1743,13 +1777,13 @@ Score the 2025 batch, find that the decline sits in the app channel from March, 
 
 | Soundness | Outcomes | Monitoring |
 | --- | --- | --- |
-| S1 intended and excluded uses | O1 AUC on unseen rows | M1 what is watched, thresholds, owner |
+| S1 intended and excluded uses | O1 AUC on unseen rows | M1 what is watched, thresholds, cadence, trigger, owner |
 | S2 target and its window | O2 calibration, proper score | M2 conditions of use, human review |
 | S3 training data, sampling | O3 intervals or sets, coverage |  |
 | S4 features, when known, exclusions | O4 results by subgroup |  |
 | S5 recipe, seeds, versions | O5 explanation and its stability |  |
 
-#### [day4#amana-scored] Amana: two items present, five partial, nothing about monitoring
+#### [day4#package-scored] The package: two items present, five partial, nothing about monitoring
 
 *Lab 4.3*
 
@@ -1776,7 +1810,7 @@ Partial means the package answers part of the item, or answers it in a way you s
 | --- | --- |
 | S5 | Library versions, so the model can be refitted exactly |
 | O1 | The shipped model's AUC on rows it never saw |
-| M1 | Inputs and outcomes to monitor, thresholds and a named owner |
+| M1 | What is monitored, thresholds, a retraining cadence, a change trigger and an owner |
 | M2 | Conditions of use and how officers review declined applicants |
 
 #### [day4#personal-data-in-package] Validation evidence about people is personal data too
@@ -1787,7 +1821,7 @@ Partial means the package answers part of the item, or answers it in a way you s
 - Report groups and rates, not rows; the stability panel uses application identifiers, never names.
 - The Personal Data Protection Law and its implementing regulation apply to the validator's copy as to the developers'.
 
-#### [day4#check-checklist] How do you score O5 for Amana?
+#### [day4#check-checklist] How do you score O5 for the package?
 
 *Checkpoint*
 
@@ -1802,7 +1836,7 @@ Partial means the package answers part of the item, or answers it in a way you s
 
 Lab 4.3 · 25 min
 
-Score Amana against a 12-item course checklist drawn from REFORMS and model cards, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers.
+Score the package against a 12-item course checklist drawn from REFORMS, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers.
 
 [D4_3_score_model_package.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_3_score_model_package.ipynb)
 
@@ -1853,7 +1887,7 @@ Score Amana against a 12-item course checklist drawn from REFORMS and model card
 | C2 No app scoring until the feed is fixed; rescore; range check | Data engineering | F10 |
 | C3 Northern and 18 to 24 go to an officer | Branch officers | F3, F4 |
 | C4 One grouped income reason; only stable reasons | Credit analytics | F8, F9 |
-| C5 Monthly monitoring; two breaches return it to validation | Model risk | F11, F5, F7 |
+| C5 Monthly monitoring; two breaches or any product change return it to validation | Model risk | F11, F5, F7 |
 
 #### [day4#human-review-real] Name which applicants an officer must see, and give the officer the evidence
 
@@ -1878,8 +1912,8 @@ Score Amana against a 12-item course checklist drawn from REFORMS and model card
 
 |  | Claimed AUC | Holdout AUC | Mean raw prediction | Default rate |
 | --- | --- | --- | --- | --- |
-| Amana-R · top-up loans for repeat borrowers | 0.902 | 0.711 | 0.412 | 0.089 |
-| Amana-F · seasonal farm loans | 0.892 | 0.700 | 0.425 | 0.128 |
+| Top-up package · loans for repeat borrowers | 0.902 | 0.711 | 0.412 | 0.089 |
+| Farm package · seasonal farm loans | 0.892 | 0.700 | 0.425 | 0.128 |
 
 Each has applications, a later batch, three models, a card, metadata and evidence. Choose one, or a package agreed with your peer, and plan its first three checks.
 
@@ -1898,7 +1932,7 @@ Each has applications, a later batch, three models, a card, metadata and evidenc
 
 Lab 4.4 · 25 min
 
-Collect the week's findings, rate them, draft Amana's decision with conditions of use, human review and monitoring, test that every high finding has a condition, and choose the package for the capstone.
+Collect the week's findings, rate them, draft the decision on the package with conditions of use, human review and monitoring, test that every high finding has a condition, and choose the package for the capstone.
 
 [D4_4_draft_decision_conditions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_4_draft_decision_conditions.ipynb)
 
@@ -1948,7 +1982,7 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 
 *The brief*
 
-- **Package.** Amana-R (top-up loans) or Amana-F (farm loans) from `labs/capstone/`, or a peer's model with its card, data and a later batch.
+- **Package.** The top-up package or the farm package from `labs/capstone/`, or a peer's model with its card, data and a later batch.
 - **The week, repeated.** Recompute the claims, calibration, intervals and sets, explanation stability, the subgroup table, the later batch, the checklist.
 - **The decision.** Fit, fit with conditions or not fit, with owned conditions and named human review.
 
@@ -1961,11 +1995,11 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 | Section | Evidence | From |
 | --- | --- | --- |
 | 1 · Claims | Each claim of the card: supported, unsupported or untestable | Lab 1.1 |
-| 2 · Calibration | Brier and log loss before and after, reliability diagram | Labs 1.2 to 1.4 |
-| 3 · Coverage | Target against achieved, by group and under shift, widths and set sizes | Day 2 |
+| 2 · Calibration | Brier and log loss before and after, reliability bins, a scorecard benchmark | Labs 1.2 to 1.4 |
+| 3 · Coverage | Target against achieved, by group and by period, widths and set sizes | Day 2 |
 | 4 · Explanations | Grouped importance, ALE, stability panel, one misleading result | Day 3 |
 | 5 · Subgroups | The flagged, tagged and rated table | Lab 4.1 |
-| 6 · Later batch | The memo: cause, evidence, action | Lab 4.2 |
+| 6 · Later batch | The memo: cause, evidence, action; a costed cadence and trigger | Labs 2.4, 4.2 |
 | 7 · Checklist and decision | Twelve items scored; decision with owned conditions | Labs 4.3, 4.4 |
 
 #### [capstone#rubric] Five criteria, 100 points
@@ -1976,7 +2010,7 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 | --- | --- |
 | Calibration and coverage | 25% |
 | Explanations | 20% |
-| Subgroup and shift findings | 25% |
+| Subgroup and decay findings | 25% |
 | Decision | 20% |
 | Reproducibility | 10% |
 

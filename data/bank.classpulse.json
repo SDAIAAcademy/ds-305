@@ -6,23 +6,27 @@
     "los": [
       {
         "code": "LO1",
-        "description": "Measure calibration with proper scores and reliability diagrams, recalibrate, and report the effect by subgroup, given a trained default classifier and a held-out set"
+        "description": "Measure calibration with proper scores, reliability bins and the Brier decomposition, choose and apply a recalibration map, and report its effect by subgroup, given a trained default classifier and a held-out set"
       },
       {
         "code": "LO2",
-        "description": "Implement conformal intervals and prediction sets and test coverage overall, by subgroup and under simulated shift, given a loss-amount regression and a three-grade risk classifier"
+        "description": "Implement conformal intervals and prediction sets and test their coverage overall, by subgroup and over the model's life, given a loss-amount regression and a three-grade risk classifier"
       },
       {
         "code": "LO3",
-        "description": "Apply permutation, accumulated-local-effect and Shapley-value explanations and test their stability across refits, given a boosted model with two correlated income features"
+        "description": "Apply permutation, accumulated-local-effect and Shapley-value explanations, test their stability across refits and state what they cannot say about causes, given a boosted model with two correlated income features"
       },
       {
         "code": "LO4",
-        "description": "Diagnose why a model degrades on a later batch from slice metrics, coverage loss and changed explanations, given a shifted batch with a seeded cause"
+        "description": "Diagnose why a model degrades over time from slice metrics, calibration and coverage by period and changed explanations, and set a retraining cadence and a monitoring trigger by expected cost, given a later batch with a seeded cause and a predecessor's two-year record"
       },
       {
         "code": "LO5",
         "description": "Audit a model package for conceptual soundness, outcome performance and monitoring readiness and decide whether it is fit for use, given another team's model, documentation and data, with a reporting checklist and the national bias guide"
+      },
+      {
+        "code": "LO6",
+        "description": "Build a points scorecard with reason codes and compare it with a boosted model on the same held-out rows with a paired interval, and recommend one where reasons must be given to applicants, given binned monotone characteristics"
       }
     ]
   },
@@ -30,12 +34,12 @@
     {
       "id": "check-supported-claim-q1",
       "type": "single",
-      "prompt": "Amana's card says \"performance is consistent across all customer groups\". The evidence file has an overall AUC and no subgroup results. You have not yet computed anything by group. What is the verdict today?",
+      "prompt": "The package's card says \"performance is consistent across all customer groups\". The evidence file has an overall AUC and no subgroup results. You have not yet computed anything by group. What is the verdict today?",
       "options": [
         "Supported, since no gap has been found",
         "Unsupported, since the package has no evidence for it",
         "Untestable, since groups were not measured",
-        "No verdict until the subgroup tables of Lab 1.4 exist and are read"
+        "No verdict until Lab 1.4's subgroup tables exist"
       ],
       "key": {
         "indices": [
@@ -49,7 +53,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A claim is supported by evidence. The package has none for groups, and the holdout could test it, so it is unsupported now and testable later.",
+      "explanation": "The package has no evidence for groups and the holdout could test it: unsupported now, testable later.",
       "misconceptions": [
         "Treats the absence of contrary evidence as support: nothing was measured, so nothing supports it",
         "",
@@ -59,19 +63,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 15
     },
     {
       "id": "check-proper-score-q1",
       "type": "single",
-      "prompt": "A second team's model has AUC 0.78 on your holdout and accuracy 90% at a threshold of 0.5. Its mean predicted default probability is 0.31; the default rate is 0.09. Which result tells the committee the probabilities cannot be read as rates?",
+      "prompt": "Another team's model has holdout AUC 0.78 and accuracy 90% at 0.5. Its mean predicted default probability is 0.31; the default rate is 0.09. Which result shows the probabilities cannot be read as rates?",
       "options": [
-        "The AUC of 0.78, which is high for a credit model",
+        "The AUC of 0.78, high for a credit model",
         "The accuracy of 90%",
-        "The model's training loss, reported by the developers at the end of fitting",
-        "A reliability diagram and a Brier score against the base rate"
+        "The training loss reported by the developers",
+        "Reliability bins and a Brier score against the base rate"
       ],
       "key": {
         "indices": [
@@ -85,7 +89,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Calibration is shown by comparing predicted with observed rates; a proper score against the base-rate forecast puts a number on the cost.",
+      "explanation": "Calibration compares predicted with observed rates; a proper score against the base rate prices the gap.",
       "misconceptions": [
         "Treats ranking as calibration: AUC is unchanged when every score is multiplied by a constant",
         "Uses a score that is not proper: accuracy at 0.5 ignores how far the probabilities are from the truth",
@@ -95,45 +99,45 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
-      "slide": 24
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 25
     },
     {
-      "id": "check-recalibration-rows-q1",
+      "id": "check-scorecard-q1",
       "type": "single",
-      "prompt": "You recommend Platt scaling for Amana. You have the 30,000 training rows, 10,000 calib rows and 10,000 holdout rows. Where do you fit the map, and where do you report its effect?",
+      "prompt": "A boosted model has holdout AUC 0.781, a four-characteristic scorecard 0.774; the paired 95% interval for the difference is -0.004 to +0.018. Declined applicants must be told their reasons. What do you recommend?",
       "options": [
-        "Fit on the calib rows, report on the holdout",
-        "Fit on the training rows, report on the holdout",
-        "Fit and report on the holdout",
-        "Fit and report on the calib rows"
+        "The boosted model: its AUC is 0.007 higher",
+        "The scorecard: the gap is within noise and its reasons are exact",
+        "Compare the two separate AUC intervals first",
+        "The boosted model, with Shapley values as reasons"
       ],
       "key": {
         "indices": [
-          0
+          1
         ]
       },
       "lo": [
-        "LO1"
+        "LO6"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The map must learn from rows the model did not train on, and its effect must be judged on rows the map did not see.",
+      "explanation": "The interval contains zero, so the gain is not shown; with reasons required, exact reasons win.",
       "misconceptions": [
+        "Reads the point estimate as a proven gain: the interval contains zero, so the advantage is not shown",
         "",
-        "Assumes more rows always help: the model is overconfident on rows it trained on, so the map learns the wrong correction",
-        "Fits and judges on the same rows, which flatters the map as the isotonic example showed",
-        "Thinks the calib rows are enough on their own: the effect must be shown on rows the map did not see"
+        "Assumes unpaired intervals answer a paired question: both models were scored on the same rows",
+        "Treats explanations added afterwards as equal to reasons that are the model: they are estimates and can move between refits"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
-      "slide": 33
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 34
     },
     {
       "id": "check-group-gap-q1",
@@ -167,8 +171,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 41
     },
     {
@@ -203,17 +207,17 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 3
     },
     {
       "id": "check-conformal-promise-q1",
       "type": "single",
-      "prompt": "Split conformal on 895 calib defaults gives Amana's loss model intervals of plus or minus 8,134 riyals. A provisioning analyst asks what the \"90%\" means. What do you tell her?",
+      "prompt": "Split conformal on 895 calib defaults gives the package's loss model intervals of plus or minus 8,134 riyals. A provisioning analyst asks what the \"90%\" means. What do you tell her?",
       "options": [
         "Each loan has a 90% chance of a loss inside its own interval",
-        "Nine in ten losses fall inside, whoever applies to Mizan next year",
+        "Nine in ten losses fall inside, whoever applies to the lender next year",
         "The loss model is now 90% accurate",
         "Over new loans like the calib loans, at least 90% fall inside"
       ],
@@ -239,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 11
     },
     {
@@ -275,14 +279,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 20
     },
     {
       "id": "check-group-coverage-q1",
       "type": "single",
-      "prompt": "Split conformal with one threshold reaches 91% coverage overall on Amana's loss intervals, 77% on large loans and 100% on medium and small loans. What explains it?",
+      "prompt": "Split conformal with one threshold reaches 91% coverage overall on the package's loss intervals, 77% on large loans and 100% on medium and small loans. What explains it?",
       "options": [
         "The conformal threshold was computed wrongly",
         "Losses on large loans vary more, and one width averages over groups",
@@ -311,55 +315,55 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 28
     },
     {
-      "id": "check-shift-q1",
+      "id": "check-cadence-q1",
       "type": "single",
-      "prompt": "Under the same income shift, loss interval coverage falls from 91% to 77% while grade set coverage falls from 89% to 88%. Which explanation is right?",
+      "prompt": "A replay of two years shows quarterly retraining (8 cycles) saving 1,200,000 SAR in losses against never retraining, and half-yearly (4 cycles) saving 900,000 SAR. One retrain and validation costs 60,000 SAR. Which do you recommend?",
       "options": [
-        "Prediction sets keep their guarantee under shift; intervals for amounts do not",
-        "The grade model was calibrated on more rows",
-        "Loss errors grow with income through loan size; grade errors barely do",
-        "Richer applicants default less, so the sets are easier"
+        "Quarterly: it saves 720,000 SAR net, against 660,000",
+        "Half-yearly, because it needs half as many cycles",
+        "Quarterly, because it saves 300,000 SAR more in losses",
+        "Never, because each retrain adds a model to validate"
       ],
       "key": {
         "indices": [
-          2
+          0
         ]
       },
       "lo": [
-        "LO2"
+        "LO4"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A covariate shift breaks coverage where it moves the distribution of the errors. Loss errors depend on loan size, which rises with income.",
+      "explanation": "Net saving is saving minus cycles times cost: 1,200,000 − 480,000 = 720,000 against 900,000 − 240,000 = 660,000.",
       "misconceptions": [
-        "Assumes set methods have a stronger guarantee; both rest on exchangeability",
-        "Confuses sample size with robustness; both were judged on large samples",
         "",
-        "Assumes the shift changed the outcome; it only changed who applies"
+        "Counts cycles as a cost to minimise for its own sake: the extra 300,000 saved exceeds the extra 240,000 spent",
+        "Compares gross savings and ignores what the cycles cost",
+        "Treats every retrain as risk: never retraining forgoes savings larger than the cycle costs"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
-      "slide": 36
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 38
     },
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "Split conformal intervals for Amana's loss model cover 91% of holdout defaults, 77% of large loans, and 77% of all defaults after a strong simulated income shift. Which sentence can go in the report?",
+      "prompt": "The package's loss intervals cover 91% of holdout defaults and 77% of loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence belongs in the report?",
       "options": [
         "Every loan's interval holds 90% of the time",
-        "Coverage holds overall, not for large loans or a richer population",
+        "Coverage holds overall, not for large loans, and says nothing about ranking",
         "The loss model must be retrained before any of its intervals can be used",
-        "Under a shift the intervals widen to keep 90%"
+        "Coverage held for two years, so the default model needs no retraining"
       ],
       "key": {
         "indices": [
@@ -373,18 +377,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The guarantee is marginal and rests on exchangeability; the group table and the stress test show where it stops.",
+      "explanation": "The guarantee is marginal, the group table shows where it stops, and the replay showed that each measure decays on its own.",
       "misconceptions": [
         "Reads marginal coverage as a promise for every group",
         "",
         "Treats under-coverage as a modelling fault; the wrapper, not the model, sets the width",
-        "Thinks a fixed width adapts to a new population; the threshold only knows the calib rows"
+        "Reads one measure that held as evidence for the others: ranking decayed while coverage held"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 3
     },
     {
@@ -419,8 +423,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 11
     },
     {
@@ -455,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 20
     },
     {
@@ -491,8 +495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 29
     },
     {
@@ -527,8 +531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 37
     },
     {
@@ -563,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 3
     },
     {
@@ -599,8 +603,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 11
     },
     {
@@ -635,8 +639,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 23
     },
     {
@@ -671,8 +675,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 32
     },
     {
@@ -707,8 +711,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
       "slide": 41
     },
     {
@@ -743,8 +747,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d1-untestable-to-test",
@@ -778,8 +782,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d1-evidence-kinds",
+      "type": "single",
+      "prompt": "A validation plan for a lender's default model lists four tasks:\nTask 1: recompute the area under the curve (AUC) on 10,000 rows the developers never saw;\nTask 2: check that each feature is known on the day of application;\nTask 3: name who reviews the monthly default rate of approved loans, and the threshold at which they act;\nTask 4: compare predicted and observed default rates in five regions.\nWhich task is evidence of monitoring readiness rather than outcome analysis or conceptual soundness?",
+      "options": [
+        "Task 1, because performance on new rows shows whether the model keeps working",
+        "Task 2, because knowing when features arrive protects the model after deployment",
+        "Task 3, because it names what is watched, the threshold and who acts",
+        "Task 4, because regional checks are repeated whenever new outcomes arrive"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Monitoring readiness asks whether anyone will notice when the model stops working: a measure, a threshold and an owner. Tasks 1 and 4 are outcome analysis on held-out rows; Task 2 tests the design, which is conceptual soundness.",
+      "misconceptions": [
+        "Confuses a one-off check on held-out rows with ongoing monitoring",
+        "Feature timing is part of the design, so it is conceptual soundness",
+        "",
+        "Calibration by region on held-out rows is outcome analysis, however often it is repeated"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 8
     },
     {
       "id": "d1-proper-score",
@@ -813,8 +853,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d1-base-rate",
@@ -848,8 +888,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d1-rebalanced",
@@ -883,43 +923,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
-    },
-    {
-      "id": "d1-calib-rows",
-      "type": "single",
-      "prompt": "You fit isotonic regression on the holdout and report its calibration error on the same holdout: 0.002. Fitted on calib rows instead, the holdout error is 0.012. Which number goes in the report?",
-      "options": [
-        "0.002, because it uses the larger, cleaner set of rows for both steps",
-        "The average of the two, to balance the two estimates",
-        "0.012, because the map has not seen the rows it is judged on",
-        "Neither: isotonic regression cannot be evaluated"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO1"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "A map fitted and judged on the same rows follows their noise; only rows it has not seen show what applicants will get.",
-      "misconceptions": [
-        "Fits and judges on the same rows, which flatters a flexible map",
-        "Mixing an honest and a flattered number does not make an honest one",
-        "",
-        "Any recalibration map can be judged on rows it did not see"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d1-platt-auc",
@@ -953,8 +958,189 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 23
+    },
+    {
+      "id": "d1-brier-by-hand",
+      "type": "single",
+      "prompt": "Four applicants get forecast default probabilities of 0.1, 0.2, 0.6 and 0.3. Only the third applicant defaults. A second forecaster gives all four the base rate of 0.25. What are the two Brier scores, and which forecaster does the Brier score prefer?",
+      "options": [
+        "0.300 and 0.750, so the first forecaster, from the summed squared errors",
+        "0.075 and 0.188, so the first forecaster, from the mean squared errors",
+        "0.075 and 0.188, so the base rate, because a constant forecast is calibrated",
+        "0.250 and 0.375, the mean absolute errors, so the first forecaster"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Brier is the mean squared error of the probabilities. First: (0.01 + 0.04 + 0.16 + 0.09) / 4 = 0.075. Base rate: (3 × 0.0625 + 0.5625) / 4 = 0.1875. Lower is better, so the first forecaster wins.",
+      "misconceptions": [
+        "Sums the squared errors instead of averaging them",
+        "",
+        "Being calibrated on average does not make a forecast score well; the score is computed, not assumed",
+        "Mean absolute error is not a proper score, even when it points the same way"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 18
+    },
+    {
+      "id": "d1-map-choice",
+      "type": "single",
+      "prompt": "A validator has only 600 calib rows for a new product's default model. Both maps are fitted there and judged on 5,000 holdout rows. Platt scaling gives log loss 0.291 and expected calibration error (ECE) 0.014. Isotonic regression gives 0.309 and 0.019. The raw model gives 0.412 and 0.150. Which recommendation follows from these results?",
+      "options": [
+        "Isotonic, because a flexible step function can follow the true curve more closely",
+        "Neither map, because both leave the expected calibration error above zero",
+        "Refit isotonic on the holdout as well, so that it uses all 5,600 rows",
+        "Platt, because it scores better on both measures with few calib rows"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "With 600 calib rows, two parameters overfit less than a step function: Platt wins on log loss (0.291 against 0.309) and on calibration error (0.014 against 0.019). Fitting on the holdout would leave no unseen rows to judge the map.",
+      "misconceptions": [
+        "Flexibility needs rows; on 600 the step function follows noise, as its worse holdout scores show",
+        "Holds the map to perfection; both cut the raw error by about nine tenths",
+        "Leaves no rows the map has not seen, so its effect can no longer be judged",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 23
+    },
+    {
+      "id": "d1-reasons-required",
+      "type": "single",
+      "prompt": "A consumer lender must give every declined applicant the main reasons, in Arabic or English. Its developers propose a boosted model with Shapley-value reasons; the validator builds a five-characteristic points scorecard on the calib rows as a benchmark. On the same 12,000 holdout rows:\nboosted model: area under the curve (AUC) 0.792, Brier score 0.071;\nscorecard: AUC 0.781, Brier score 0.072;\npaired 95% interval, AUC difference (boosted minus scorecard): +0.004 to +0.018;\npaired 95% interval, Brier difference (scorecard minus boosted): -0.0004 to +0.0023.\nThe lead of the branch credit officers, who must explain declines, writes that the scorecard 'loses nothing that matters'. What should the validator write?",
+      "options": [
+        "Unsupported: the Brier scores tie within noise, but the 0.011 AUC gap does not",
+        "Supported, because exact reasons outweigh any gap in ranking for declined applicants",
+        "Choose the boosted model: an AUC interval above zero settles the choice whatever reasons are required",
+        "Compare the two models' separate AUC intervals; if they overlap, there is no difference"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Both intervals are paired, on the same rows. The Brier interval contains zero, so calibration ties; the AUC interval excludes zero, so the boosted model ranks better by about 0.792 - 0.781 = 0.011, and 'loses nothing' is not supported. Whether that gain is worth reasons estimated after the fact is the owners' decision; the report states both.",
+      "misconceptions": [
+        "",
+        "Mixes up the claim with the decision: exact reasons may still win, but the scorecard does lose ranking",
+        "Treats a real but small gain as the decision; the reasons requirement and the size of the gain still matter",
+        "Separate intervals ignore that both models were scored on the same rows; the paired interval answers the question"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 32
+    },
+    {
+      "id": "d1-points-odds",
+      "type": "single",
+      "prompt": "A scorecard is scaled so that 20 points double the odds of repaying, and a score of 600 stands for odds of 50 to 1. One applicant scores 560 and another 620. By how much do their odds of repaying differ, and what are the first applicant's odds?",
+      "options": [
+        "Three times the odds; the first applicant's odds are 50 to 3",
+        "Eight times the odds; the first applicant's odds are 25 to 1",
+        "Eight times the odds; the first applicant's odds are 12.5 to 1",
+        "Sixty per cent higher odds; the first applicant's odds are 30 to 1"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "60 points are three doublings: 2 × 2 × 2 = 8 times the odds. The first applicant is 40 points, two doublings, below 600, so the odds are 50 ÷ 4 = 12.5 to 1.",
+      "misconceptions": [
+        "Treats each 20 points as adding one unit of odds instead of doubling them",
+        "Halves the odds once for 40 points instead of twice",
+        "",
+        "Reads points as percentages; the scale is logarithmic"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 30
+    },
+    {
+      "id": "d1-scorecard-cost",
+      "type": "single",
+      "prompt": "A validator's four-characteristic scorecard matches the boosted model within noise on 10,000 holdout rows, and the product requires reasons for declined applicants. The developers ask what the lender gives up by choosing the scorecard. Which answer describes the scorecard's real costs?",
+      "options": [
+        "Its probabilities cannot be calibrated or judged with proper scores, because points are not probabilities",
+        "Detail and upkeep: coarse bins, no interactions unless built, bins revisited as the population moves",
+        "Its reasons can change between refits of the same recipe, as Shapley values do",
+        "It needs a longer validation than a boosted model, so it can be retrained less often"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Points map to odds, so a scorecard is calibrated and scored like any model. Its costs are lost detail (few distinct scores, no interactions) and upkeep of hand-cut bins. Its reasons are exact for a given card, and it validates faster, not slower.",
+      "misconceptions": [
+        "Points convert to odds and probabilities, so calibration and proper scores apply",
+        "",
+        "A card's reasons are read from its points, so the same card always gives the same reasons",
+        "Reverses the trade-off: a short card is quicker to validate and can be rebuilt more often"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 33
     },
     {
       "id": "d1-group-interval",
@@ -988,8 +1174,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d1-excluded-column",
@@ -1023,8 +1209,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d1-map-cannot-fix",
+      "type": "single",
+      "prompt": "After a Platt map fitted on 10,000 calib rows, a default model predicts 9.0% for applicants aged 18 to 24 and 8.8% for those aged 45 to 54. Observed rates are 14.6% (95% interval 12.6% to 16.8%) and 8.5% (7.1% to 10.2%). Age band is not a feature. A colleague proposes refitting the map on more rows. What is the right reading?",
+      "options": [
+        "A larger calib set would close the gap, since the map was fitted on too few rows",
+        "Both bands are findings, because their observed rates differ by about six points",
+        "Neither is a finding until age band is added as a feature of the model",
+        "Only the youngest band is a finding; a map of the score cannot see age"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "9.0% lies below the youngest band's interval of 12.6% to 16.8%, so it is under-predicted; 8.8% lies inside 7.1% to 10.2%. A map takes only the score, so applicants with the same score get the same probability whatever their age: more rows would refit the same average map.",
+      "misconceptions": [
+        "More rows refit the same average relation between score and outcome; the map still cannot see age",
+        "Compares groups with each other; a finding compares each group's prediction with its own interval",
+        "An excluded column can and should still be audited",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 40
     },
     {
       "id": "d2-rank",
@@ -1058,8 +1280,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d2-exchangeable",
@@ -1093,8 +1315,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d2-threshold-rank",
+      "type": "single",
+      "prompt": "A validator has 399 calib defaults with absolute residuals sorted from smallest to largest, and wants split conformal loss intervals with 80% coverage. Which sorted residual is the threshold, and how is it used?",
+      "options": [
+        "The 320th; every new prediction is widened by it on both sides",
+        "The 319th, because 80% of 399 is 319.2, rounded down",
+        "The 360th, the 90% point, so the 80% target is met with a margin",
+        "The 320th; it is added to the upper side of each prediction only"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The rank is the ceiling of (n + 1) × 0.8 = 400 × 0.8 = 320. The residuals are absolute, so the interval is the prediction plus or minus the 320th residual.",
+      "misconceptions": [
+        "",
+        "Drops the finite-sample correction and rounds down, which under-covers",
+        "Mixes up the levels; the 90% point gives 90% coverage, wider than asked",
+        "Absolute residuals give a symmetric interval, not a one-sided one"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 8
     },
     {
       "id": "d2-lac-aps",
@@ -1128,8 +1386,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d2-by-grade",
@@ -1163,8 +1421,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d2-set-sizes",
+      "type": "single",
+      "prompt": "Conformal prediction sets for three repayment grades (on time, late, default) are built at 90% on 8,000 holdout rows. The summary reads:\noverall coverage: 90.6%;\nset size 1: 61% of applicants, coverage 91%;\nset size 2: 28% of applicants, coverage 86%;\nset size 3: 11% of applicants, coverage 100%.\nA credit manager asks what to do with the 11% who get all three grades. What does the table support?",
+      "options": [
+        "Drop them from the coverage figures, because a set of all three grades says nothing",
+        "Read size 3 as the model's error: these applicants were scored wrongly",
+        "Read size 3 as 'the model cannot tell' and route those applications to an officer",
+        "Lower the level to 80% so that no applicant gets all three grades"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Coverage is 0.61 × 91 + 0.28 × 86 + 0.11 × 100 = 90.6%. A set of all three grades is the method saying it cannot separate the grades for that applicant; it covers them by construction. That is uncertainty to route to a person, not an error.",
+      "misconceptions": [
+        "Removing them breaks the 90% guarantee, which counts every applicant",
+        "Size measures uncertainty; their sets contain the true grade every time",
+        "",
+        "Hides the doubt by lowering the promise; the uncertainty is still there"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 19
     },
     {
       "id": "d2-mondrian-cost",
@@ -1198,8 +1492,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d2-tiny-group",
@@ -1233,54 +1527,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
-      "id": "d2-shift-width",
+      "id": "d2-coverage-floor",
       "type": "single",
-      "prompt": "After applicants shift towards higher incomes, loss interval coverage falls from 91% to 77%, and the interval width barely changes. Why did the width not warn anyone?",
+      "prompt": "A validator measures 90% loss-interval coverage by loan band, with the rule 'flag a band below 85% on at least 50 defaults':\nsmall loans: 95.2% on 250 defaults;\nmedium loans: 84.0% on 25 defaults;\nlarge loans: 80.5% on 200 defaults;\nall loans: 88.4% on 475 defaults.\nHow many large-loan defaults fell outside their intervals, and which bands are flagged?",
       "options": [
-        "The threshold comes from the calib rows, not the new population",
-        "The shift was too small to matter",
-        "Conformal intervals always widen under shift, so they did warn",
-        "The loss model was retrained on the shifted data and hid the change"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO2",
-        "LO4"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "A conformal interval is a fact about its calibration rows; when new rows differ, coverage falls without any change in width.",
-      "misconceptions": [
-        "",
-        "A fall of 14 points is large; the width simply cannot reflect it",
-        "They widen only if recomputed on new data",
-        "Nothing was retrained in the stress test"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
-    },
-    {
-      "id": "d2-monitor",
-      "type": "single",
-      "prompt": "Losses are known months after a default. Which monitoring rule gives the earliest warning that the loss intervals are losing coverage?",
-      "options": [
-        "Monthly coverage of the intervals on new defaults, against the 90% target",
-        "The share of new loans above 25,000 riyals, against the holdout share",
-        "The AUC of the default model",
-        "The mean predicted loss"
+        "39 defaults; flag the medium and large bands, both below 85%",
+        "39 defaults; flag the large band only, the one below 85% on enough defaults",
+        "161 defaults; flag the large band only, the one below 85% on enough defaults",
+        "39 defaults; flag nothing, since overall coverage of 88.4% is near target"
       ],
       "key": {
         "indices": [
@@ -1288,25 +1546,170 @@
         ]
       },
       "lo": [
-        "LO2",
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Outside: 200 × (1 - 0.805) = 39. Medium is below 85% but rests on 25 defaults, under the floor of 50. Large is below 85% on 200 defaults, so it is flagged. Overall coverage is an average that hides the bands.",
+      "misconceptions": [
+        "Ignores the floor of 50 defaults, which the medium band does not reach",
+        "",
+        "Counts the covered defaults, 200 × 0.805 = 161, instead of those outside",
+        "Reads marginal coverage as a promise for every band"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 27
+    },
+    {
+      "id": "d2-decay-after-change",
+      "type": "single",
+      "prompt": "A microfinance lender's default model was validated with an area under the curve (AUC) of 0.78 and has not been retrained since. In its fifth quarter of use, the lender replaced cash repayments with automatic deductions. Quarterly monitoring on matured loans shows:\nquarter 4: AUC 0.77, predicted default 8.1%, observed 8.4%;\nquarter 5: AUC 0.72, predicted 8.0%, observed 8.6%;\nquarter 6: AUC 0.71, predicted 8.1%, observed 9.3%;\nloss-interval coverage: 89% to 91% in every quarter.\nUnder the lender's policy, the owners may refit the calibration map without a new validation, but a retrained model must be validated first. The head of credit, who owns the model, proposes refitting the map each quarter instead of retraining. What does the evidence show?",
+      "options": [
+        "The model is still fine, because interval coverage held near 90% in every quarter",
+        "Refitting the map is enough, because observed default rates rose by under one point",
+        "Nothing can be concluded until a full year of matured outcomes follows the change",
+        "Ranking fell about 0.06 with the change; a map fixes the level, not the ranking"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
         "LO4"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Coverage was lost because large loans, whose losses vary most, became more common; their share is known at application.",
+      "explanation": "AUC fell from 0.77 to 0.71 in the two quarters after the change while coverage held: the change altered who defaults. A recalibration map is monotone, so it can correct the level (8.1% predicted against 9.3% observed) but cannot reorder applicants. Retraining, on rows after the change, is the action.",
       "misconceptions": [
-        "Correct in the end, but it waits for losses that arrive months late",
-        "",
-        "Measures the default model's ranking, not the loss intervals",
-        "Can stay flat while the mix of loan sizes moves"
+        "One measure that holds says nothing about the others; ranking decayed",
+        "A map moves the level only; it cannot recover the 0.06 of AUC that was lost",
+        "Two matured quarters already show the drop, and waiting a year costs a year of poor decisions",
+        ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 32
+    },
+    {
+      "id": "d2-cadence-cost",
+      "type": "single",
+      "prompt": "A consumer lender replays two years of its credit model under three retraining schedules. Every retrained model must pass a six-week independent validation before use, and the model risk team prices one validation cycle at 120,000 SAR. The validation team can take on at most eight cycles in the two years. Over the two years:\nnever retrained: losses on approved loans 18,400,000 SAR;\nhalf-yearly, 3 retrains: losses 17,700,000 SAR;\nquarterly, 7 retrains: losses 17,300,000 SAR.\nBefore the budget meeting, the chief risk officer asks two questions. Which cadence has the lowest expected cost for the current model? Would a lighter model, which costs 60,000 SAR a cycle to validate and gives the same losses, change the answer? What should the validator reply?",
+      "options": [
+        "Half-yearly now, at 18,060,000 SAR; quarterly for the lighter model, at 17,720,000 SAR",
+        "Quarterly in both cases, because it has the lowest losses on approved loans",
+        "Half-yearly in both cases, because the losses do not depend on the cost per cycle",
+        "Never retrain now, at 18,400,000 SAR, because every cycle adds validation risk"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Current model: never 18,400,000; half-yearly 17,700,000 + 3 × 120,000 = 18,060,000; quarterly 17,300,000 + 7 × 120,000 = 18,140,000. Lighter model: half-yearly 17,880,000; quarterly 17,720,000. A model that is cheaper to validate can be retrained more often.",
+      "misconceptions": [
+        "",
+        "Ignores what the cycles cost; four more cycles cost 480,000 SAR to save 400,000",
+        "The break-even moves with the cost per cycle: at 60,000 SAR quarterly wins",
+        "Forgoes savings larger than the cycle costs"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 35
+    },
+    {
+      "id": "d2-recal-or-retrain",
+      "type": "single",
+      "prompt": "In a replay of last year, a validator compares repairs made three months after a known collections change, scoring each on the nine months that followed:\nas validated: AUC 0.69, mean predicted 8.8%;\nmap refitted on the three months since the change: AUC 0.69, mean predicted 9.5%;\nretrained on the last 12 months: AUC 0.71;\nretrained on the 3 months since the change: AUC 0.73.\nThe observed default rate is 10.2%, and AUC is the area under the curve. Which recommendation does the table support best?",
+      "options": [
+        "Refit the map only, since it moves the mean prediction 0.7 points towards the observed rate",
+        "Retrain on the last 12 months, since more rows always give the better model",
+        "Retrain on rows after the change, then fit its map; neither repair alone fixes both",
+        "Keep the validated model, since a gain of 0.04 in AUC is too small to act on"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The map fixes the level only (8.8% to 9.5%, against 10.2%) and leaves the AUC at 0.69. Of the retrains, the one on rows after the change ranks best (0.73 against 0.71): the twelve-month window mixes the old world in. A retrained model still needs its own map.",
+      "misconceptions": [
+        "Fixes the level and leaves the lost ranking in place",
+        "Nine of the twelve months predate the change and teach the old relation",
+        "",
+        "Dismisses a 0.04 recovery of ranking without any evidence that it is noise"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 33
+    },
+    {
+      "id": "d2-label-delay",
+      "type": "multi",
+      "prompt": "A validator replays quarterly retraining over two years that include a known product change. With outcomes known at once, quarterly retraining saves 1,300,000 SAR in losses against never retraining. With outcomes known six months late, it saves 220,000 SAR, while its seven cycles cost 1,050,000 SAR. One rebuild on the three months after the change, validated once for 150,000 SAR, saves 600,000 SAR. Which two conclusions follow? (Choose TWO.)",
+      "options": [
+        "The real outcome delay must be part of the replay before a cadence is chosen",
+        "Quarterly retraining is still worth it, since it saves money in both replays",
+        "After a known change, revalidating and rebuilding on rows after it beats a fixed calendar",
+        "The delayed replay is wrong, since each retrain always uses the most recent rows"
+      ],
+      "key": {
+        "indices": [
+          0,
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "With a six-month delay each retrain learns from months before the change: 220,000 - 1,050,000 = -830,000 SAR net. The single rebuild on rows after the change nets 600,000 - 150,000 = 450,000 SAR. The cadence depends on the delay, and after a known change the change itself is the trigger.",
+      "misconceptions": [
+        "",
+        "Ignores the cycle costs: 220,000 SAR saved against 1,050,000 SAR spent",
+        "",
+        "The most recent rows with known outcomes are six months old when the delay is six months"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 36
     },
     {
       "id": "d3-holdout-importance",
@@ -1340,8 +1743,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d3-grouped",
@@ -1375,8 +1778,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d3-not-a-lever",
+      "type": "single",
+      "prompt": "In a validation report, permutation importance on 10,000 holdout rows ranks bank inflow first: shuffling it raises the log loss by 0.068, the largest rise of any feature. A product manager proposes a campaign asking applicants to route more income through their accounts before applying, 'to lower their default risk'. What does the importance result support?",
+      "options": [
+        "The campaign, because the feature with the largest importance drives default the most",
+        "Only that the model relies on inflow; more inflow on record need not mean better repayment",
+        "The campaign, provided the rise of 0.068 is stable across ten repeats",
+        "Nothing at all, because permutation importance is invalid whenever features correlate"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Importance measures what the model loses without a feature on these rows. It does not say what happens to defaults if applicants change the feature: scores may fall while the ability to repay does not, and a policy built on it invites gaming.",
+      "misconceptions": [
+        "Reads importance as a causal effect on default",
+        "",
+        "Stability makes the number reliable about the model, not causal about the world",
+        "Overstates the problem; grouped importance still describes the model"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 10
     },
     {
       "id": "d3-pd-ale",
@@ -1410,8 +1849,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d3-outside-share",
@@ -1445,8 +1884,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d3-ale-reading",
+      "type": "single",
+      "prompt": "An accumulated local effects (ALE) table for declared income, on the log-odds of default, reads:\n4,000 SAR: +0.30;\n8,000 SAR: +0.05;\n12,000 SAR: -0.10;\n20,000 SAR: -0.12.\nA colleague writes that moving from 8,000 to 20,000 SAR 'lowers the predicted odds of default by about 16%'. Is the arithmetic right, and what does the curve describe?",
+      "options": [
+        "The arithmetic is wrong: the change is -0.12, so the odds fall by about 11%",
+        "The arithmetic is right, and higher income causes that fall in default risk",
+        "The arithmetic is wrong: ALE values are probabilities, so the fall is 17 points",
+        "The arithmetic is right; the curve describes the model's predictions, not a cause"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The change is -0.12 - 0.05 = -0.17 on the log-odds scale; e to the power -0.17 is about 0.84, so the odds fall by about 16%. ALE describes how the model's prediction moves, on these data, not what income does to repayment.",
+      "misconceptions": [
+        "Reads the endpoint value instead of the difference between the two points",
+        "Reads an effect plot of the model as a causal effect",
+        "Mistakes the log-odds scale for a probability scale",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 15
     },
     {
       "id": "d3-additive",
@@ -1480,8 +1955,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d3-stability-rule",
@@ -1515,8 +1990,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d3-shap-sum",
+      "type": "single",
+      "prompt": "For one applicant, a tree model's Shapley values on the log-odds scale are bank inflow +0.42, declared income +0.18, term -0.10, and all other features together +0.05. The model's average log-odds over the background rows is -2.30. What log-odds does the model give this applicant, and which feature is the top reason?",
+      "options": [
+        "-1.75, with bank inflow as the top reason",
+        "-1.80, leaving out the other features' small +0.05",
+        "-1.75, with term as the top reason, being the only value that lowers risk",
+        "-2.30, because Shapley values explain the prediction without changing it"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Shapley values add up exactly: -2.30 + 0.42 + 0.18 - 0.10 + 0.05 = -1.75. The largest push towards default is bank inflow, +0.42.",
+      "misconceptions": [
+        "",
+        "Additivity needs every contribution, including the remainder",
+        "A reason for risk is the largest push towards default, not the only push away from it",
+        "Confuses the average log-odds with this applicant's prediction"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 23
     },
     {
       "id": "d3-proxy",
@@ -1551,8 +2062,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d3-proxy-evidence",
@@ -1586,8 +2097,46 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d3-proxy-signs",
+      "type": "multi",
+      "prompt": "Developers propose adding 'months since first mobile-wallet payment' to a credit model. The validator's evidence reads:\ngain in area under the curve on the holdout: 0.003, paired interval -0.002 to +0.008;\ncorrelation with age band: -0.47;\nshare of applicants for whom it is a top-three reason: 22% under 25, 49% over 55;\nsource: the applicant's own wallet statements, collected with consent.\nWhich two findings show the feature acting as a proxy for age? (Choose TWO.)",
+      "options": [
+        "Its moderate correlation with age band, at -0.47",
+        "The gain in area under the curve, whose interval includes zero",
+        "Its share as a reason more than doubles from the youngest to the oldest applicants",
+        "Its source, the applicant's own wallet statements, collected with consent"
+      ],
+      "key": {
+        "indices": [
+          0,
+          2
+        ]
+      },
+      "lo": [
+        "LO3",
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A proxy carries the protected attribute: the correlation of -0.47 shows the information is there, and 49% against 22% shows the model uses it unevenly by age. The small, uncertain gain is a reason not to add it, not evidence of a proxy, and consent does not change what the feature carries.",
+      "misconceptions": [
+        "",
+        "A performance gain, or its absence, says nothing about what the feature carries",
+        "",
+        "Consent and source govern collection; they do not make or unmake a proxy"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 34
     },
     {
       "id": "d4-flag-rule",
@@ -1621,8 +2170,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d4-crossed-cells",
@@ -1656,8 +2205,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d4-flag-gaps",
+      "type": "single",
+      "prompt": "A subgroup audit applies the course rule: flag a calibration gap only when the mean prediction lies outside the 95% interval of the observed rate.\nwomen, 3,900 applicants: predicted 8.4%, observed 9.1% (8.2% to 10.0%);\nbranch channel, 6,100 applicants: predicted 8.2%, observed 9.3% (8.6% to 10.1%);\nage 55 and over, 820 applicants: predicted 7.9%, observed 9.6% (7.8% to 11.8%).\nWhich groups are flagged, and by how many points?",
+      "options": [
+        "Age 55 and over only, because its gap of 1.7 points is the largest",
+        "All three, because every observed rate lies above its prediction",
+        "The branch channel only, under-predicted by 1.1 points",
+        "The branch channel and women, both under-predicted by about one point"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Only the branch channel's prediction, 8.2%, lies outside its interval (8.6% to 10.1%): 9.3 - 8.2 = 1.1 points. The 55 and over gap of 1.7 points sits inside a wide interval from 820 applicants, and women's 8.4% lies inside 8.2% to 10.0%.",
+      "misconceptions": [
+        "The largest gap can still be noise when its interval is wide",
+        "Treats every difference as a finding, without the interval",
+        "",
+        "Women's prediction lies inside their interval"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 7
     },
     {
       "id": "d4-slice-first",
@@ -1691,8 +2276,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d4-psi",
@@ -1726,8 +2311,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d4-reasons-alarm",
@@ -1761,8 +2346,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d4-not-retrain",
@@ -1796,8 +2381,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d4-replay-paths",
@@ -1831,8 +2416,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d4-psi-two-bins",
+      "type": "single",
+      "prompt": "A monitoring job bins one input into two bins at the training median. The population stability index (PSI) sums, over bins, the actual share minus the expected share, times the natural log of their ratio. The team reads below 0.10 as stable, 0.10 to 0.25 as worth checking, and above 0.25 as a major shift.\ntraining: 50% low, 50% high;\nlast month: 70% low, 30% high;\nln(1.4) = 0.34; ln(0.6) = -0.51.\nWhat is the PSI, and what does it suggest?",
+      "options": [
+        "0.03, a stable input, because the two bin terms nearly cancel",
+        "0.17, a shift worth checking in the slice where it occurs",
+        "0.17, which shows that the model's ranking has decayed and it must be retrained",
+        "0.40, a major shift, from adding the two changes in share of 0.20 each"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Low bin: (0.70 - 0.50) × 0.34 = 0.068. High bin: (0.30 - 0.50) × (-0.51) = 0.102. PSI = 0.17, between 0.10 and 0.25. It says the input moved, not that performance fell.",
+      "misconceptions": [
+        "Both terms are positive; subtracting them is a sign error",
+        "",
+        "An input shift is a reason to look, not evidence that ranking decayed",
+        "PSI weighs each change by the log of the ratio; it does not add raw shares"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 16
     },
     {
       "id": "d4-checklist-partial",
@@ -1866,8 +2487,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d4-checklist-validator-filled",
@@ -1901,8 +2522,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d4-blocking-gap",
@@ -1936,8 +2557,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d4-monitoring-missing",
+      "type": "single",
+      "prompt": "A package's model card lists the intended use, the features and an area under the curve (AUC) of 0.81 on held-out rows. It says nothing about monitoring. Checklist item M1 asks for what is watched, thresholds, a retraining cadence, a change trigger and an owner. The validator has already drafted a monitoring plan for the report. How is M1 scored?",
+      "options": [
+        "Present, because the validator's draft plan now covers everything M1 asks for",
+        "Partial, because the AUC of 0.81 shows that outcomes were measured",
+        "Not applicable until the model has been in use for a full year",
+        "Missing, recorded as a finding with a request to the developers"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The checklist scores what the package supplies. The card has nothing on monitoring, so M1 is missing; the validator's own plan is labelled as the validator's and the gap becomes a request to the developers.",
+      "misconceptions": [
+        "Scores the validator's work instead of the package",
+        "The AUC answers an outcome item, not the monitoring item",
+        "Monitoring must be ready before use, not after a year of it",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 29
     },
     {
       "id": "d4-condition-quality",
@@ -1971,8 +2628,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d4-human-review",
@@ -2006,8 +2663,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
     },
     {
       "id": "d4-not-fit",
@@ -2041,8 +2698,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272875000,
-      "updatedAt": 1797272875000
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000
+    },
+    {
+      "id": "d4-cadence-condition",
+      "type": "single",
+      "prompt": "A validation finds that a consumer lender's credit model has no retraining cadence and no change trigger. Its predecessor, never retrained, lost 0.05 of AUC (area under the curve) within one quarter of a change in collections. The validator's two-year replay, at 150,000 SAR a validation cycle, gives these expected costs, cycles included:\nnever retrained: 18,900,000 SAR;\nhalf-yearly, 3 retrains: 18,250,000 SAR;\nquarterly, 7 retrains: 18,400,000 SAR, the lowest losses before cycle costs.\nThe approval committee meets next week. Its chair wants each condition to name an owner and to be checkable by internal audit from dated records a year from now. Which draft condition should the validator propose?",
+      "options": [
+        "Credit analytics retrains half-yearly; model risk revalidates within a quarter of any product or collections change",
+        "Credit analytics monitors the model closely every month and retrains it whenever its performance looks weaker than expected",
+        "Credit analytics retrains quarterly, the lowest-loss schedule in the replay, and model risk validates every cycle",
+        "Model risk revalidates once two full years of matured outcomes follow the next product or collections change"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Half-yearly has the lowest expected cost: 18,250,000 SAR against 18,400,000 quarterly and 18,900,000 never. An auditable condition names the cadence, the trigger and the owner, so a year later anyone can check the dates. 'Closely' and 'looks weaker' cannot be checked, quarterly has the lowest losses but not the lowest cost once cycles are paid, and waiting two years repeats the predecessor's loss.",
+      "misconceptions": [
+        "",
+        "Names an owner but no measure or threshold, so nobody can show it was or was not met",
+        "Chooses on losses alone and ignores what each cycle costs",
+        "Repeats the predecessor's mistake: two years of decisions on a decayed model"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797328694000,
+      "updatedAt": 1797328694000,
+      "slide": 37
     }
   ]
 }

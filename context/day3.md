@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,7 +27,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Permutation importance**: Permutation importance measures what the model loses without a feature, and with correlated features it measures something else
+- **Session 1 · Permutation importance**: Permutation importance measures what the model loses without a feature; with correlated features it measures something else, and it never says what changing a feature would do
 - **Session 2 · Effect plots**: Partial dependence averages over combinations that never occur; accumulated local effects stay inside the data
 - **Session 3 · Shapley values**: Shapley values split one prediction among the features, add up exactly, and can change when the model is refitted
 - **Session 4 · When explanations mislead**: A feature correlated with a protected attribute takes its attribution, and the reason shown to an applicant then names a proxy
@@ -36,12 +36,12 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 2*
 
-**Question:** Split conformal intervals for Amana's loss model cover 91% of holdout defaults, 77% of large loans, and 77% of all defaults after a strong simulated income shift. Which sentence can go in the report?
+**Question:** The package's loss intervals cover 91% of holdout defaults and 77% of loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence belongs in the report?
 
 - A. Every loan's interval holds 90% of the time
-- B. Coverage holds overall, not for large loans or a richer population
+- B. Coverage holds overall, not for large loans, and says nothing about ranking
 - C. The loss model must be retrained before any of its intervals can be used
-- D. Under a shift the intervals widen to keep 90%
+- D. Coverage held for two years, so the default model needs no retraining
 
 ### Session 1: Permutation importance
 
@@ -49,9 +49,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Session 1*
 
-- Compute permutation importance on held-out rows with repeats
-- Report its spread, not a single number
+- Compute permutation importance on held-out rows with repeats and report its spread
 - Permute correlated features together and explain the difference
+- Say why importance is not a causal lever on an applicant's risk
 
 #### [day3#three-explanation-questions] Each explanation method answers a different question
 
@@ -78,7 +78,7 @@ def rise_one(df, col, rng):
 ```
 
 - On the **holdout**: importance for new applicants, not memorised noise.
-- On the validator's model: Amana with the Platt repair, log loss 0.284.
+- On the validator's model: the package with the Platt repair, log loss 0.284.
 - One shuffle is one draw: repeat and report the spread.
 
 #### [day3#importance-with-spread] Two income features lead; the last two cannot be told from zero
@@ -117,12 +117,14 @@ def rise_one(df, col, rng):
 
 > **For the report.** Give features that travel together one grouped importance. Do not rank them against each other.
 
-#### [day3#what-importance-may-say] The table supports a statement about the model, never about the world
+#### [day3#what-importance-may-say] Importance is not a causal lever
 
 *Writing it up*
 
-- **Supported.** Amana's holdout log loss depends most on the two income features, then on term and loan size.
-- **Not supported.** "Bank inflow matters more than declared income", or "income drives default".
+- **Supported.** The package's holdout log loss depends most on the two income features, then on term and loan size.
+- **Not supported.** "Bank inflow matters more than declared income", or "raise inflow and defaults fall".
+
+> **The lever test.** An applicant parks 5,000 SAR in their account the month before applying. The package's score falls, because inflow rose. Their ability to repay does not change: the model moved, the risk did not.
 
 #### [day3#check-permutation] What do the two single-income importances tell you?
 
@@ -272,15 +274,15 @@ Draw partial dependence and accumulated local effects for declared income, find 
 
 ```python
 # file: Lab 3.3 · step 1
-v = amana.predict(X10, pred_contrib=True)
+v = model.predict(X10, pred_contrib=True)
 # columns: one per feature, then the base
-raw = amana.predict(X10, raw_score=True)
+raw = model.predict(X10, raw_score=True)
 np.allclose(v.sum(axis=1), raw)   # True
 ```
 
 #### [day3#reasons-to-officers] Officers see the three features that pushed risk up most
 
-*How Mizan uses them*
+*How the lender uses them*
 
 | Applicant | Reasons shown |
 | --- | --- |
@@ -447,7 +449,7 @@ Refit the model with mobile-wallet months added, show that the new feature becom
 - [ ] Write the caution (5 min)
 - [ ] ✱ Stretch: Remove the proxy and check whether the age-band calibration gap of Lab 1.4 changed
 
-#### [day3#wrap-up] What today showed about Amana's explanations
+#### [day3#wrap-up] What today showed about the package's explanations
 
 *Day 3 · three things to keep*
 

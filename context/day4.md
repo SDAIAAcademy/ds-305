@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-305/slides/day4.html"
 
 ## Day 4: Validate and decide
 
-Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against a checklist and decide
+Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against the validator's checklist and decide
 
 #### [day4#title] Validate and decide
 
 *SDAIA Academy · Uncertainty, Interpretability and Model Validation*
 
-Day 4: Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against a checklist and decide
+Day 4: Turn the evidence into rated findings by subgroup, diagnose a decline, score the package against the validator's checklist and decide
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-305
 
@@ -29,7 +29,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **Session 1 · Subgroup validation**: Calibration, coverage and error by subgroup are validation evidence, and each gap gets a cause and a bias type from the national guide
 - **Session 2 · Diagnosing degradation**: A decline is diagnosed from slices, coverage and explanations together, and the cause decides the action
-- **Session 3 · Checklists and model cards**: A reporting checklist turns "is it documented?" into items with evidence, and the missing evidence is a finding
+- **Session 3 · The validator's checklist**: A reporting checklist turns "is it documented?" into items with evidence, and the missing evidence is a finding with its own request
 - **Session 4 · The fit-for-use decision**: A validation ends in a decision: fit, fit with conditions, or not fit, with conditions of use, human review and monitoring
 
 #### [day4#review-day3] Which explanation statement can go in the report?
@@ -50,7 +50,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Session 1*
 
 - Tabulate calibration, coverage and error by subgroup in one table
-- Separate a gap from noise with an interval
+- Put AE-201's slice interval on every gap before flagging it
 - Tag each gap with a bias type from the SDAIA AI Bias Reference Guide
 
 #### [day4#one-audit-table] One table, every group the lender answers for, every measure with its uncertainty
@@ -63,7 +63,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | the same groups, defaulters only | loss interval coverage and the number of defaults behind it |
 | loan size band | loss coverage, because the chief credit officer provisions by loan size |
 
-> **The validator's model.** Amana with the Platt repair from Day 1 and one conformal threshold of 8,134 SAR from Day 2.
+> **The validator's model.** The package with the Platt repair from Day 1 and one conformal threshold of 8,134 SAR from Day 2.
 
 #### [day4#region-table] The Northern region defaults at 15.4% against 8.7% predicted
 
@@ -77,7 +77,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | Southern | 1,386 | 9.2% | 9.7% (8.2 to 11.3) | 0.751 | 93.3% |
 | Western | 2,707 | 8.9% | 9.8% (8.8 to 11.0) | 0.740 | 91.0% |
 
-#### [day4#flag-rules] Flag a gap only when an interval supports it
+#### [day4#flag-rules] The rule from AE-201: flag a gap only when its interval supports it
 
 *From numbers to flags*
 
@@ -96,7 +96,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *SDAIA AI Bias Reference Guide*
 
-| Gap | Tag | Guide | Mechanism in Amana |
+| Gap | Tag | Guide | Mechanism in the package |
 | --- | --- | --- | --- |
 | Northern | Aggregation Bias | p. 12 | 5% of rows, pooled with larger regions, fitted worst |
 | Age 18 to 24 | Age Bias | p. 11 | age excluded, its differences not accounted for |
@@ -162,7 +162,7 @@ Build one audit table of calibration, loss-interval coverage and error by region
 - Replay the same applications through the training and serving paths to tell a broken path from a changed population
 - Write a memo that names one cause and one action
 
-#### [day4#model-got-worse] The chief credit officer reports that Amana "got worse" in 2025
+#### [day4#model-got-worse] The chief credit officer reports that the package "got worse" in 2025
 
 *Six months in production*
 
@@ -289,15 +289,15 @@ Score the 2025 batch, find that the decline sits in the app channel from March, 
 - [ ] Write the memo (5 min)
 - [ ] ✱ Stretch: Write the input check that would have stopped the batch on the first day, then replay 60 app applications through both feature paths
 
-### Session 3: Checklists and model cards
+### Session 3: The validator's checklist
 
-#### [day4#s3] Checklists and model cards
+#### [day4#s3] The validator's checklist
 
 *Session 3*
 
-- Score a package against a reporting checklist item by item
-- Distinguish missing evidence from evidence of a problem
-- List what the developers must supply before a decision
+- Score a package against a reporting checklist item by item, with the file that shows each
+- Treat missing evidence as a finding, distinct from evidence of a problem
+- Write the request for what the developers must supply before a decision
 
 #### [day4#why-a-checklist] A checklist turns "is it documented?" into twelve answerable items
 
@@ -305,7 +305,7 @@ Score the 2025 batch, find that the decline sits in the app channel from March, 
 
 - Each item is **present**, **partial** or **missing**, with the file and field that decide it.
 - Two validators reach the same score; the developers know what to send.
-- The course list adapts REFORMS (reporting standards for science that uses machine learning) and model cards to a credit model.
+- The course list adapts REFORMS (reporting standards for science that uses machine learning) to a credit model. The model card is the developers' document from AE-201; the list tests it.
 
 - **Three parts.** Conceptual soundness (S1 to S5), outcomes (O1 to O5), monitoring (M1, M2): the three elements of validation in SR 11-7.
 
@@ -315,13 +315,13 @@ Score the 2025 batch, find that the decline sits in the app channel from March, 
 
 | Soundness | Outcomes | Monitoring |
 | --- | --- | --- |
-| S1 intended and excluded uses | O1 AUC on unseen rows | M1 what is watched, thresholds, owner |
+| S1 intended and excluded uses | O1 AUC on unseen rows | M1 what is watched, thresholds, cadence, trigger, owner |
 | S2 target and its window | O2 calibration, proper score | M2 conditions of use, human review |
 | S3 training data, sampling | O3 intervals or sets, coverage |  |
 | S4 features, when known, exclusions | O4 results by subgroup |  |
 | S5 recipe, seeds, versions | O5 explanation and its stability |  |
 
-#### [day4#amana-scored] Amana: two items present, five partial, nothing about monitoring
+#### [day4#package-scored] The package: two items present, five partial, nothing about monitoring
 
 *Lab 4.3*
 
@@ -348,7 +348,7 @@ Partial means the package answers part of the item, or answers it in a way you s
 | --- | --- |
 | S5 | Library versions, so the model can be refitted exactly |
 | O1 | The shipped model's AUC on rows it never saw |
-| M1 | Inputs and outcomes to monitor, thresholds and a named owner |
+| M1 | What is monitored, thresholds, a retraining cadence, a change trigger and an owner |
 | M2 | Conditions of use and how officers review declined applicants |
 
 #### [day4#personal-data-in-package] Validation evidence about people is personal data too
@@ -359,7 +359,7 @@ Partial means the package answers part of the item, or answers it in a way you s
 - Report groups and rates, not rows; the stability panel uses application identifiers, never names.
 - The Personal Data Protection Law and its implementing regulation apply to the validator's copy as to the developers'.
 
-#### [day4#check-checklist] How do you score O5 for Amana?
+#### [day4#check-checklist] How do you score O5 for the package?
 
 *Checkpoint*
 
@@ -374,7 +374,7 @@ Partial means the package answers part of the item, or answers it in a way you s
 
 Lab 4.3 · 25 min
 
-Score Amana against a 12-item course checklist drawn from REFORMS and model cards, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers.
+Score the package against a 12-item course checklist drawn from REFORMS, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers.
 
 [D4_3_score_model_package.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_3_score_model_package.ipynb)
 
@@ -425,7 +425,7 @@ Score Amana against a 12-item course checklist drawn from REFORMS and model card
 | C2 No app scoring until the feed is fixed; rescore; range check | Data engineering | F10 |
 | C3 Northern and 18 to 24 go to an officer | Branch officers | F3, F4 |
 | C4 One grouped income reason; only stable reasons | Credit analytics | F8, F9 |
-| C5 Monthly monitoring; two breaches return it to validation | Model risk | F11, F5, F7 |
+| C5 Monthly monitoring; two breaches or any product change return it to validation | Model risk | F11, F5, F7 |
 
 #### [day4#human-review-real] Name which applicants an officer must see, and give the officer the evidence
 
@@ -450,8 +450,8 @@ Score Amana against a 12-item course checklist drawn from REFORMS and model card
 
 |  | Claimed AUC | Holdout AUC | Mean raw prediction | Default rate |
 | --- | --- | --- | --- | --- |
-| Amana-R · top-up loans for repeat borrowers | 0.902 | 0.711 | 0.412 | 0.089 |
-| Amana-F · seasonal farm loans | 0.892 | 0.700 | 0.425 | 0.128 |
+| Top-up package · loans for repeat borrowers | 0.902 | 0.711 | 0.412 | 0.089 |
+| Farm package · seasonal farm loans | 0.892 | 0.700 | 0.425 | 0.128 |
 
 Each has applications, a later batch, three models, a card, metadata and evidence. Choose one, or a package agreed with your peer, and plan its first three checks.
 
@@ -470,7 +470,7 @@ Each has applications, a later batch, three models, a card, metadata and evidenc
 
 Lab 4.4 · 25 min
 
-Collect the week's findings, rate them, draft Amana's decision with conditions of use, human review and monitoring, test that every high finding has a condition, and choose the package for the capstone.
+Collect the week's findings, rate them, draft the decision on the package with conditions of use, human review and monitoring, test that every high finding has a condition, and choose the package for the capstone.
 
 [D4_4_draft_decision_conditions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_4_draft_decision_conditions.ipynb)
 

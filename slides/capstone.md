@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -36,7 +36,7 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 
 *The brief*
 
-- **Package.** Amana-R (top-up loans) or Amana-F (farm loans) from `labs/capstone/`, or a peer's model with its card, data and a later batch.
+- **Package.** The top-up package or the farm package from `labs/capstone/`, or a peer's model with its card, data and a later batch.
 - **The week, repeated.** Recompute the claims, calibration, intervals and sets, explanation stability, the subgroup table, the later batch, the checklist.
 - **The decision.** Fit, fit with conditions or not fit, with owned conditions and named human review.
 
@@ -49,11 +49,11 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 | Section | Evidence | From |
 | --- | --- | --- |
 | 1 · Claims | Each claim of the card: supported, unsupported or untestable | Lab 1.1 |
-| 2 · Calibration | Brier and log loss before and after, reliability diagram | Labs 1.2 to 1.4 |
-| 3 · Coverage | Target against achieved, by group and under shift, widths and set sizes | Day 2 |
+| 2 · Calibration | Brier and log loss before and after, reliability bins, a scorecard benchmark | Labs 1.2 to 1.4 |
+| 3 · Coverage | Target against achieved, by group and by period, widths and set sizes | Day 2 |
 | 4 · Explanations | Grouped importance, ALE, stability panel, one misleading result | Day 3 |
 | 5 · Subgroups | The flagged, tagged and rated table | Lab 4.1 |
-| 6 · Later batch | The memo: cause, evidence, action | Lab 4.2 |
+| 6 · Later batch | The memo: cause, evidence, action; a costed cadence and trigger | Labs 2.4, 4.2 |
 | 7 · Checklist and decision | Twelve items scored; decision with owned conditions | Labs 4.3, 4.4 |
 
 #### [capstone#rubric] Five criteria, 100 points
@@ -64,7 +64,7 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 | --- | --- |
 | Calibration and coverage | 25% |
 | Explanations | 20% |
-| Subgroup and shift findings | 25% |
+| Subgroup and decay findings | 25% |
 | Decision | 20% |
 | Reproducibility | 10% |
 

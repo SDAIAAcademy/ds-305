@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -11,28 +11,28 @@ source: "https://sdaiaacademy.github.io/ds-305/slides/day2.html"
 
 # Uncertainty, Interpretability and Model Validation
 
-## Day 2: Intervals with guarantees
+## Day 2: Intervals, and how long evidence holds
 
-Wrap the loss model and the grade model in conformal intervals and prediction sets, then test the guarantee by group and under shift
+Wrap the loss model and the grade model in conformal intervals and prediction sets, test the guarantee by group, then measure how fast a model's evidence decays and choose a retraining cadence
 
-#### [day2#title] Intervals with guarantees
+#### [day2#title] Intervals, and how long evidence holds
 
 *SDAIA Academy · Uncertainty, Interpretability and Model Validation*
 
-Day 2: Wrap the loss model and the grade model in conformal intervals and prediction sets, then test the guarantee by group and under shift
+Day 2: Wrap the loss model and the grade model in conformal intervals and prediction sets, test the guarantee by group, then measure how fast a model's evidence decays and choose a retraining cadence
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-305
 
-#### [day2#agenda] Intervals with guarantees
+#### [day2#agenda] Intervals, and how long evidence holds
 
 *Today*
 
 - **Session 1 · Conformal intervals**: Split conformal prediction turns any regression into intervals with 90% coverage, as long as the rows are exchangeable
 - **Session 2 · Prediction sets**: For the three risk grades, conformal prediction returns a set of grades, and the size of the set is the uncertainty
 - **Session 3 · Coverage by group**: The 90% is an average over everyone: large loans and the Northern region can sit far below it, and a group-conditional variant repairs that
-- **Session 4 · Coverage under shift**: When the population moves, the rows are no longer exchangeable and the guarantee quietly fails; a simulated shift measures how much
+- **Session 4 · Decay and retraining cadence**: Ranking, level and coverage decay at different speeds; the cadence is a cost decision bounded by validation time
 
-#### [day2#review-day1] Which statement about Amana after Platt scaling is right?
+#### [day2#review-day1] Which statement about the package after Platt scaling is right?
 
 *Review of Day 1*
 
@@ -57,7 +57,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The problem*
 
-- Amana's loss model predicts the riyals lost **if** a loan defaults.
+- The package's loss model predicts the riyals lost **if** a loan defaults.
 - Finance provisions on it; collections plan on it.
 - A point prediction is silent about its error: 12,000 could mean 11,000 to 13,000 or 2,000 to 30,000.
 
@@ -71,7 +71,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - No assumption on the model, the shape of the errors or the features.
 - The guarantee breaks when the population moves: a new product, a new region, a shift in incomes.
 
-> **What goes wrong.** Quoting "90% guaranteed" for applicants who no longer look like the calib rows. Session 4 measures how much is lost.
+> **What goes wrong.** Quoting "90% guaranteed" for applicants who no longer look like the calib rows. Session 4 asks how long any of this evidence holds.
 
 #### [day2#split-conformal-steps] Score the calib rows, take a quantile, widen every prediction by it
 
@@ -126,10 +126,10 @@ def conformal_quantile(scores, alpha=0.1):
 
 *Checkpoint*
 
-**Question:** Split conformal on 895 calib defaults gives Amana's loss model intervals of plus or minus 8,134 riyals. A provisioning analyst asks what the "90%" means. What do you tell her?
+**Question:** Split conformal on 895 calib defaults gives the package's loss model intervals of plus or minus 8,134 riyals. A provisioning analyst asks what the "90%" means. What do you tell her?
 
 - A. Each loan has a 90% chance of a loss inside its own interval
-- B. Nine in ten losses fall inside, whoever applies to Mizan next year
+- B. Nine in ten losses fall inside, whoever applies to the lender next year
 - C. The loss model is now 90% accurate
 - D. Over new loans like the calib loans, at least 90% fall inside
 
@@ -137,7 +137,7 @@ def conformal_quantile(scores, alpha=0.1):
 
 Lab 2.1 · 25 min
 
-Wrap Amana's loss model in split conformal intervals from the calib defaults, check 90% coverage and width on the holdout defaults, and confirm the same numbers with MAPIE.
+Wrap the package's loss model in split conformal intervals from the calib defaults, check 90% coverage and width on the holdout defaults, and confirm the same numbers with MAPIE.
 
 [D2_1_wrap_loss_regression.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_1_wrap_loss_regression.ipynb)
 
@@ -162,7 +162,7 @@ Wrap Amana's loss model in split conformal intervals from the calib defaults, ch
 
 *Classification*
 
-- Amana's grade model gives three probabilities: on time (A), late but repaid (B), default (C).
+- The package's grade model gives three probabilities: on time (A), late but repaid (B), default (C).
 - The top grade is right for **74.4%** of holdout applicants.
 - For some it is a near-certainty; for others three grades are close. The top grade looks the same.
 
@@ -180,7 +180,7 @@ in_set = P_hold >= 1 - q              # 0.166
 ```
 
 - Score: one minus the probability of the true grade.
-- On Amana: a grade enters the set if its probability is at least **0.166**.
+- On the package: a grade enters the set if its probability is at least **0.166**.
 - Smallest sets on average; can be empty.
 
 #### [day2#aps-sets] APS adds grades from most to least likely until their total reaches the threshold
@@ -270,7 +270,7 @@ Build LAC and adaptive prediction sets for grades A, B and C from the grade mode
 - **Conditional** coverage: within a group (large loans, a region), 90%. Not guaranteed.
 - One width for all loans is too wide for loans whose losses vary little and too narrow for those that vary a lot.
 
-- **The question at Mizan.** The chief credit officer provisions large loans separately and needs their intervals to hold, not the average.
+- **The question at the lender.** The chief credit officer provisions large loans separately and needs their intervals to hold, not the average.
 
 #### [day2#coverage-by-loan-size] Large loans are covered 77% of the time, the others 100%
 
@@ -326,7 +326,7 @@ Overall coverage stays at 91.2%. Small loans' 86.1% is on 79 defaults: within ch
 
 *Checkpoint*
 
-**Question:** Split conformal with one threshold reaches 91% coverage overall on Amana's loss intervals, 77% on large loans and 100% on medium and small loans. What explains it?
+**Question:** Split conformal with one threshold reaches 91% coverage overall on the package's loss intervals, 77% on large loans and 100% on medium and small loans. What explains it?
 
 - A. The conformal threshold was computed wrongly
 - B. Losses on large loans vary more, and one width averages over groups
@@ -348,109 +348,130 @@ Measure the loss intervals' coverage by loan size and region, find the large loa
 - [ ] Write one finding for the report (3 min)
 - [ ] ✱ Stretch: Scale the residuals by the predicted loss and compare with the group-conditional repair
 
-### Session 4: Coverage under shift
+### Session 4: Decay and retraining cadence
 
-#### [day2#s4] Coverage under shift
+#### [day2#s4] Decay and retraining cadence
 
 *Session 4*
 
-- Simulate a covariate shift by reweighting a held-out sample
-- Measure the coverage lost for intervals and for sets
-- Explain why the guarantee needs exchangeability and what restores it
+- Measure AUC, calibration in the large and interval coverage by the model's age
+- Tell what recalibration fixes from what only retraining fixes
+- Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action
 
-#### [day2#when-population-moves] When applicants change, the interval does not know
+#### [day2#evidence-shelf-life] Every number this week was measured on 2023 and 2024; how long will it stay true?
 
-*Coverage under shift*
+*How long the evidence holds*
 
-- A conformal threshold is a fact about the **calib rows**.
-- If next year's applicants earn more, borrow more or come from a new region, the rows are no longer exchangeable.
-- The interval keeps its width and quietly loses coverage.
+- The lender's loan book also holds **version 1.0** of the package, the version before.
+- Trained on 2019 to mid-2020, calibrated on late 2020, then used for 2021 and 2022. Never retrained.
+- The recipe is in the metadata: rebuild 1.0 on its own months and replay its two years.
 
-- **At Mizan.** A planned campaign for salaried applicants with higher incomes. Higher incomes mean larger loans.
+- **One known change.** October 2021: instalments move from cash at the branch to automatic deductions on a fixed date.
 
-#### [day2#simulating-a-shift] Tilt the holdout towards higher incomes and measure what is lost
+#### [day2#decay-by-quarter] The ranking fell in the quarter of the change, the level slid, the intervals held
 
-*A shift you control*
+*Lab 2.4 · step 1*
 
-```python
-# file: Lab 2.4 · step 1
-z = standardise(log(declared_income))
-w = exp(strength * z)
-shifted = hold.iloc[rng.choice(n, n, p=w / w.sum())]
-```
+| Version 1.0, quarter | AUC | Predicted | Observed | Loss interval coverage |
+| --- | --- | --- | --- | --- |
+| 2021 Q1 (age 6 to 8 months) | 0.764 | 8.8% | 8.4% | 89.7% |
+| 2021 Q3 | 0.757 | 9.0% | 10.1% | 89.4% |
+| 2021 Q4 (the change) | 0.704 | 8.7% | 9.5% | 92.0% |
+| 2022 Q2 | 0.691 | 8.7% | 10.0% | 89.2% |
+| 2022 Q4 | 0.684 | 8.9% | 10.6% | 87.7% |
 
-- Strength 0: the holdout as it is.
-- Strength 1: median declared income of defaulters from 9,400 to 16,100 riyals.
-- The truth of every resampled row is known, so coverage can be measured exactly.
+Three measures, three promises: ranking, level, interval. One staying green says nothing about the others.
 
-#### [day2#coverage-lost-under-shift] A strong income shift costs the loss intervals 14 points; the grade sets lose 1
+#### [day2#recalibrate-or-retrain] Recalibration fixes the level; only a new model fixes the ranking
 
-*Lab 2.4*
+*Lab 2.4 · step 2*
 
-| Shift strength | Loss interval coverage | Large-loan share | Grade set coverage |
+| Scored on all of 2022 | AUC | Mean predicted |
+| --- | --- | --- |
+| Version 1.0 as validated | 0.692 | 8.8% |
+| Platt map refitted on 2021 Q4 | 0.692 | 9.5% |
+| Retrained on the 12 months of 2021 | 0.710 | · |
+| Retrained on October to December 2021 | 0.727 | · |
+
+Observed default rate in 2022: 10.2%. Recalibration is cheap and leaves no new model to validate.
+
+#### [day2#replay-cadences] Replaying four schedules: retraining more often lowers the losses
+
+*Lab 2.4 · step 3*
+
+| Schedule, 2021 to 2022 | Retrains | Mean monthly AUC | Losses on approved loans (SAR) |
 | --- | --- | --- | --- |
-| 0 (holdout) | 91.0% | 38.5% | 89.2% |
-| 0.5 | 88.4% | 47.5% | 89.3% |
-| 1.0 | 83.2% | 58.1% | 88.7% |
-| 1.5 | 77.1% | 69.4% | 88.0% |
+| Never | 0 | 0.718 | 22,292,400 |
+| Yearly | 1 | 0.727 | 22,092,010 |
+| Half-yearly | 3 | 0.734 | 21,271,130 |
+| Quarterly | 7 | 0.734 | 20,941,770 |
 
-The loss intervals' mean width moves by less than 5% across the four rows.
+Each month the model in use approves the 80% it ranks safest. Outcomes are assumed known at once: this flatters retraining.
 
-#### [day2#weighted-conformal] Weighting the calib scores by the shift restores the coverage
+#### [day2#cadence-by-cost] At 150,000 SAR a cycle, half-yearly has the lowest expected cost
 
-*When the shift is known*
+*Lab 2.4 · step 4*
 
-- **83.2%** plain split conformal at strength 1
-- **93.6%** weighted conformal with the true weights
+| Schedule | Losses (SAR) | Cycles × 150,000 | Total (SAR) |
+| --- | --- | --- | --- |
+| Never | 22,292,400 | 0 | 22,292,400 |
+| Yearly | 22,092,010 | 150,000 | 22,242,010 |
+| Half-yearly | 21,271,130 | 450,000 | 21,721,130 |
+| Quarterly | 20,941,770 | 1,050,000 | 21,991,770 |
 
-- Each calib score counts as much as its row is more likely after the shift.
-- Needs the weights: in a simulation you know them; with real applicants you estimate them.
-- The guarantee then rests on that estimate.
+Four more cycles save 329,360 SAR: quarterly pays only below about 82,000 SAR a cycle.
 
-#### [day2#monitoring-rule] The result becomes a monitoring rule with a trigger and an action
+#### [day2#validation-time-limits] A model that takes longer to validate cannot be retrained as often
 
-*From a stress test to a condition*
+*What bounds the cadence*
 
-| Watch | Monthly: the share of new loans above 25,000 riyals and the median declared income |
+- **Validation time.** Six weeks per boosted model: a quarterly cycle keeps one in validation half the time. Day 1's scorecard validates faster, so its break-even is easier to reach.
+- **Outcome delay.** With outcomes six months late, every retrain learns the old world. No schedule then saves more than its cycles cost.
+
+#### [day2#trigger-and-action] A monitoring rule names its trigger and its action
+
+*Lab 2.4 · step 5*
+
+| Trigger | Action |
 | --- | --- |
-| Trigger | Large-loan share above 48% (holdout: 38%) |
-| Action | Recompute the per-band thresholds on recent defaults, or stop quoting the 90% |
+| Any change to products, collections or data feeds | Revalidate on the first matured months after it |
+| Matured-quarter AUC more than 0.03 below the validation AUC | Retrain, on rows after any change, and validate before use |
+| Predicted rate outside the observed rate's 95% interval | Refit the map on the latest matured quarter |
+| None of these, six months since the last cycle | The scheduled half-yearly retrain |
 
-> **What goes wrong.** Monitoring coverage itself: losses are known only months after a default. Watch the inputs that predict the loss of coverage.
-
-#### [day2#check-shift] Why did the grade sets survive the shift that broke the loss intervals?
+#### [day2#check-cadence] Which cadence has the lowest expected cost?
 
 *Checkpoint*
 
-**Question:** Under the same income shift, loss interval coverage falls from 91% to 77% while grade set coverage falls from 89% to 88%. Which explanation is right?
+**Question:** A replay of two years shows quarterly retraining (8 cycles) saving 1,200,000 SAR in losses against never retraining, and half-yearly (4 cycles) saving 900,000 SAR. One retrain and validation costs 60,000 SAR. Which do you recommend?
 
-- A. Prediction sets keep their guarantee under shift; intervals for amounts do not
-- B. The grade model was calibrated on more rows
-- C. Loss errors grow with income through loan size; grade errors barely do
-- D. Richer applicants default less, so the sets are easier
+- A. Quarterly: it saves 720,000 SAR net, against 660,000
+- B. Half-yearly, because it needs half as many cycles
+- C. Quarterly, because it saves 300,000 SAR more in losses
+- D. Never, because each retrain adds a model to validate
 
-#### [day2#lab-2-4] An income shift, measured
+#### [day2#lab-2-4] Decay and a retraining cadence
 
 Lab 2.4 · 25 min
 
-Tilt the holdout towards higher declared incomes at three strengths, measure the coverage the loss intervals and the grade sets lose, and see that the cost falls on the large loans.
+Rebuild the package's version 1.0 from its recipe and replay its two years of use through a collections change: decay by quarter, recalibrating against retraining, four retraining schedules costed in SAR, and the rule that triggers each action.
 
-[D2_4_simulate_income_shift.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_simulate_income_shift.ipynb)
+[D2_4_replay_decay_cadence.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_replay_decay_cadence.ipynb)
 
-- [ ] Write the shifted sample (5 min)
-- [ ] Loss interval coverage at three strengths (7 min)
-- [ ] Grade set coverage at three strengths (5 min)
-- [ ] Which loans lose coverage (5 min)
-- [ ] A monitoring rule from the result (3 min)
-- [ ] ✱ Stretch: Reweight the calib scores by the known shift and restore the coverage (weighted conformal)
+- [ ] Decay by quarter: AUC, level and coverage (6 min)
+- [ ] Recalibrate or retrain: what each fixes (5 min)
+- [ ] Replay four retraining schedules (4 min)
+- [ ] Choose a cadence by expected cost in SAR (6 min)
+- [ ] Write the monitoring rule: trigger and action (4 min)
+- [ ] ✱ Stretch: Replay the schedules with outcomes known six months late
 
-#### [day2#wrap-up] What today showed about Amana's intervals and sets
+#### [day2#wrap-up] What today showed about the package's intervals and their shelf life
 
 *Day 2 · three things to keep*
 
 - **The guarantee is marginal.** 91% overall; 77% for large loans; defaulters' grade covered 45% of the time.
 - **Groups need their own threshold.** Per-band thresholds restore 91% for large loans, at 1.6 times the width.
-- **Shift breaks it silently.** A strong income shift: 77% coverage, same width. Watch the loan mix.
+- **Evidence has a shelf life.** Version 1.0 lost 0.05 of AUC in one quarter. Retrain half-yearly; revalidate on any change.
 
 #### [day2#next] Day 3: what drives the predictions
 
