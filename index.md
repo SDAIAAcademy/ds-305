@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.3.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-305/index.html"
@@ -223,4 +223,4 @@ An independent validation of another participant's or a course model package, in
 
 SDAIA Academy · Data Science Track · Uncertainty, Interpretability and Model Validation
 
-Course version 2027.3.0 · engine 1.0.6 · built 2026-12-15 · commit 929956f
+Course version 2027.3.1 · engine 1.0.6 · built 2026-12-15 · commit 208c0f0

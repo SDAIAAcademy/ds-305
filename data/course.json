@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.6",
   "build": {
-    "at": "2026-12-15T09:58:14Z",
-    "version": "2027.3.0",
-    "commit": "929956f"
+    "at": "2026-12-15T15:00:49Z",
+    "version": "2027.3.1",
+    "commit": "208c0f0"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-305",
     "code": "DS-305",
-    "version": "2027.3.0",
+    "version": "2027.3.1",
     "title": "Uncertainty, Interpretability and Model Validation",
     "tagline": "Produce the evidence an independent validator needs: calibrated probabilities, intervals with guarantees, honest explanations and a fit-for-use decision",
     "description": "Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For a fictional community microfinance lender (the case organisation), they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.",
