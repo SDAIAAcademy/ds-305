@@ -712,7 +712,7 @@
     {
       "id": "d2-decay-after-change",
       "type": "single",
-      "prompt": "A microfinance lender's default model was validated with an area under the curve (AUC) of 0.78 and has not been retrained since. In its fifth quarter of use, the lender replaced cash repayments with automatic deductions. Quarterly monitoring on matured loans shows:\nquarter 4: AUC 0.77, predicted default 8.1%, observed 8.4%;\nquarter 5: AUC 0.72, predicted 8.0%, observed 8.6%;\nquarter 6: AUC 0.71, predicted 8.1%, observed 9.3%;\nloss-interval coverage: 89% to 91% in every quarter.\nThe owners propose refitting the calibration map each quarter instead of retraining. What does the evidence show?",
+      "prompt": "A microfinance lender's default model was validated with an area under the curve (AUC) of 0.78 and has not been retrained since. In its fifth quarter of use, the lender replaced cash repayments with automatic deductions. Quarterly monitoring on matured loans shows:\nquarter 4: AUC 0.77, predicted default 8.1%, observed 8.4%;\nquarter 5: AUC 0.72, predicted 8.0%, observed 8.6%;\nquarter 6: AUC 0.71, predicted 8.1%, observed 9.3%;\nloss-interval coverage: 89% to 91% in every quarter.\nUnder the lender's policy, the owners may refit the calibration map without a new validation, but a retrained model must be validated first. The head of credit, who owns the model, proposes refitting the map each quarter instead of retraining. What does the evidence show?",
       "options": [
         "The model is still fine, because interval coverage held near 90% in every quarter",
         "Refitting the map is enough, because observed default rates rose by under one point",
@@ -742,7 +742,7 @@
     {
       "id": "d2-cadence-cost",
       "type": "single",
-      "prompt": "A lender replays two years of its credit model under three retraining schedules. Each retrain needs a six-week independent validation, and the model risk team prices one cycle at 120,000 SAR. Over the two years:\nnever retrained: losses on approved loans 18,400,000 SAR;\nhalf-yearly, 3 retrains: losses 17,700,000 SAR;\nquarterly, 7 retrains: losses 17,300,000 SAR.\nA lighter model would cost 60,000 SAR a cycle with the same losses. Which cadence has the lowest expected cost for the current model, and does the answer change for the lighter one?",
+      "prompt": "A consumer lender replays two years of its credit model under three retraining schedules. Every retrained model must pass a six-week independent validation before use, and the model risk team prices one validation cycle at 120,000 SAR. The validation team can take on at most eight cycles in the two years. Over the two years:\nnever retrained: losses on approved loans 18,400,000 SAR;\nhalf-yearly, 3 retrains: losses 17,700,000 SAR;\nquarterly, 7 retrains: losses 17,300,000 SAR.\nBefore the budget meeting, the chief risk officer asks two questions. Which cadence has the lowest expected cost for the current model? Would a lighter model, which costs 60,000 SAR a cycle to validate and gives the same losses, change the answer? What should the validator reply?",
       "options": [
         "Half-yearly now, at 18,060,000 SAR; quarterly for the lighter model, at 17,720,000 SAR",
         "Quarterly in both cases, because it has the lowest losses on approved loans",
@@ -1655,7 +1655,7 @@
     {
       "id": "d4-cadence-condition",
       "type": "single",
-      "prompt": "A validation finds that a lender's credit model has no retraining cadence and no change trigger. Its predecessor, never retrained, lost 0.05 of AUC (area under the curve) within one quarter of a change in collections. The validator's replay shows half-yearly retraining has the lowest expected cost at 150,000 SAR a cycle. The approval committee decides next week. Which draft condition could an auditor check a year from now?",
+      "prompt": "A validation finds that a consumer lender's credit model has no retraining cadence and no change trigger. Its predecessor, never retrained, lost 0.05 of AUC (area under the curve) within one quarter of a change in collections. The validator's two-year replay, at 150,000 SAR a validation cycle, gives these expected costs, cycles included:\nnever retrained: 18,900,000 SAR;\nhalf-yearly, 3 retrains: 18,250,000 SAR;\nquarterly, 7 retrains: 18,400,000 SAR, the lowest losses before cycle costs.\nThe approval committee meets next week. Its chair wants each condition to name an owner and to be checkable by internal audit from dated records a year from now. Which draft condition should the validator propose?",
       "options": [
         "Credit analytics retrains half-yearly; model risk revalidates within a quarter of any product or collections change",
         "Credit analytics monitors the model closely every month and retrains it whenever its performance looks weaker than expected",
@@ -1665,7 +1665,7 @@
       "correct": [
         0
       ],
-      "explanation": "An auditable condition names the cadence, the trigger and the owner, so a year later anyone can check the dates. 'Closely' and 'looks weaker' cannot be checked, quarterly ignores the cost per cycle, and waiting two years repeats the predecessor's loss.",
+      "explanation": "Half-yearly has the lowest expected cost: 18,250,000 SAR against 18,400,000 quarterly and 18,900,000 never. An auditable condition names the cadence, the trigger and the owner, so a year later anyone can check the dates. 'Closely' and 'looks weaker' cannot be checked, quarterly has the lowest losses but not the lowest cost once cycles are paid, and waiting two years repeats the predecessor's loss.",
       "misconceptions": [
         "",
         "Names an owner but no measure or threshold, so nobody can show it was or was not met",
