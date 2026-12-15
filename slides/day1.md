@@ -189,7 +189,7 @@ Lab 1.1 · 25 min
 
 Read the package's model card, metadata and evidence, recompute the claimed AUC on the validator's held-out rows, and mark each of six claims supported, unsupported or untestable with the evidence that decides it.
 
-[D1_1_mark_six_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_1_mark_six_model.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_1_mark_six_model.ipynb)
 
 - [ ] Open the package: card, metadata, evidence (5 min)
 - [ ] Recompute the AUC on the holdout (6 min)
@@ -314,7 +314,7 @@ Lab 1.2 · 25 min
 
 Score the package against the base-rate forecast with the Brier score and log loss, read its reliability bins and Brier decomposition, find the 50/50 training sample in the metadata, then fit Platt and isotonic maps on the calib rows and choose one on the holdout.
 
-[D1_2_compute_brier_score.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb)
 
 - [ ] Write the Brier score and log loss (4 min)
 - [ ] Score the package against the base-rate forecast (4 min)
@@ -427,7 +427,7 @@ Lab 1.3 · 25 min
 
 Bin four characteristics, fit a logistic regression on the calib rows, turn it into points, read reasons from them, and compare with the repaired package on the holdout with a paired interval.
 
-[D1_3_build_points_scorecard.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_3_build_points_scorecard.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_3_build_points_scorecard.ipynb)
 
 - [ ] Bin four characteristics and check each is monotone (5 min)
 - [ ] Fit the logistic regression on the bins (4 min)
@@ -508,7 +508,7 @@ Lab 1.4 · 25 min
 
 Break the recalibrated probabilities down by region and age band, put a 95% interval on each observed rate, and name the worst group: the young applicants and the small Northern region, which the model cannot see.
 
-[D1_4_break_calibration_down.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_4_break_calibration_down.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_4_break_calibration_down.ipynb)
 
 - [ ] Write the calibration table by group (7 min)
 - [ ] Add a 95% interval to each observed rate (5 min)

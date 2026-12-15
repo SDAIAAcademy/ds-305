@@ -143,7 +143,7 @@ Lab 3.1 · 25 min
 
 Write permutation importance on the holdout with ten repeats, report the spread, then permute the two correlated income features together and see the pair matter less than either one shuffled alone.
 
-[D3_1_compute_permutation_importance.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_1_compute_permutation_importance.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_1_compute_permutation_importance.ipynb)
 
 - [ ] Write permutation importance for one feature (7 min)
 - [ ] All features, ten repeats, with spread (5 min)
@@ -245,7 +245,7 @@ Lab 3.2 · 25 min
 
 Draw partial dependence and accumulated local effects for declared income, find where they disagree, and trace the disagreement to applicants whose declared income is set far from their bank inflow.
 
-[D3_2_show_where_partial.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_2_show_where_partial.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_2_show_where_partial.ipynb)
 
 - [ ] Write partial dependence for declared income (6 min)
 - [ ] Accumulated local effects from the helper (4 min)
@@ -351,7 +351,7 @@ Lab 3.3 · 25 min
 
 Explain ten applicants with LightGBM's exact tree Shapley values, check they add up to the prediction, then refit the model five times on bootstrap samples and build a stability panel of each applicant's top reason.
 
-[D3_3_explain_ten_applicants.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_3_explain_ten_applicants.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_3_explain_ten_applicants.ipynb)
 
 - [ ] Shapley values for ten applicants (5 min)
 - [ ] Check that they add up (4 min)
@@ -440,7 +440,7 @@ Lab 3.4 · 25 min
 
 Refit the model with mobile-wallet months added, show that the new feature becomes a top reason far more often for older applicants, check its link with age, and write the caution for the validation report.
 
-[D3_4_show_how_correlated.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_4_show_how_correlated.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_4_show_how_correlated.ipynb)
 
 - [ ] Refit with wallet months added (5 min)
 - [ ] Shapley values with and without it (5 min)

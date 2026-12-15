@@ -142,7 +142,7 @@ Lab 4.1 · 25 min
 
 Build one audit table of calibration, loss-interval coverage and error by region, age band, gender and channel, flag the gaps an interval supports, and tag each with a bias type from the national guide and a reason.
 
-[D4_1_tabulate_calibration_coverage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_1_tabulate_calibration_coverage.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_1_tabulate_calibration_coverage.ipynb)
 
 - [ ] The audit table for one column (7 min)
 - [ ] All four columns (4 min)
@@ -280,7 +280,7 @@ Lab 4.2 · 25 min
 
 Score the 2025 batch, find that the decline sits in the app channel from March, trace it to bank inflow arriving a thousand times too small, reject the income rise as a decoy, and write a memo with the cause and the action.
 
-[D4_2_find_seeded_cause.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_2_find_seeded_cause.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_2_find_seeded_cause.ipynb)
 
 - [ ] Score the batch by month and channel (6 min)
 - [ ] Feature stability in the failing slice (5 min)
@@ -376,7 +376,7 @@ Lab 4.3 · 25 min
 
 Score the package against a 12-item course checklist drawn from REFORMS, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers.
 
-[D4_3_score_model_package.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_3_score_model_package.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_3_score_model_package.ipynb)
 
 - [ ] Read the checklist (4 min)
 - [ ] Score each item with its evidence (9 min)
@@ -472,7 +472,7 @@ Lab 4.4 · 25 min
 
 Collect the week's findings, rate them, draft the decision on the package with conditions of use, human review and monitoring, test that every high finding has a condition, and choose the package for the capstone.
 
-[D4_4_draft_decision_conditions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_4_draft_decision_conditions.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_4_draft_decision_conditions.ipynb)
 
 - [ ] Collect and rate the findings (6 min)
 - [ ] Draft the decision and its conditions (8 min)

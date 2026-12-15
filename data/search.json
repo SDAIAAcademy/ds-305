@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.6",
   "build": {
     "at": "2026-12-15T09:58:14Z",
     "version": "2027.3.0",
@@ -150,7 +150,7 @@
       "n": 16,
       "session": 1,
       "title": "Six claims, three verdicts",
-      "text": "Lab 1.1 · 25 min Six claims, three verdicts Read the package's model card, metadata and evidence, recompute the claimed AUC on the validator's held-out rows, and mark each of six claims supported, unsupported or untestable with the evidence that decides it. D1_1_mark_six_model.ipynb Open the package: card, metadata, evidence 5 min Recompute the AUC on the holdout 6 min Compare mean prediction with the default rate 4 min Mark the six claims with their evidence 7 min Rewrite one untestable claim as a test 3 min ✱ Stretch: Find out on which rows the developers measured their AUC, and say why it is higher",
+      "text": "Lab 1.1 · 25 min Six claims, three verdicts Read the package's model card, metadata and evidence, recompute the claimed AUC on the validator's held-out rows, and mark each of six claims supported, unsupported or untestable with the evidence that decides it. Open in Colab Open the package: card, metadata, evidence 5 min Recompute the AUC on the holdout 6 min Compare mean prediction with the default rate 4 min Mark the six claims with their evidence 7 min Rewrite one untestable claim as a test 3 min ✱ Stretch: Find out on which rows the developers measured their AUC, and say why it is higher",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -240,7 +240,7 @@
       "n": 26,
       "session": 2,
       "title": "Proper scores and a recalibration map",
-      "text": "Lab 1.2 · 25 min Proper scores and a recalibration map Score the package against the base-rate forecast with the Brier score and log loss, read its reliability bins and Brier decomposition, find the 50/50 training sample in the metadata, then fit Platt and isotonic maps on the calib rows and choose one on the holdout. D1_2_compute_brier_score.ipynb Write the Brier score and log loss 4 min Score the package against the base-rate forecast 4 min Reliability bins, the decomposition and the cause 6 min Fit Platt and isotonic maps on the calib rows 6 min Choose a map and name what it cannot repair 5 min ✱ Stretch: Fit both maps on only 500 calib rows and compare them again",
+      "text": "Lab 1.2 · 25 min Proper scores and a recalibration map Score the package against the base-rate forecast with the Brier score and log loss, read its reliability bins and Brier decomposition, find the 50/50 training sample in the metadata, then fit Platt and isotonic maps on the calib rows and choose one on the holdout. Open in Colab Write the Brier score and log loss 4 min Score the package against the base-rate forecast 4 min Reliability bins, the decomposition and the cause 6 min Fit Platt and isotonic maps on the calib rows 6 min Choose a map and name what it cannot repair 5 min ✱ Stretch: Fit both maps on only 500 calib rows and compare them again",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -321,7 +321,7 @@
       "n": 35,
       "session": 3,
       "title": "A points scorecard against the package model",
-      "text": "Lab 1.3 · 25 min A points scorecard against the package model Bin four characteristics, fit a logistic regression on the calib rows, turn it into points, read reasons from them, and compare with the repaired package on the holdout with a paired interval. D1_3_build_points_scorecard.ipynb Bin four characteristics and check each is monotone 5 min Fit the logistic regression on the bins 4 min Turn the coefficients into points 6 min Read two reasons straight from the points 4 min Compare with the package on the same rows, with a paired interval 6 min ✱ Stretch: Add business type as a fifth characteristic and see whether the gap moves",
+      "text": "Lab 1.3 · 25 min A points scorecard against the package model Bin four characteristics, fit a logistic regression on the calib rows, turn it into points, read reasons from them, and compare with the repaired package on the holdout with a paired interval. Open in Colab Bin four characteristics and check each is monotone 5 min Fit the logistic regression on the bins 4 min Turn the coefficients into points 6 min Read two reasons straight from the points 4 min Compare with the package on the same rows, with a paired interval 6 min ✱ Stretch: Add business type as a fifth characteristic and see whether the gap moves",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -384,7 +384,7 @@
       "n": 42,
       "session": 4,
       "title": "Calibration by region and age band",
-      "text": "Lab 1.4 · 25 min Calibration by region and age band Break the recalibrated probabilities down by region and age band, put a 95% interval on each observed rate, and name the worst group: the young applicants and the small Northern region, which the model cannot see. D1_4_break_calibration_down.ipynb Write the calibration table by group 7 min Add a 95% interval to each observed rate 5 min Run it for region and age band 4 min Plot predicted against observed per group 5 min Name the worst group and why 4 min ✱ Stretch: Run the same table for gender and channel and say which gap you would report",
+      "text": "Lab 1.4 · 25 min Calibration by region and age band Break the recalibrated probabilities down by region and age band, put a 95% interval on each observed rate, and name the worst group: the young applicants and the small Northern region, which the model cannot see. Open in Colab Write the calibration table by group 7 min Add a 95% interval to each observed rate 5 min Run it for region and age band 4 min Plot predicted against observed per group 5 min Name the worst group and why 4 min ✱ Stretch: Run the same table for gender and channel and say which gap you would report",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -510,7 +510,7 @@
       "n": 12,
       "session": 1,
       "title": "Loss intervals with 90% coverage",
-      "text": "Lab 2.1 · 25 min Loss intervals with 90% coverage Wrap the package's loss model in split conformal intervals from the calib defaults, check 90% coverage and width on the holdout defaults, and confirm the same numbers with MAPIE. D2_1_wrap_loss_regression.ipynb Score the calib defaults: absolute residuals 4 min Write the conformal threshold 6 min Intervals for the holdout defaults 4 min Coverage and mean width 5 min The same with MAPIE 6 min ✱ Stretch: Repeat over 100 random calib and test splits and plot the coverage you get",
+      "text": "Lab 2.1 · 25 min Loss intervals with 90% coverage Wrap the package's loss model in split conformal intervals from the calib defaults, check 90% coverage and width on the holdout defaults, and confirm the same numbers with MAPIE. Open in Colab Score the calib defaults: absolute residuals 4 min Write the conformal threshold 6 min Intervals for the holdout defaults 4 min Coverage and mean width 5 min The same with MAPIE 6 min ✱ Stretch: Repeat over 100 random calib and test splits and plot the coverage you get",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -591,7 +591,7 @@
       "n": 21,
       "session": 2,
       "title": "Sets for three risk grades",
-      "text": "Lab 2.2 · 25 min Sets for three risk grades Build LAC and adaptive prediction sets for grades A, B and C from the grade model, check 90% coverage on the holdout, and measure how set sizes differ by method and by true grade. D2_2_build_prediction_sets.ipynb Write the LAC score and its sets 7 min Coverage and set sizes 4 min Adaptive sets (APS) from the helper 5 min Coverage and size by true grade 5 min Which applicants get all three grades 4 min ✱ Stretch: Make sets at 80% and 95% and plot the mean set size against the level",
+      "text": "Lab 2.2 · 25 min Sets for three risk grades Build LAC and adaptive prediction sets for grades A, B and C from the grade model, check 90% coverage on the holdout, and measure how set sizes differ by method and by true grade. Open in Colab Write the LAC score and its sets 7 min Coverage and set sizes 4 min Adaptive sets (APS) from the helper 5 min Coverage and size by true grade 5 min Which applicants get all three grades 4 min ✱ Stretch: Make sets at 80% and 95% and plot the mean set size against the level",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -663,7 +663,7 @@
       "n": 29,
       "session": 3,
       "title": "Coverage by group, then per group",
-      "text": "Lab 2.3 · 25 min Coverage by group, then per group Measure the loss intervals' coverage by loan size and region, find the large loans near 77%, then compute one threshold per loan-size band and show every band back near 90% with wider intervals where they are needed. D2_3_measure_subgroup_coverage.ipynb Coverage and width by loan size and region 6 min Write group-conditional thresholds 7 min Coverage by group again 5 min Width by group: who pays for the repair 4 min Write one finding for the report 3 min ✱ Stretch: Scale the residuals by the predicted loss and compare with the group-conditional repair",
+      "text": "Lab 2.3 · 25 min Coverage by group, then per group Measure the loss intervals' coverage by loan size and region, find the large loans near 77%, then compute one threshold per loan-size band and show every band back near 90% with wider intervals where they are needed. Open in Colab Coverage and width by loan size and region 6 min Write group-conditional thresholds 7 min Coverage by group again 5 min Width by group: who pays for the repair 4 min Write one finding for the report 3 min ✱ Stretch: Scale the residuals by the predicted loss and compare with the group-conditional repair",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -753,7 +753,7 @@
       "n": 39,
       "session": 4,
       "title": "Decay and a retraining cadence",
-      "text": "Lab 2.4 · 25 min Decay and a retraining cadence Rebuild the package's version 1.0 from its recipe and replay its two years of use through a collections change: decay by quarter, recalibrating against retraining, four retraining schedules costed in SAR, and the rule that triggers each action. D2_4_replay_decay_cadence.ipynb Decay by quarter: AUC, level and coverage 6 min Recalibrate or retrain: what each fixes 5 min Replay four retraining schedules 4 min Choose a cadence by expected cost in SAR 6 min Write the monitoring rule: trigger and action 4 min ✱ Stretch: Replay the schedules with outcomes known six months late",
+      "text": "Lab 2.4 · 25 min Decay and a retraining cadence Rebuild the package's version 1.0 from its recipe and replay its two years of use through a collections change: decay by quarter, recalibrating against retraining, four retraining schedules costed in SAR, and the rule that triggers each action. Open in Colab Decay by quarter: AUC, level and coverage 6 min Recalibrate or retrain: what each fixes 5 min Replay four retraining schedules 4 min Choose a cadence by expected cost in SAR 6 min Write the monitoring rule: trigger and action 4 min ✱ Stretch: Replay the schedules with outcomes known six months late",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -879,7 +879,7 @@
       "n": 12,
       "session": 1,
       "title": "Importance and its spread",
-      "text": "Lab 3.1 · 25 min Importance and its spread Write permutation importance on the holdout with ten repeats, report the spread, then permute the two correlated income features together and see the pair matter less than either one shuffled alone. D3_1_compute_permutation_importance.ipynb Write permutation importance for one feature 7 min All features, ten repeats, with spread 5 min Plot the importances with their range 4 min Permute the two incomes together 5 min Write what the table may and may not say 4 min ✱ Stretch: Use the Brier score in place of log loss and see whether the order changes",
+      "text": "Lab 3.1 · 25 min Importance and its spread Write permutation importance on the holdout with ten repeats, report the spread, then permute the two correlated income features together and see the pair matter less than either one shuffled alone. Open in Colab Write permutation importance for one feature 7 min All features, ten repeats, with spread 5 min Plot the importances with their range 4 min Permute the two incomes together 5 min Write what the table may and may not say 4 min ✱ Stretch: Use the Brier score in place of log loss and see whether the order changes",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -960,7 +960,7 @@
       "n": 21,
       "session": 2,
       "title": "Partial dependence against local effects",
-      "text": "Lab 3.2 · 25 min Partial dependence against local effects Draw partial dependence and accumulated local effects for declared income, find where they disagree, and trace the disagreement to applicants whose declared income is set far from their bank inflow. D3_2_show_where_partial.ipynb Write partial dependence for declared income 6 min Accumulated local effects from the helper 4 min Plot both, centred 5 min Count the impossible rows partial dependence used 6 min Say which curve goes in the report 4 min ✱ Stretch: Draw individual conditional expectation curves for 50 applicants and find the ones that bend",
+      "text": "Lab 3.2 · 25 min Partial dependence against local effects Draw partial dependence and accumulated local effects for declared income, find where they disagree, and trace the disagreement to applicants whose declared income is set far from their bank inflow. Open in Colab Write partial dependence for declared income 6 min Accumulated local effects from the helper 4 min Plot both, centred 5 min Count the impossible rows partial dependence used 6 min Say which curve goes in the report 4 min ✱ Stretch: Draw individual conditional expectation curves for 50 applicants and find the ones that bend",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1041,7 +1041,7 @@
       "n": 30,
       "session": 3,
       "title": "Ten applicants, five refits",
-      "text": "Lab 3.3 · 25 min Ten applicants, five refits Explain ten applicants with LightGBM's exact tree Shapley values, check they add up to the prediction, then refit the model five times on bootstrap samples and build a stability panel of each applicant's top reason. D3_3_explain_ten_applicants.ipynb Shapley values for ten applicants 5 min Check that they add up 4 min Refit five times with the developers' recipe 6 min The stability panel: top reason per refit 6 min Mark the explanations you would not show 4 min ✱ Stretch: Measure the spread of the declared-income and bank-inflow values across the refits",
+      "text": "Lab 3.3 · 25 min Ten applicants, five refits Explain ten applicants with LightGBM's exact tree Shapley values, check they add up to the prediction, then refit the model five times on bootstrap samples and build a stability panel of each applicant's top reason. Open in Colab Shapley values for ten applicants 5 min Check that they add up 4 min Refit five times with the developers' recipe 6 min The stability panel: top reason per refit 6 min Mark the explanations you would not show 4 min ✱ Stretch: Measure the spread of the declared-income and bank-inflow values across the refits",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1113,7 +1113,7 @@
       "n": 38,
       "session": 4,
       "title": "A proxy takes the credit",
-      "text": "Lab 3.4 · 25 min A proxy takes the credit Refit the model with mobile-wallet months added, show that the new feature becomes a top reason far more often for older applicants, check its link with age, and write the caution for the validation report. D3_4_show_how_correlated.ipynb Refit with wallet months added 5 min Shapley values with and without it 5 min How often it is a top reason, by age band 6 min Its link with age 4 min Write the caution 5 min ✱ Stretch: Remove the proxy and check whether the age-band calibration gap of Lab 1.4 changed",
+      "text": "Lab 3.4 · 25 min A proxy takes the credit Refit the model with mobile-wallet months added, show that the new feature becomes a top reason far more often for older applicants, check its link with age, and write the caution for the validation report. Open in Colab Refit with wallet months added 5 min Shapley values with and without it 5 min How often it is a top reason, by age band 6 min Its link with age 4 min Write the caution 5 min ✱ Stretch: Remove the proxy and check whether the age-band calibration gap of Lab 1.4 changed",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1239,7 +1239,7 @@
       "n": 12,
       "session": 1,
       "title": "Gaps by group, tagged",
-      "text": "Lab 4.1 · 25 min Gaps by group, tagged Build one audit table of calibration, loss-interval coverage and error by region, age band, gender and channel, flag the gaps an interval supports, and tag each with a bias type from the national guide and a reason. D4_1_tabulate_calibration_coverage.ipynb The audit table for one column 7 min All four columns 4 min Flag the gaps an interval supports 5 min Tag each gap with a bias type 6 min Rate each finding 3 min ✱ Stretch: Compute the same table for the age band within the Northern region and say what the counts allow",
+      "text": "Lab 4.1 · 25 min Gaps by group, tagged Build one audit table of calibration, loss-interval coverage and error by region, age band, gender and channel, flag the gaps an interval supports, and tag each with a bias type from the national guide and a reason. Open in Colab The audit table for one column 7 min All four columns 4 min Flag the gaps an interval supports 5 min Tag each gap with a bias type 6 min Rate each finding 3 min ✱ Stretch: Compute the same table for the age band within the Northern region and say what the counts allow",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1347,7 +1347,7 @@
       "n": 24,
       "session": 2,
       "title": "The cause of the decline",
-      "text": "Lab 4.2 · 25 min The cause of the decline Score the 2025 batch, find that the decline sits in the app channel from March, trace it to bank inflow arriving a thousand times too small, reject the income rise as a decoy, and write a memo with the cause and the action. D4_2_find_seeded_cause.ipynb Score the batch by month and channel 6 min Feature stability in the failing slice 5 min Coverage and explanations in that slice 5 min Rule out the decoy 4 min Write the memo 5 min ✱ Stretch: Write the input check that would have stopped the batch on the first day, then replay 60 app applications through both feature paths",
+      "text": "Lab 4.2 · 25 min The cause of the decline Score the 2025 batch, find that the decline sits in the app channel from March, trace it to bank inflow arriving a thousand times too small, reject the income rise as a decoy, and write a memo with the cause and the action. Open in Colab Score the batch by month and channel 6 min Feature stability in the failing slice 5 min Coverage and explanations in that slice 5 min Rule out the decoy 4 min Write the memo 5 min ✱ Stretch: Write the input check that would have stopped the batch on the first day, then replay 60 app applications through both feature paths",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1428,7 +1428,7 @@
       "n": 33,
       "session": 3,
       "title": "The package against a checklist",
-      "text": "Lab 4.3 · 25 min The package against a checklist Score the package against a 12-item course checklist drawn from REFORMS, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers. D4_3_score_model_package.ipynb Read the checklist 4 min Score each item with its evidence 9 min Count by part: soundness, outcomes, monitoring 4 min Write the request for missing evidence 5 min Which gap blocks a decision 3 min ✱ Stretch: Score one of the two capstone packages with the same checklist",
+      "text": "Lab 4.3 · 25 min The package against a checklist Score the package against a 12-item course checklist drawn from REFORMS, mark each item present, partial or missing with the file that shows it, and turn the gaps into a request to the developers. Open in Colab Read the checklist 4 min Score each item with its evidence 9 min Count by part: soundness, outcomes, monitoring 4 min Write the request for missing evidence 5 min Which gap blocks a decision 3 min ✱ Stretch: Score one of the two capstone packages with the same checklist",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1509,7 +1509,7 @@
       "n": 42,
       "session": 4,
       "title": "The decision and the capstone choice",
-      "text": "Lab 4.4 · 25 min The decision and the capstone choice Collect the week's findings, rate them, draft the decision on the package with conditions of use, human review and monitoring, test that every high finding has a condition, and choose the package for the capstone. D4_4_draft_decision_conditions.ipynb Collect and rate the findings 6 min Draft the decision and its conditions 8 min Check every high finding has a condition 4 min Compare the capstone packages 4 min Choose one and plan it 3 min ✱ Stretch: Write the two sentences you would say to the approval committee if it asked to approve without conditions",
+      "text": "Lab 4.4 · 25 min The decision and the capstone choice Collect the week's findings, rate them, draft the decision on the package with conditions of use, human review and monitoring, test that every high finding has a condition, and choose the package for the capstone. Open in Colab Collect and rate the findings 6 min Draft the decision and its conditions 8 min Check every high finding has a condition 4 min Compare the capstone packages 4 min Choose one and plan it 3 min ✱ Stretch: Write the two sentences you would say to the approval committee if it asked to approve without conditions",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

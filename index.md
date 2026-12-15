@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-305/slides/day1.md
   - Name the three kinds of evidence an independent validation must produce
   - Separate a claim the data can test from one it cannot
   - Recompute a headline metric on rows the developers never saw
-  - [Lab 1.1: Six claims, three verdicts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_1_mark_six_model.ipynb)
+  - [Lab 1.1: Six claims, three verdicts](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_1_mark_six_model.ipynb)
 - **Session 2: Proper scores and recalibration maps**
   - Score probabilities with the Brier score and log loss against the base-rate forecast
   - Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample
   - Choose between a Platt and an isotonic map and state what no map can repair
-  - [Lab 1.2: Proper scores and a recalibration map (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb)
+  - [Lab 1.2: Proper scores and a recalibration map](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb)
 - **Session 3: Scorecards when reasons must be given**
   - Build a points scorecard from binned, monotone characteristics, with 20 points to double the odds
   - Read an applicant's reasons straight from the points
   - Compare the scorecard with a boosted model on the same held-out rows with a paired interval, and recommend one
-  - [Lab 1.3: A points scorecard against the package model (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_3_build_points_scorecard.ipynb)
+  - [Lab 1.3: A points scorecard against the package model](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_3_build_points_scorecard.ipynb)
 - **Session 4: Calibration by subgroup**
   - Break calibration down by a grouping column with an interval for each group
   - Name the worst group and the evidence that it is not chance
   - Say why a map of the score cannot repair a group the model cannot see
-  - [Lab 1.4: Calibration by region and age band (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_4_break_calibration_down.ipynb)
+  - [Lab 1.4: Calibration by region and age band](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_4_break_calibration_down.ipynb)
 
 ### Day 2: Intervals, and how long evidence holds
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-305/slides/day2.md
   - Compute the split conformal threshold with its finite-sample correction
   - Wrap a fitted regression in intervals and check coverage on new rows
   - State the one assumption the guarantee rests on
-  - [Lab 2.1: Loss intervals with 90% coverage (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_1_wrap_loss_regression.ipynb)
+  - [Lab 2.1: Loss intervals with 90% coverage](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_1_wrap_loss_regression.ipynb)
 - **Session 2: Prediction sets**
   - Build LAC prediction sets from calibrated scores
   - Build adaptive (APS) sets and compare their sizes
   - Read a set of size one, two or three as a decision
-  - [Lab 2.2: Sets for three risk grades (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_2_build_prediction_sets.ipynb)
+  - [Lab 2.2: Sets for three risk grades](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_2_build_prediction_sets.ipynb)
 - **Session 3: Coverage by group**
   - Measure coverage and width by subgroup
   - Explain why marginal coverage says nothing about a group
   - Apply group-conditional (Mondrian) conformal and read its cost in width
-  - [Lab 2.3: Coverage by group, then per group (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_3_measure_subgroup_coverage.ipynb)
+  - [Lab 2.3: Coverage by group, then per group](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_3_measure_subgroup_coverage.ipynb)
 - **Session 4: Decay and retraining cadence**
   - Measure AUC, calibration in the large and interval coverage by the model's age
   - Tell what recalibration fixes from what only retraining fixes
   - Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action
-  - [Lab 2.4: Decay and a retraining cadence (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_replay_decay_cadence.ipynb)
+  - [Lab 2.4: Decay and a retraining cadence](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_replay_decay_cadence.ipynb)
 
 ### Day 3: What drives the predictions
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-305/slides/day3.md
   - Compute permutation importance on held-out rows with repeats and report its spread
   - Permute correlated features together and explain the difference
   - Say why importance is not a causal lever on an applicant's risk
-  - [Lab 3.1: Importance and its spread (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_1_compute_permutation_importance.ipynb)
+  - [Lab 3.1: Importance and its spread](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_1_compute_permutation_importance.ipynb)
 - **Session 2: Effect plots**
   - Compute a partial dependence curve and individual curves
   - Compute accumulated local effects for the same feature
   - Show where the two disagree and which one to report
-  - [Lab 3.2: Partial dependence against local effects (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_2_show_where_partial.ipynb)
+  - [Lab 3.2: Partial dependence against local effects](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_2_show_where_partial.ipynb)
 - **Session 3: Shapley values**
   - Compute exact tree Shapley values and check that they add up
   - Read the top reasons for one applicant
   - Measure whether the reasons survive five refits
-  - [Lab 3.3: Ten applicants, five refits (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_3_explain_ten_applicants.ipynb)
+  - [Lab 3.3: Ten applicants, five refits](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_3_explain_ten_applicants.ipynb)
 - **Session 4: When explanations mislead**
   - Show how a correlated proxy moves attributions
   - Tell a proxy from a cause with the data you have
   - Write a caution that a validator can attach to the explanations
-  - [Lab 3.4: A proxy takes the credit (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_4_show_how_correlated.ipynb)
+  - [Lab 3.4: A proxy takes the credit](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D3_4_show_how_correlated.ipynb)
 
 ### Day 4: Validate and decide
 
@@ -110,23 +110,23 @@ Slides: https://sdaiaacademy.github.io/ds-305/slides/day4.md
   - Tabulate calibration, coverage and error by subgroup in one table
   - Put AE-201's slice interval on every gap before flagging it
   - Tag each gap with a bias type from the SDAIA AI Bias Reference Guide
-  - [Lab 4.1: Gaps by group, tagged (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_1_tabulate_calibration_coverage.ipynb)
+  - [Lab 4.1: Gaps by group, tagged](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_1_tabulate_calibration_coverage.ipynb)
 - **Session 2: Diagnosing degradation**
   - Find the slice and the month where performance fell
   - Check feature distributions, coverage and explanations in that slice
   - Replay the same applications through the training and serving paths to tell a broken path from a changed population
   - Write a memo that names one cause and one action
-  - [Lab 4.2: The cause of the decline (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_2_find_seeded_cause.ipynb)
+  - [Lab 4.2: The cause of the decline](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_2_find_seeded_cause.ipynb)
 - **Session 3: The validator's checklist**
   - Score a package against a reporting checklist item by item, with the file that shows each
   - Treat missing evidence as a finding, distinct from evidence of a problem
   - Write the request for what the developers must supply before a decision
-  - [Lab 4.3: The package against a checklist (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_3_score_model_package.ipynb)
+  - [Lab 4.3: The package against a checklist](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_3_score_model_package.ipynb)
 - **Session 4: The fit-for-use decision**
   - Rate findings by severity and link each to evidence
   - Draft a decision with conditions of use and human review
   - Choose the capstone package and plan its validation
-  - [Lab 4.4: The decision and the capstone choice (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_4_draft_decision_conditions.ipynb)
+  - [Lab 4.4: The decision and the capstone choice](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_4_draft_decision_conditions.ipynb)
 
 ### Capstone: Capstone: an independent validation
 
@@ -223,4 +223,4 @@ An independent validation of another participant's or a course model package, in
 
 SDAIA Academy · Data Science Track · Uncertainty, Interpretability and Model Validation
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 929956f
+Course version 2027.3.0 · engine 1.0.6 · built 2026-12-15 · commit 929956f
