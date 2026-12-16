@@ -89,6 +89,8 @@ uv run jupyter lab
 - Separate a claim the data can test from one it cannot
 - Recompute a headline metric on rows the developers never saw
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#three-kinds-of-evidence] A validation answers three questions, not one
 
 *What validation must show*
@@ -207,6 +209,8 @@ Read the package's model card, metadata and evidence, recompute the claimed AUC 
 - Score probabilities with the Brier score and log loss against the base-rate forecast
 - Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample
 - Choose between a Platt and an isotonic map and state what no map can repair
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#proper-scores] A proper score rewards the forecaster for saying what they believe
 
@@ -333,6 +337,8 @@ Score the package against the base-rate forecast with the Brier score and log lo
 - Read an applicant's reasons straight from the points
 - Compare the scorecard with a boosted model on the same held-out rows with a paired interval, and recommend one
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#reasons-must-be-given] A declined applicant is owed a reason the lender can defend
 
 *When the applicant must be told why*
@@ -445,6 +451,8 @@ Bin four characteristics, fit a logistic regression on the calib rows, turn it i
 - Break calibration down by a grouping column with an interval for each group
 - Name the worst group and the evidence that it is not chance
 - Say why a map of the score cannot repair a group the model cannot see
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#calibrated-on-average] Calibrated on average can hide a group the model under-predicts
 

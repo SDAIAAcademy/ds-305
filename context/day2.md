@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Wrap a fitted regression in intervals and check coverage on new rows
 - State the one assumption the guarantee rests on
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#point-prediction-silent] A loss prediction of 12,000 riyals says nothing about how wrong it can be
 
 *The problem*
@@ -158,6 +160,8 @@ Wrap the package's loss model in split conformal intervals from the calib defaul
 - Build adaptive (APS) sets and compare their sizes
 - Read a set of size one, two or three as a decision
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#top-grade-hides] An officer who sees only the top grade cannot see the model's doubt
 
 *Classification*
@@ -262,6 +266,8 @@ Build LAC and adaptive prediction sets for grades A, B and C from the grade mode
 - Explain why marginal coverage says nothing about a group
 - Apply group-conditional (Mondrian) conformal and read its cost in width
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#marginal-not-conditional] 90% for everyone together can be 77% for the loans that matter
 
 *Marginal and conditional*
@@ -357,6 +363,8 @@ Measure the loss intervals' coverage by loan size and region, find the large loa
 - Measure AUC, calibration in the large and interval coverage by the model's age
 - Tell what recalibration fixes from what only retraining fixes
 - Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#evidence-shelf-life] Every number this week was measured on 2023 and 2024; how long will it stay true?
 

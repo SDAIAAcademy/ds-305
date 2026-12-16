@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Permute correlated features together and explain the difference
 - Say why importance is not a causal lever on an applicant's risk
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#three-explanation-questions] Each explanation method answers a different question
 
 *Explanations*
@@ -162,6 +164,8 @@ Write permutation importance on the holdout with ten repeats, report the spread,
 - Compute accumulated local effects for the same feature
 - Show where the two disagree and which one to report
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#partial-dependence-idea] Partial dependence sets everyone's value to the same number and averages
 
 *Partial dependence*
@@ -263,6 +267,8 @@ Draw partial dependence and accumulated local effects for declared income, find 
 - Compute exact tree Shapley values and check that they add up
 - Read the top reasons for one applicant
 - Measure whether the reasons survive five refits
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#shapley-accounting] Shapley values split one prediction exactly among the features
 
@@ -369,6 +375,8 @@ Explain ten applicants with LightGBM's exact tree Shapley values, check they add
 - Show how a correlated proxy moves attributions
 - Tell a proxy from a cause with the data you have
 - Write a caution that a validator can attach to the explanations
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#wallet-proposal] Version 2.2 adds mobile-wallet months and gains 0.004 of AUC
 

@@ -105,6 +105,8 @@ uv run jupyter lab
 - Separate a claim the data can test from one it cannot
 - Recompute a headline metric on rows the developers never saw
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#three-kinds-of-evidence] A validation answers three questions, not one
 
 *What validation must show*
@@ -223,6 +225,8 @@ Read the package's model card, metadata and evidence, recompute the claimed AUC 
 - Score probabilities with the Brier score and log loss against the base-rate forecast
 - Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample
 - Choose between a Platt and an isotonic map and state what no map can repair
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#proper-scores] A proper score rewards the forecaster for saying what they believe
 
@@ -349,6 +353,8 @@ Score the package against the base-rate forecast with the Brier score and log lo
 - Read an applicant's reasons straight from the points
 - Compare the scorecard with a boosted model on the same held-out rows with a paired interval, and recommend one
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#reasons-must-be-given] A declined applicant is owed a reason the lender can defend
 
 *When the applicant must be told why*
@@ -461,6 +467,8 @@ Bin four characteristics, fit a logistic regression on the calib rows, turn it i
 - Break calibration down by a grouping column with an interval for each group
 - Name the worst group and the evidence that it is not chance
 - Say why a map of the score cannot repair a group the model cannot see
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#calibrated-on-average] Calibrated on average can hide a group the model under-predicts
 
@@ -591,6 +599,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Wrap a fitted regression in intervals and check coverage on new rows
 - State the one assumption the guarantee rests on
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#point-prediction-silent] A loss prediction of 12,000 riyals says nothing about how wrong it can be
 
 *The problem*
@@ -696,6 +706,8 @@ Wrap the package's loss model in split conformal intervals from the calib defaul
 - Build adaptive (APS) sets and compare their sizes
 - Read a set of size one, two or three as a decision
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#top-grade-hides] An officer who sees only the top grade cannot see the model's doubt
 
 *Classification*
@@ -800,6 +812,8 @@ Build LAC and adaptive prediction sets for grades A, B and C from the grade mode
 - Explain why marginal coverage says nothing about a group
 - Apply group-conditional (Mondrian) conformal and read its cost in width
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#marginal-not-conditional] 90% for everyone together can be 77% for the loans that matter
 
 *Marginal and conditional*
@@ -895,6 +909,8 @@ Measure the loss intervals' coverage by loan size and region, find the large loa
 - Measure AUC, calibration in the large and interval coverage by the model's age
 - Tell what recalibration fixes from what only retraining fixes
 - Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#evidence-shelf-life] Every number this week was measured on 2023 and 2024; how long will it stay true?
 
@@ -1061,6 +1077,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Permute correlated features together and explain the difference
 - Say why importance is not a causal lever on an applicant's risk
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#three-explanation-questions] Each explanation method answers a different question
 
 *Explanations*
@@ -1170,6 +1188,8 @@ Write permutation importance on the holdout with ten repeats, report the spread,
 - Compute accumulated local effects for the same feature
 - Show where the two disagree and which one to report
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#partial-dependence-idea] Partial dependence sets everyone's value to the same number and averages
 
 *Partial dependence*
@@ -1271,6 +1291,8 @@ Draw partial dependence and accumulated local effects for declared income, find 
 - Compute exact tree Shapley values and check that they add up
 - Read the top reasons for one applicant
 - Measure whether the reasons survive five refits
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#shapley-accounting] Shapley values split one prediction exactly among the features
 
@@ -1377,6 +1399,8 @@ Explain ten applicants with LightGBM's exact tree Shapley values, check they add
 - Show how a correlated proxy moves attributions
 - Tell a proxy from a cause with the data you have
 - Write a caution that a validator can attach to the explanations
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#wallet-proposal] Version 2.2 adds mobile-wallet months and gains 0.004 of AUC
 
@@ -1515,6 +1539,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Put AE-201's slice interval on every gap before flagging it
 - Tag each gap with a bias type from the SDAIA AI Bias Reference Guide
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#one-audit-table] One table, every group the lender answers for, every measure with its uncertainty
 
 *Subgroup validation*
@@ -1623,6 +1649,8 @@ Build one audit table of calibration, loss-interval coverage and error by region
 - Check feature distributions, coverage and explanations in that slice
 - Replay the same applications through the training and serving paths to tell a broken path from a changed population
 - Write a memo that names one cause and one action
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#model-got-worse] The chief credit officer reports that the package "got worse" in 2025
 
@@ -1761,6 +1789,8 @@ Score the 2025 batch, find that the decline sits in the app channel from March, 
 - Treat missing evidence as a finding, distinct from evidence of a problem
 - Write the request for what the developers must supply before a decision
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#why-a-checklist] A checklist turns "is it documented?" into twelve answerable items
 
 *Checklists*
@@ -1856,6 +1886,8 @@ Score the package against a 12-item course checklist drawn from REFORMS, mark ea
 - Rate findings by severity and link each to evidence
 - Draft a decision with conditions of use and human review
 - Choose the capstone package and plan its validation
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#three-decisions] The committee needs one of three answers, and the conditions that go with it
 

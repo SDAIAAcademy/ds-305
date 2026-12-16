@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Put AE-201's slice interval on every gap before flagging it
 - Tag each gap with a bias type from the SDAIA AI Bias Reference Guide
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#one-audit-table] One table, every group the lender answers for, every measure with its uncertainty
 
 *Subgroup validation*
@@ -161,6 +163,8 @@ Build one audit table of calibration, loss-interval coverage and error by region
 - Check feature distributions, coverage and explanations in that slice
 - Replay the same applications through the training and serving paths to tell a broken path from a changed population
 - Write a memo that names one cause and one action
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#model-got-worse] The chief credit officer reports that the package "got worse" in 2025
 
@@ -299,6 +303,8 @@ Score the 2025 batch, find that the decline sits in the app channel from March, 
 - Treat missing evidence as a finding, distinct from evidence of a problem
 - Write the request for what the developers must supply before a decision
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#why-a-checklist] A checklist turns "is it documented?" into twelve answerable items
 
 *Checklists*
@@ -394,6 +400,8 @@ Score the package against a 12-item course checklist drawn from REFORMS, mark ea
 - Rate findings by severity and link each to evidence
 - Draft a decision with conditions of use and human review
 - Choose the capstone package and plan its validation
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#three-decisions] The committee needs one of three answers, and the conditions that go with it
 

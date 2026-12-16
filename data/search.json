@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T15:00:49Z",
     "version": "2027.3.1",
@@ -69,7 +69,7 @@
       "n": 7,
       "session": 1,
       "title": "What a validator needs",
-      "text": "Session 1 What a validator needs Name the three kinds of evidence an independent validation must produce Separate a claim the data can test from one it cannot Recompute a headline metric on rows the developers never saw 01",
+      "text": "Session 1 What a validator needs Name the three kinds of evidence an independent validation must produce Separate a claim the data can test from one it cannot Recompute a headline metric on rows the developers never saw 01 Day 1 Can the probabilities be trusted You are here Day 2 Intervals, and how long… Day 3 What drives the predictions Day 4 Validate and decide Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -159,7 +159,7 @@
       "n": 17,
       "session": 2,
       "title": "Proper scores and recalibration maps",
-      "text": "Session 2 Proper scores and recalibration maps Score probabilities with the Brier score and log loss against the base-rate forecast Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample Choose between a Platt and an isotonic map and state what no map can repair 02",
+      "text": "Session 2 Proper scores and recalibration maps Score probabilities with the Brier score and log loss against the base-rate forecast Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample Choose between a Platt and an isotonic map and state what no map can repair 02 Day 1 Can the probabilities be trusted You are here Day 2 Intervals, and how long… Day 3 What drives the predictions Day 4 Validate and decide Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -249,7 +249,7 @@
       "n": 27,
       "session": 3,
       "title": "Scorecards when reasons must be given",
-      "text": "Session 3 Scorecards when reasons must be given Build a points scorecard from binned, monotone characteristics, with 20 points to double the odds Read an applicant's reasons straight from the points Compare the scorecard with a boosted model on the same held-out rows with a paired interval, and recommend one 03",
+      "text": "Session 3 Scorecards when reasons must be given Build a points scorecard from binned, monotone characteristics, with 20 points to double the odds Read an applicant's reasons straight from the points Compare the scorecard with a boosted model on the same held-out rows with a paired interval, and recommend one 03 Day 1 Can the probabilities be trusted You are here Day 2 Intervals, and how long… Day 3 What drives the predictions Day 4 Validate and decide Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -330,7 +330,7 @@
       "n": 36,
       "session": 4,
       "title": "Calibration by subgroup",
-      "text": "Session 4 Calibration by subgroup Break calibration down by a grouping column with an interval for each group Name the worst group and the evidence that it is not chance Say why a map of the score cannot repair a group the model cannot see 04",
+      "text": "Session 4 Calibration by subgroup Break calibration down by a grouping column with an interval for each group Name the worst group and the evidence that it is not chance Say why a map of the score cannot repair a group the model cannot see 04 Day 1 Can the probabilities be trusted You are here Day 2 Intervals, and how long… Day 3 What drives the predictions Day 4 Validate and decide Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -438,7 +438,7 @@
       "n": 4,
       "session": 1,
       "title": "Conformal intervals",
-      "text": "Session 1 Conformal intervals Compute the split conformal threshold with its finite-sample correction Wrap a fitted regression in intervals and check coverage on new rows State the one assumption the guarantee rests on 01",
+      "text": "Session 1 Conformal intervals Compute the split conformal threshold with its finite-sample correction Wrap a fitted regression in intervals and check coverage on new rows State the one assumption the guarantee rests on 01 Day 1 Can the probabilities be… Day 2 Intervals, and how long evidence holds You are here Day 3 What drives the predictions Day 4 Validate and decide Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -519,7 +519,7 @@
       "n": 13,
       "session": 2,
       "title": "Prediction sets",
-      "text": "Session 2 Prediction sets Build LAC prediction sets from calibrated scores Build adaptive (APS) sets and compare their sizes Read a set of size one, two or three as a decision 02",
+      "text": "Session 2 Prediction sets Build LAC prediction sets from calibrated scores Build adaptive (APS) sets and compare their sizes Read a set of size one, two or three as a decision 02 Day 1 Can the probabilities be… Day 2 Intervals, and how long evidence holds You are here Day 3 What drives the predictions Day 4 Validate and decide Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -600,7 +600,7 @@
       "n": 22,
       "session": 3,
       "title": "Coverage by group",
-      "text": "Session 3 Coverage by group Measure coverage and width by subgroup Explain why marginal coverage says nothing about a group Apply group-conditional (Mondrian) conformal and read its cost in width 03",
+      "text": "Session 3 Coverage by group Measure coverage and width by subgroup Explain why marginal coverage says nothing about a group Apply group-conditional (Mondrian) conformal and read its cost in width 03 Day 1 Can the probabilities be… Day 2 Intervals, and how long evidence holds You are here Day 3 What drives the predictions Day 4 Validate and decide Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -672,7 +672,7 @@
       "n": 30,
       "session": 4,
       "title": "Decay and retraining cadence",
-      "text": "Session 4 Decay and retraining cadence Measure AUC, calibration in the large and interval coverage by the model's age Tell what recalibration fixes from what only retraining fixes Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action 04",
+      "text": "Session 4 Decay and retraining cadence Measure AUC, calibration in the large and interval coverage by the model's age Tell what recalibration fixes from what only retraining fixes Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action 04 Day 1 Can the probabilities be… Day 2 Intervals, and how long evidence holds You are here Day 3 What drives the predictions Day 4 Validate and decide Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -807,7 +807,7 @@
       "n": 4,
       "session": 1,
       "title": "Permutation importance",
-      "text": "Session 1 Permutation importance Compute permutation importance on held-out rows with repeats and report its spread Permute correlated features together and explain the difference Say why importance is not a causal lever on an applicant's risk 01",
+      "text": "Session 1 Permutation importance Compute permutation importance on held-out rows with repeats and report its spread Permute correlated features together and explain the difference Say why importance is not a causal lever on an applicant's risk 01 Day 1 Can the probabilities be… Day 2 Intervals, and how long… Day 3 What drives the predictions You are here Day 4 Validate and decide Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -888,7 +888,7 @@
       "n": 13,
       "session": 2,
       "title": "Effect plots",
-      "text": "Session 2 Effect plots Compute a partial dependence curve and individual curves Compute accumulated local effects for the same feature Show where the two disagree and which one to report 02",
+      "text": "Session 2 Effect plots Compute a partial dependence curve and individual curves Compute accumulated local effects for the same feature Show where the two disagree and which one to report 02 Day 1 Can the probabilities be… Day 2 Intervals, and how long… Day 3 What drives the predictions You are here Day 4 Validate and decide Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -969,7 +969,7 @@
       "n": 22,
       "session": 3,
       "title": "Shapley values",
-      "text": "Session 3 Shapley values Compute exact tree Shapley values and check that they add up Read the top reasons for one applicant Measure whether the reasons survive five refits 03",
+      "text": "Session 3 Shapley values Compute exact tree Shapley values and check that they add up Read the top reasons for one applicant Measure whether the reasons survive five refits 03 Day 1 Can the probabilities be… Day 2 Intervals, and how long… Day 3 What drives the predictions You are here Day 4 Validate and decide Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1050,7 +1050,7 @@
       "n": 31,
       "session": 4,
       "title": "When explanations mislead",
-      "text": "Session 4 When explanations mislead Show how a correlated proxy moves attributions Tell a proxy from a cause with the data you have Write a caution that a validator can attach to the explanations 04",
+      "text": "Session 4 When explanations mislead Show how a correlated proxy moves attributions Tell a proxy from a cause with the data you have Write a caution that a validator can attach to the explanations 04 Day 1 Can the probabilities be… Day 2 Intervals, and how long… Day 3 What drives the predictions You are here Day 4 Validate and decide Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1167,7 +1167,7 @@
       "n": 4,
       "session": 1,
       "title": "Subgroup validation",
-      "text": "Session 1 Subgroup validation Tabulate calibration, coverage and error by subgroup in one table Put AE-201's slice interval on every gap before flagging it Tag each gap with a bias type from the SDAIA AI Bias Reference Guide 01",
+      "text": "Session 1 Subgroup validation Tabulate calibration, coverage and error by subgroup in one table Put AE-201's slice interval on every gap before flagging it Tag each gap with a bias type from the SDAIA AI Bias Reference Guide 01 Day 1 Can the probabilities be… Day 2 Intervals, and how long… Day 3 What drives the predictions Day 4 Validate and decide You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1248,7 +1248,7 @@
       "n": 13,
       "session": 2,
       "title": "Diagnosing degradation",
-      "text": "Session 2 Diagnosing degradation Find the slice and the month where performance fell Check feature distributions, coverage and explanations in that slice Replay the same applications through the training and serving paths to tell a broken path from a changed population Write a memo that names one cause and one action 02",
+      "text": "Session 2 Diagnosing degradation Find the slice and the month where performance fell Check feature distributions, coverage and explanations in that slice Replay the same applications through the training and serving paths to tell a broken path from a changed population Write a memo that names one cause and one action 02 Day 1 Can the probabilities be… Day 2 Intervals, and how long… Day 3 What drives the predictions Day 4 Validate and decide You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1356,7 +1356,7 @@
       "n": 25,
       "session": 3,
       "title": "The validator's checklist",
-      "text": "Session 3 The validator's checklist Score a package against a reporting checklist item by item, with the file that shows each Treat missing evidence as a finding, distinct from evidence of a problem Write the request for what the developers must supply before a decision 03",
+      "text": "Session 3 The validator's checklist Score a package against a reporting checklist item by item, with the file that shows each Treat missing evidence as a finding, distinct from evidence of a problem Write the request for what the developers must supply before a decision 03 Day 1 Can the probabilities be… Day 2 Intervals, and how long… Day 3 What drives the predictions Day 4 Validate and decide You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1437,7 +1437,7 @@
       "n": 34,
       "session": 4,
       "title": "The fit-for-use decision",
-      "text": "Session 4 The fit-for-use decision Rate findings by severity and link each to evidence Draft a decision with conditions of use and human review Choose the capstone package and plan its validation 04",
+      "text": "Session 4 The fit-for-use decision Rate findings by severity and link each to evidence Draft a decision with conditions of use and human review Choose the capstone package and plan its validation 04 Day 1 Can the probabilities be… Day 2 Intervals, and how long… Day 3 What drives the predictions Day 4 Validate and decide You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {
