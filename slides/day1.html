@@ -1,63 +1,80 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room. Ask: who has handed a model to someone who then checked it? Who has been the one checking? This is a 300-level course: participants already train, evaluate and calibrate models (AE-201) and fit logistic models (DS-301), and they did the pre-work on classification metrics and the bootstrap. Today nobody trains a model: they judge one.</p></aside>
+  <aside class="notes"><p>Welcome the room. Ask: who has handed a model to someone who then checked it? Who has been the one checking? Today nobody trains a model: they judge one. This is a 300-level course; the slide "What this course assumes" refreshes the few ideas Day 1 needs.</p></aside>
 </section>
 
 <section class="slide" data-label="The week" id="four-days-one-validation">
   <div class="kicker">The course at a glance</div>
   <h2>Four days of evidence, then a decision you defend</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Day 1 · Probabilities</h4><p class="small mb0">Read the claims, score and repair the probabilities, benchmark a scorecard, check every group.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Intervals</h4><p class="small mb0">Conformal intervals and sets by group, and how long the evidence holds.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Explanations</h4><p class="small mb0">Importance, effect plots, Shapley values, and where they mislead.</p></div>
-    <div class="card c-purple"><h4>Day 4 · Decide</h4><p class="small mb0">Subgroup findings, a decline diagnosed, a checklist, a decision.</p></div>
+    <div class="card c-teal"><h4>Day 1 · Probabilities</h4><p class="small mb0">Can the lender read them as rates, for everyone?</p></div>
+    <div class="card c-cyan frag"><h4>Day 2 · Intervals</h4><p class="small mb0">How wrong can a prediction be, and how long does the evidence hold?</p></div>
+    <div class="card c-coral frag"><h4>Day 3 · Explanations</h4><p class="small mb0">What drives a prediction, and when does the reason mislead?</p></div>
+    <div class="card c-purple frag"><h4>Day 4 · Decide</h4><p class="small mb0">Which findings count, and is the model fit for use?</p></div>
   </div>
-  <div class="callout tip mt"><b>Day 5 · Capstone.</b> An independent validation of another package, in a public repository, defended before a panel.</div>
-  <aside class="notes"><p>One sentence per day. The capstone rubric has five parts: calibration and coverage 25, explanations 20, subgroup and decay findings 25, decision 20, reproducibility 10. Each day builds one or two of them. In the defence the panel picks one finding, the participant reruns it and explains what would change its rating. Say that now.</p></aside>
+  <div class="callout tip mt frag"><b>Day 5 · Capstone.</b> An independent validation of another package, defended before a panel.</div>
+  <aside class="notes"><p>One sentence per day. Presses 1 to 3 show Days 2 to 4; press 4 shows the capstone. Its rubric has five parts: calibration and coverage 25, explanations 20, subgroup and decay findings 25, decision 20, reproducibility 10. Each day builds one or two of them. In the defence the panel picks one finding, the participant reruns it and explains what would change its rating. Say that now.</p></aside>
 </section>
 
 <section class="slide" data-label="How we work" id="evidence-not-opinion">
   <div class="kicker">How this course works</div>
   <h2>A validator's job is evidence, and every number is rerun</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>Rows nobody trained on</h4><p class="small mb0">Every claim is checked on rows the developers never saw: the calib and holdout splits.</p></div>
-    <div class="card c-teal"><h4>Guarantees with assumptions</h4><p class="small mb0">Calibration, coverage and explanations each hold under conditions. The report names them.</p></div>
-    <div class="card c-coral"><h4>A decision at the end</h4><p class="small mb0">Fit, fit with conditions, or not fit. Evidence without a decision is not a validation.</p></div>
+    <div class="card c-navy"><h4>Rows nobody trained on</h4><p class="small mb0">Every claim is checked on rows the developers never saw.</p></div>
+    <div class="card c-teal frag"><h4>Conditions, named</h4><p class="small mb0">Every method holds under conditions. The report names them.</p></div>
+    <div class="card c-coral frag"><h4>A decision at the end</h4><p class="small mb0">Fit, fit with conditions, or not fit.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> AI off for the entry and exit checks and for your first reading of a diagram or a coverage table. In labs an AI tutor may explain, not write code or findings. In the capstone anything goes, defended live.</div>
-  <aside class="notes"><p>Explain why the first reading is AI-off: the skill being assessed is reading a reliability diagram or a coverage table yourself. An assistant that reads it for you leaves you unable to defend the finding when the panel asks. The policy is the course's, not the trainer's choice.</p></aside>
+  <div class="callout warn small mt frag"><b>AI policy.</b> AI off for the entry and exit checks and for your first reading of a diagram or a results table. In labs an AI tutor may explain, not write code or findings. In the capstone anything goes, defended live.</div>
+  <aside class="notes"><p>Press 1: the conditions. Press 2: the decision; evidence without a decision is not a validation. Press 3: the AI policy. Explain why the first reading is AI-off: the skill being assessed is reading a diagram or a results table yourself. An assistant that reads it for you leaves you unable to defend the finding when the panel challenges it. The policy is the course's, not the trainer's choice.</p></aside>
 </section>
 
 <section class="slide" data-label="Case study" id="lender-and-package">
   <div class="kicker">One case study all week</div>
   <h2>A lender hands you its credit model package to validate</h2>
-  <p class="lead">A fictional community microfinance lender (the case organisation). Its credit analytics team built <b>the credit model package</b>; you are the independent model risk team.</p>
+  <p class="lead">The credit analytics team of a fictional community microfinance lender (the case organisation) built <b>the credit model package</b>. You are the independent model risk team.</p>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>Three models</h4><p class="small mb0">Probability of default, a grade (on time, late, default) and the loss in riyals if a loan defaults.</p></div>
-    <div class="card c-cyan flat"><h4>Your data</h4><p class="small mb0">50,000 applications from 2023 and 2024: 30,000 the developers trained on, 10,000 calib and 10,000 holdout rows that are yours.</p></div>
-    <div class="card c-coral flat"><h4>A later batch</h4><p class="small mb0">10,000 applications from early 2025, with their outcomes. Something in it changed.</p></div>
+    <div class="card c-teal flat frag"><h4>Three models</h4><p class="small mb0">The probability of default (a loan not repaid), a grade (on time, late, default) and the riyals lost if a loan defaults.</p></div>
+    <div class="card c-cyan flat frag"><h4>50,000 applications</h4><p class="small mb0">From 2023 and 2024. The developers trained on 30,000. Yours: 10,000 <dfn>calib</dfn> rows, to fit any repair, and 10,000 <dfn>holdout</dfn> rows, only to judge.</p></div>
+    <div class="card c-coral flat frag"><h4>A later batch</h4><p class="small mb0">10,000 applications from early 2025, with outcomes. Something in it changed.</p></div>
   </div>
-  <aside class="notes"><p>Name the roles; the case names no people. The head of model risk chairs the model approval committee: she receives the decision. The chief credit officer owns the lending decisions. The credit analytics lead heads the team that built the package. The lead of the branch credit officers heads the officers who review declined applicants. The data protection officer decides what a validation extract may hold. The validator in the model risk team is the participants' role. Everything is synthetic, generated with a fixed seed by labs/prepare_data.py; problems are planted in it. Do not reveal them.</p></aside>
+  <aside class="notes"><p>Press 1: the three models. Press 2: the rows, and the two names used all week, calib and holdout. Press 3: the later batch, which waits until Day 4.</p><p>Name the roles; the case names no people. The head of model risk chairs the model approval committee: she receives the decision. The chief credit officer owns the lending decisions. The credit analytics lead heads the team that built the package. The lead of the branch credit officers heads the officers who review declined applicants. The data protection officer decides what a validation extract may hold. The validator in the model risk team is the participants' role. Everything is synthetic, generated with a fixed seed by labs/prepare_data.py; problems are planted in it. Do not reveal them.</p></aside>
 </section>
 
 <section class="slide" data-label="Setup" id="setup-and-reference-state">
   <div class="kicker">Lab environment</div>
   <h2>Open the notebooks in Colab, or run them locally with uv</h2>
   <div class="cols cols-2">
-    <ol class="bullets">
-      <li><b>Colab:</b> open a notebook from the course page. Its first cell clones the repository and installs one package.</li>
-      <li><b>Locally:</b> the commands on the right, then <code>00_setup_check.ipynb</code> once.</li>
-      <li>Every lab starts from a <b>supplied reference state</b>: the package, the data and the course functions in <code>lending.py</code>. No lab needs your earlier run.</li>
-    </ol>
+    <ul class="bullets">
+      <li><b>Colab:</b> open a notebook from the course page.</li>
+      <li><b>Locally:</b> these commands, then <code>00_setup_check.ipynb</code> once.</li>
+      <li>Every lab starts from a <b>supplied reference state</b>. No lab needs your earlier run.</li>
+    </ul>
     <pre class="code s" data-file="terminal (local option)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/ds-305
 cd ds-305/labs
 uv sync
 uv run jupyter lab</code></pre>
   </div>
-  <aside class="notes"><p>No key and no account: no lab calls a language model, and every lab runs on a laptop processor in a minute or two. Common failures: an old Python (uv installs the right one); on Windows a very deep folder (set UV_PROJECT_ENVIRONMENT to a short folder, see labs/README.md). Every exercise has a safety net: a participant who skips one still gets the reference result in the next cell.</p></aside>
+  <aside class="notes"><p>A reference slide: leave it up while people open the first notebook. In Colab the first cell clones the repository and installs one package. The reference state is the package, the data and the course functions in lending.py. No key and no account: no lab calls a language model, and every lab runs on a laptop processor in a minute or two. Common failures: an old Python (uv installs the right one); on Windows a very deep folder (set UV_PROJECT_ENVIRONMENT to a short folder, see labs/README.md). Every exercise has a safety net: a participant who skips one still gets the reference result in the next cell.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
+
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>Walk the room along the map: Day 1 tests the probabilities, Day 2 puts intervals around predictions and tests how long the evidence lasts, Day 3 tests the reasons, Day 4 turns the findings into a decision. The capstone repeats the whole line on another package. Point to where the room is now; the same map returns at the start of every session.</p></aside>
+</section>
+
+<section class="slide" data-label="Refresher" id="course-assumes">
+  <div class="kicker">Before we start</div>
+  <h2>What this course assumes</h2>
+  <ul class="bullets">
+    <li class="frag">A <dfn>boosted model</dfn> adds up many small decision trees, each correcting the ones before it.</li>
+    <li class="frag"><dfn>AUC</dfn> is the chance that a random defaulter scores higher than a random non-defaulter; 0.5 is guessing.</li>
+    <li class="frag">A model is <dfn data-term="calibrated|calibration|miscalibration|miscalibrated">calibrated</dfn> when, of the applicants it gives 10%, about 10% default.</li>
+    <li class="frag">A <dfn>logistic regression</dfn> adds up weighted features to predict the <dfn>log-odds</dfn> of an outcome, ln(p / (1 − p)).</li>
+  </ul>
+  <p class="xsmall muted mt-s">More depth: AE-201 and DS-301.</p>
+  <aside class="notes"><p>A refresher, not teaching: two minutes. Before each press say only the term (boosted model, AUC, calibrated model, log-odds) and ask for a one-sentence explanation; the press shows the course's wording. These lines are all the room needs today; the small print says where the depth is.</p></aside>
+</section>
 
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
@@ -66,12 +83,11 @@ uv run jupyter lab</code></pre>
   <div class="kicker">What validation must show</div>
   <h2>A validation answers three questions, not one</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Conceptual soundness</h4><p class="small mb0">Is the design fit for the purpose: the target, the data, the features, the training choices?</p></div>
-    <div class="card c-cyan"><h4>Outcome analysis</h4><p class="small mb0">Does it perform on rows it never saw: discrimination, calibration, intervals, every group?</p></div>
-    <div class="card c-coral"><h4>Monitoring</h4><p class="small mb0">Will anyone notice when it stops working: which metric, which threshold, who acts?</p></div>
+    <div class="card c-teal frag"><h4><dfn>Conceptual soundness</dfn></h4><p class="small mb0">Is the design fit for the purpose: the target, the data, the features, the training choices?</p></div>
+    <div class="card c-cyan frag"><h4><dfn>Outcome analysis</dfn></h4><p class="small mb0">Does it perform on rows it never saw, overall and in every group?</p></div>
+    <div class="card c-coral frag"><h4>Monitoring</h4><p class="small mb0">Will anyone notice when it stops working: which metric, which threshold, who acts?</p></div>
   </div>
-  <div class="callout tip mt"><b>This week.</b> Day 1 and 2 are outcome analysis; Day 3 tests soundness of the explanations; Day 4 adds monitoring and the decision.</div>
-  <aside class="notes"><p>The three-part frame comes from model risk practice in banking supervision (SR 11-7 of the US Federal Reserve calls them conceptual soundness, ongoing monitoring and outcomes analysis). It is not Saudi regulation; it is a widely used vocabulary, and the capstone report is organised on it. Ask the room which of the three their own organisation does least. Usually monitoring.</p><p>Sources: Board of Governors of the Federal Reserve System, SR 11-7 (2011).</p></aside>
+  <aside class="notes"><p>Ask first: "Another team hands you its model. What do you want to know about it?" Collect answers, then press once per question and sort them. Most answers fall under the second; few under the third. Days 1 and 2 are outcome analysis, Day 3 tests the soundness of the explanations, Day 4 adds monitoring and the decision.</p><p>The three-part frame comes from model risk practice in banking supervision (SR 11-7 of the US Federal Reserve calls them conceptual soundness, ongoing monitoring and outcomes analysis). It is not Saudi regulation; it is a widely used vocabulary, and the capstone report is organised on it.</p><p>Sources: Board of Governors of the Federal Reserve System, SR 11-7 (2011).</p></aside>
 </section>
 
 <section class="slide" data-label="Independence" id="independent-means-other-rows" data-lo="LO5">
@@ -79,25 +95,24 @@ uv run jupyter lab</code></pre>
   <h2>Independent means other people, other rows and other questions</h2>
   <table class="t small">
     <tr><th></th><th>The developers</th><th>The validator</th></tr>
-    <tr><td>Question</td><td>Does my model work?</td><td>Where does it stop working, and for whom?</td></tr>
-    <tr><td>Rows</td><td>Their training and test split</td><td>Rows they never touched: calib and holdout</td></tr>
-    <tr><td>Output</td><td>A model and a card</td><td>Rated findings, conditions of use, a decision</td></tr>
-    <tr class="hl"><td>At the lender</td><td>The credit analytics team</td><td>Your model risk team, reporting to the head of model risk</td></tr>
+    <tr><td>Question</td><td>Does my model work?</td><td><span class="frag">Where does it stop working, and for whom?</span></td></tr>
+    <tr><td>Rows</td><td>Their training and test split</td><td><span class="frag">Rows they never touched: calib and holdout</span></td></tr>
+    <tr><td>Output</td><td>A model and a card</td><td><span class="frag">Rated findings, conditions of use, a decision</span></td></tr>
   </table>
-  <div class="callout warn small mt-s"><b>What goes wrong.</b> A validator who retrains the model has become a second developer; repairs belong to the developers.</div>
-  <aside class="notes"><p>Stress the rows. The 50,000 applications are split once: 30,000 train for the developers, 10,000 calib (where the validator fits any repair, such as a recalibration map or a conformal threshold) and 10,000 holdout (where the validator judges). Nothing is ever fitted on the holdout.</p></aside>
+  <div class="callout warn small mt-s frag"><b>What goes wrong.</b> A validator who retrains the model has become a second developer.</div>
+  <aside class="notes"><p>Ask: "The developers want to know whether the model works. What does a validator want to know instead?" Press 1 answers. Press 2: stress the rows. The 50,000 applications are split once: 30,000 train for the developers, 10,000 calib (where the validator fits any repair) and 10,000 holdout (where the validator judges). Nothing is ever fitted on the holdout. Press 3: the output, which goes to the head of model risk. Press 4: the trap; repairs belong to the developers.</p></aside>
 </section>
 
 <section class="slide" data-label="Claims" id="claims-evidence-verdicts" data-lo="LO5">
-  <div class="kicker">Reading a model card</div>
+  <div class="kicker">Reading the claims</div>
   <h2>Every claim gets one of three verdicts</h2>
+  <p class="lead">The <dfn>model card</dfn> is the developers' own document: what the model is for and what they claim.</p>
   <div class="cols cols-3 gap-s">
-    <div class="card c-green"><h4>Supported</h4><p class="small mb0">The package's evidence, or your recomputation, backs the claim as written.</p></div>
-    <div class="card c-coral"><h4>Unsupported</h4><p class="small mb0">The evidence is missing, or it contradicts the claim. Missing counts.</p></div>
-    <div class="card c-purple"><h4>Untestable</h4><p class="small mb0">No data you have, or could have today, can test it as written. Rewrite it as a test.</p></div>
+    <div class="card c-green frag"><h4>Supported</h4><p class="small mb0">The package's evidence, or your recomputation, backs the claim as written.</p></div>
+    <div class="card c-coral frag"><h4>Unsupported</h4><p class="small mb0">The evidence contradicts the claim, or is missing. Silence is not support.</p></div>
+    <div class="card c-purple frag"><h4>Untestable</h4><p class="small mb0">No data you have, or could have today, can test it as written. Rewrite it as a test.</p></div>
   </div>
-  <div class="callout tip mt"><b>The habit.</b> "Supported" needs evidence. Silence is not support.</div>
-  <aside class="notes"><p>Walk through the vocabulary before the lab. An untestable claim is not necessarily false; it is a promise. The validator's move is to turn it into a monitoring condition with a metric, a threshold, data and an action. That is step 5 of Lab 1.1.</p></aside>
+  <aside class="notes"><p>Press 1: supported. Then ask: "The package says nothing about a claim, for or against. Which verdict?" Press 2 answers: missing evidence counts as unsupported. Press 3: an untestable claim is not necessarily false; it is a promise. The validator's move is to turn it into a monitoring condition with a metric, a threshold, data and an action. That is step 5 of Lab 1.1.</p></aside>
 </section>
 
 <section class="slide" data-label="The package's card" id="package-six-claims" data-lo="LO5">
@@ -106,59 +121,55 @@ uv run jupyter lab</code></pre>
   <ol class="bullets small">
     <li>It discriminates well: <b>AUC 0.864</b> on a held-out sample of 4,000 applications.</li>
     <li>Its probabilities are well calibrated and can be read as default rates.</li>
-    <li>It uses no gender, age or location information.</li>
-    <li>Performance is consistent across all customer groups.</li>
-    <li>It will remain accurate for the next three years.</li>
-    <li>The reasons shown to officers are the causes of an applicant's risk.</li>
+    <li class="frag" data-frag="a">It uses no gender, age or location information.</li>
+    <li class="frag" data-frag="a">Performance is consistent across all customer groups.</li>
+    <li class="frag" data-frag="b">It will remain accurate for the next three years.</li>
+    <li class="frag" data-frag="b">The reasons shown to officers are the causes of an applicant's risk.</li>
   </ol>
-  <div class="callout note small mt-s"><b>Also in the package.</b> <code>metadata.json</code> (what they did) and <code>evidence.json</code> (what they measured). Read all three first.</div>
-  <aside class="notes"><p>Read the six claims aloud and take a show of hands on claim 2: who believes it? Do not resolve any claim now; the lab does. The answer key is in the lab notebook's check cell and in labs/solutions/answer_key.md: unsupported 1, 2, 4; supported 3; untestable 5, 6.</p></aside>
+  <div class="callout note small mt-s frag"><b>Also in the package.</b> <code>metadata.json</code> (what they did) and <code>evidence.json</code> (what they measured).</div>
+  <aside class="notes"><p>Read the claims aloud. "Discriminates" here means that it ranks risky applicants above safe ones. Take a show of hands on claim 2: who believes it? Press 1: claims 3 and 4. Press 2: claims 5 and 6. Press 3: the two files to read with the card. Do not resolve any claim now; the lab does. The answer key is in the lab notebook's check cell and in labs/solutions/answer_key.md: unsupported 1, 2, 4; supported 3; untestable 5, 6.</p></aside>
 </section>
 
 <section class="slide" data-label="The headline" id="headline-auc-rows" data-lo="LO5">
   <div class="kicker">One recomputation</div>
-  <h2>The claimed AUC came from rows the shipped model had seen</h2>
+  <h2>The card says 0.864. What do your holdout rows say?</h2>
   <div class="cols cols-2">
     <div class="bars">
       <div class="row"><span>Claimed in the card</span><div class="bar c-coral" style="--w:86%"></div><span class="val">0.864</span></div>
-      <div class="row"><span>On the training rows</span><div class="bar c-amber" style="--w:86%"></div><span class="val">0.858</span></div>
-      <div class="row"><span>On the holdout</span><div class="bar c-teal" style="--w:76%"></div><span class="val">0.755</span></div>
+      <div class="row"><span>On the holdout</span><div class="bar c-teal frag" data-frag="a" style="--w:76%"></div><span class="val frag" data-frag="a">0.755</span></div>
+      <div class="row frag" data-frag="c"><span>On the training rows</span><div class="bar c-amber" style="--w:86%"></div><span class="val">0.858</span></div>
     </div>
     <ul class="bullets small">
-      <li>The developers held out 4,000 rows, measured, then <b>retrained on all rows</b> and shipped that model.</li>
-      <li>The shipped model has seen the 4,000 rows: its 0.864 is an in-sample number.</li>
-      <li>On 10,000 rows it never saw: 0.755.</li>
+      <li class="frag" data-frag="b">The developers held out 4,000 rows, measured, then <b>retrained on all rows</b> and shipped that model.</li>
+      <li class="frag" data-frag="c">The shipped model has learned from those 4,000 rows: its 0.864 is an <dfn>in-sample</dfn> number.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Numbers from Lab 1.1 (solution run): claimed 0.864, AUC on the training rows 0.858, holdout 0.755. This is the most common way a headline number goes wrong: the evaluation was honest, then the model changed. The fix is not to forbid retraining on all rows; it is to state that the reported number belongs to a different model, and to validate the one that ships.</p></aside>
+  <aside class="notes"><p>Ask each person to write down the holdout AUC they expect. Press 1: 0.755. Ask: "The developers did hold rows out. How can both numbers be honest?" Press 2: they retrained afterwards. Press 3: the training rows give 0.858, close to the claim, because the 4,000 rows are training rows for the model that shipped.</p><p>Numbers from Lab 1.1 (solution run). This is the most common way a headline number goes wrong: the evaluation was honest, then the model changed. The fix is not to forbid retraining on all rows; it is to state that the reported number belongs to a different model, and to validate the one that ships.</p></aside>
 </section>
 
-<section class="slide" data-label="Assumptions" id="guarantees-assumptions" data-lo="LO5">
-  <div class="kicker">Guarantees and assumptions</div>
+<section class="slide" data-label="Guarantees" id="guarantees-assumptions" data-lo="LO5">
+  <div class="kicker">Reading a guarantee</div>
   <h2>Every guarantee this week holds under a condition you must state</h2>
   <table class="t small">
-    <tr><th>Evidence</th><th>It guarantees</th><th>If this holds</th></tr>
-    <tr><td>A holdout score</td><td>Performance on similar new applicants</td><td>New applicants look like the holdout</td></tr>
-    <tr><td>Recalibration</td><td>Average calibration</td><td>The calib rows look like the applicants</td></tr>
-    <tr><td>Conformal intervals</td><td>90% coverage on average</td><td>Rows are exchangeable</td></tr>
-    <tr><td>An explanation</td><td>What the model does</td><td>Not what causes default</td></tr>
+    <tr><th>Evidence</th><th>What it promises</th><th>The condition</th></tr>
+    <tr><td>A holdout score</td><td>Performance on new applicants</td><td><span class="frag" data-frag="a">They look like the holdout</span></td></tr>
+    <tr><td>Repaired probabilities</td><td>Right on average</td><td><span class="frag" data-frag="b">New applicants look like the calib rows</span></td></tr>
+    <tr><td>An interval around a prediction</td><td>Holds the truth 90% of the time</td><td><span class="frag" data-frag="b">New rows are drawn like the calib rows</span></td></tr>
+    <tr><td>An explanation</td><td>What the model does</td><td><span class="frag" data-frag="c">Read as the model's behaviour, not as a cause</span></td></tr>
   </table>
-  <div class="callout warn small mt-s"><b>What goes wrong.</b> Quoting the guarantee and dropping the condition, where the next failure comes from.</div>
-  <aside class="notes"><p>This table is the spine of the week: each day tests one row, and Day 4 shows a batch where the first three conditions break at once. Ask: which of these conditions can be monitored? All of them, partly: that is the monitoring section of the report.</p></aside>
+
+  <aside class="notes"><p>Ask: "When would a holdout score tell you nothing about next year's applicants?" Press 1 gives the condition; press 2 gives the same idea for the next two rows. Press 3: the explanation's condition is about how it is read. What goes wrong in practice: a report quotes the guarantee and drops the condition, and the next failure comes from there.</p><p>This table is the spine of the week: each day tests one row, and Day 4 shows a batch where the first three conditions break at once. All of the conditions can be monitored, at least partly: that is the monitoring section of the report.</p></aside>
 </section>
 
 <section class="slide" data-label="Personal data" id="credit-data-personal" data-lo="LO5">
   <div class="kicker">Responsible use</div>
   <h2>Validation data is applicants' personal data, even in a model risk team</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
+    <ul class="bullets">
       <li>Income, loans and missed payments of named people fall under the <b>Personal Data Protection Law</b>.</li>
-      <li>A validator needs outcomes and predictions, not names: ask for the minimum, and ask the data protection officer.</li>
-      <li>Subgroup columns (age band, gender, region) are needed to audit the model and must not leak into it.</li>
+      <li class="frag">A validator needs outcomes and predictions, not names: ask the data protection officer for the minimum.</li>
+      <li class="frag">Age band, gender and region are needed to audit the model and must not leak into it.</li>
     </ul>
-    <div class="card c-teal flat"><h4>In this course</h4><p class="small mb0">Every applicant is synthetic; no real borrower data enters a repository.</p></div>
-  </div>
-  <aside class="notes"><p>Keep it practical: the habit is to ask the data protection officer what the validation extract may contain and how long it is kept. The course does not teach the law. Its official address is on the course page.</p><p>Sources: Personal Data Protection Law (SDAIA), cited by name and address.</p></aside>
+  <aside class="notes"><p>Ask: "Which columns of an applicant's file does a validator need, and which not?" Press 1: the minimum. Press 2: the group columns, kept for the audit only. In this course every applicant is synthetic, and no real borrower data may enter a repository. Keep it practical: the habit is to agree with the data protection officer what the validation extract may contain and how long it is kept. The course does not teach the law. Its official address is on the course page.</p><p>Sources: Personal Data Protection Law (SDAIA), cited by name and address.</p></aside>
 </section>
 
 <section class="slide" id="check-supported-claim" data-lo="LO5">
@@ -184,110 +195,114 @@ uv run jupyter lab</code></pre>
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" data-label="Proper scores" id="proper-scores" data-lo="LO1">
-  <div class="kicker">From AE-201's calibration plot to a validator's score</div>
-  <h2>A proper score rewards the forecaster for saying what they believe</h2>
+<section class="slide" data-label="Two scores" id="proper-scores" data-lo="LO1">
+  <div class="kicker">Scoring a probability</div>
+  <h2>A <dfn>proper score</dfn> is best, on average, when the forecaster says what they believe</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="Lab 1.2 · step 1"><code class="language-python">def brier(y, p):
-    return np.mean((p - y) ** 2)
-
-def log_loss(y, p):
+    <ul class="bullets small">
+      <li>One loan defaulted. Model A had said 0.51, model B 0.99.</li>
+      <li class="frag" data-frag="a">Accuracy at 0.5 gives both the same mark. It is not proper.</li>
+      <li class="frag" data-frag="b">The <dfn>Brier score</dfn> is the mean squared gap, between 0 and 1.</li>
+      <li class="frag" data-frag="c"><dfn>Log loss</dfn> punishes a confident miss hard, without limit.</li>
+    </ul>
+    <div class="stack">
+      <pre class="code s frag" data-frag="b"><code class="language-python">def brier(y, p):
+    return np.mean((p - y) ** 2)</code></pre>
+      <pre class="code s frag" data-frag="c"><code class="language-python">def log_loss(y, p):
     p = np.clip(p, 1e-12, 1 - 1e-12)
     return -np.mean(y * np.log(p)
                     + (1 - y) * np.log(1 - p))</code></pre>
-    <ul class="bullets small">
-      <li>Both are <b>proper</b>: the expected score is best when the forecast equals the true probability.</li>
-      <li>Accuracy at 0.5 is not: 0.51 and 0.99 score the same.</li>
-      <li>Log loss punishes a confident miss hard; Brier is bounded.</li>
-    </ul>
+    </div>
   </div>
-  <aside class="notes"><p>One line of recall: in AE-201 (Machine Learning Foundations and Model Evaluation) participants drew their own model's calibration plot and fitted a map on a held-out block; here they score someone else's probabilities. The package ranks well (holdout AUC 0.755) yet predicts 0.40 on average against 0.10 observed. Ask who at the lender uses the probability itself, not the rank: pricing, provisions for expected loss, and the officer who reads "40%" and declines.</p><p>Do the toy case on the board: outcomes 0, 1, 1 with forecasts 0.2, 0.7, 0.9 give Brier 0.0467 and log loss 0.228 (the lab's first check). Then ask what happens to the log loss if the first forecast were 0.999: it explodes. That is why the lab clips.</p><p>Sources: Gneiting and Raftery, Strictly Proper Scoring Rules (2007).</p></aside>
+  <aside class="notes"><p>Ask: "Does accuracy at 0.5 see any difference between A and B?" Press 1: none. Press 2: the Brier score does, 0.2401 against 0.0001. Press 3: log loss. For both, lower is better. The code is Lab 1.2, step 1. Then ask who at the lender uses the probability itself, not the rank: pricing, provisions for expected loss, and the officer who reads "40%" and declines.</p><p>Do the toy case on the board: outcomes 0, 1, 1 with forecasts 0.2, 0.7, 0.9 give Brier 0.0467 and log loss 0.228 (the lab's first check). If the first forecast were 0.999, the log loss would explode; that is why the lab clips. Drawing a calibration plot and fitting a first map are taught in depth in AE-201; the refresher line is all the room needs here.</p><p>Sources: Gneiting and Raftery, Strictly Proper Scoring Rules (2007).</p></aside>
 </section>
 
-<section class="slide" data-label="Against the base rate" id="beaten-by-base-rate" data-lo="LO1">
-  <div class="kicker">A forecast that knows nothing</div>
-  <h2>As a probability, the package loses to the base rate</h2>
+<section class="slide" data-label="A floor" id="beaten-by-base-rate" data-lo="LO1">
+  <div class="kicker">The simplest honest forecast</div>
+  <h2>Can the package beat a forecast that knows nothing?</h2>
+  <p class="lead">The <dfn>base-rate forecast</dfn> gives every applicant the default rate of the calib rows, about 10%.</p>
   <table class="t">
-    <tr><th>Forecast on the holdout</th><th class="num">Brier</th><th class="num">Log loss</th><th class="num">AUC</th></tr>
-    <tr><td>The package, as shipped</td><td class="num">0.199</td><td class="num">0.586</td><td class="num">0.755</td></tr>
-    <tr class="hl"><td>Everyone gets the calib default rate</td><td class="num">0.090</td><td class="num">0.324</td><td class="num">0.500</td></tr>
+    <tr><th>Forecast on the holdout</th><th class="num">AUC</th><th class="num">Brier</th><th class="num">Log loss</th></tr>
+    <tr><td>The package, as shipped</td><td class="num">0.755</td><td class="num">0.199</td><td class="num">0.586</td></tr>
+    <tr><td>Everyone gets the base rate</td><td class="num">0.500</td><td class="num"><span class="frag" data-frag="a">0.090</span></td><td class="num"><span class="frag" data-frag="a">0.324</span></td></tr>
   </table>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> Reporting AUC alone. The model that ranks better is the worse probability by both proper scores.</div>
-  <aside class="notes"><p>Lab 1.2, step 2. The base-rate forecast is the floor every probability model must beat on a proper score. Ask the room to predict the result before you show the table. Most expect the package to win because of its AUC.</p></aside>
+  <div class="callout warn mt-s frag"><b>What goes wrong.</b> Reporting AUC alone. The model that ranks better is the worse probability by both proper scores.</div>
+  <aside class="notes"><p>Read the package's row. Ask: "Will the constant forecast score better or worse than 0.199?" Most expect the package to win because of its AUC. Someone can work it out: 10% of rows miss by 0.9 and 90% by 0.1, so 0.081 + 0.009 = 0.09. Press 1: the base rate wins on both. Press 2: the trap. The base-rate forecast is the floor every probability model must beat on a proper score. Lab 1.2, step 2.</p></aside>
 </section>
 
-<section class="slide" data-label="Reliability" id="reliability-diagram-bins" data-lo="LO1">
-  <div class="kicker">Seeing calibration</div>
-  <h2>Reliability bins put predicted against observed, bin by bin</h2>
+<section class="slide" data-label="Ten bins" id="reliability-diagram-bins" data-lo="LO1">
+  <div class="kicker">Seeing where it goes wrong</div>
+  <h2><dfn>Reliability bins</dfn> compare predicted with observed, a tenth of the applicants at a time</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Bin (1,000 each)</th><th class="num">Predicted</th><th class="num">Observed</th></tr>
-      <tr><td>Lowest</td><td class="num">0.076</td><td class="num">0.020</td></tr>
-      <tr><td>Fourth</td><td class="num">0.262</td><td class="num">0.042</td></tr>
-      <tr><td>Seventh</td><td class="num">0.484</td><td class="num">0.108</td></tr>
-      <tr><td>Highest</td><td class="num">0.854</td><td class="num">0.314</td></tr>
+      <tr><td>Lowest</td><td class="num">0.076</td><td class="num"><span class="frag" data-frag="a">0.020</span></td></tr>
+      <tr><td>Fourth</td><td class="num">0.262</td><td class="num"><span class="frag" data-frag="a">0.042</span></td></tr>
+      <tr><td>Seventh</td><td class="num">0.484</td><td class="num"><span class="frag" data-frag="a">0.108</span></td></tr>
+      <tr><td>Highest</td><td class="num">0.854</td><td class="num"><span class="frag" data-frag="a">0.314</span></td></tr>
     </table>
     <ul class="bullets small">
-      <li><b>Equal-count</b> bins: every observed rate rests on 1,000 applicants.</li>
-      <li>Every bin of the package lies far below the diagonal.</li>
-      <li>Expected calibration error: <b>0.30</b>. A summary, not a proper score.</li>
+      <li class="frag">Every bin defaults far less often than predicted.</li>
+      <li class="frag"><dfn data-term="expected calibration error|ECE">Expected calibration error</dfn> (ECE), the mean gap over the bins: <b>0.30</b>. A summary, not a proper score.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 1.2 step 3. Why equal-count bins: the predictions crowd into a range, and equal-width bins leave some nearly empty. The ECE is the count-weighted mean distance from the diagonal; it is never the only number reported. First reading is AI-off: participants write one sentence about the table before asking anyone.</p></aside>
+  <aside class="notes"><p>Ask: "The top thousand are predicted at 85%. How many of them defaulted?" Press 1: 314, not 854. First reading is AI-off: participants write one sentence about the table on their own. Press 2: the sentence to compare with. Press 3: the ECE, the count-weighted mean distance between the two columns; it is never the only number reported.</p><p>Lab 1.2 step 3. Why equal-count bins: every observed rate rests on 1,000 applicants, while equal-width bins leave some nearly empty. In the lab's plot every point lies far below the diagonal.</p></aside>
 </section>
 
-<section class="slide" data-label="Decomposition" id="brier-decomposition" data-lo="LO1">
+<section class="slide" data-label="Three parts" id="brier-decomposition" data-lo="LO1">
   <div class="kicker">What the Brier score is made of</div>
-  <h2>Brier = reliability minus resolution plus uncertainty</h2>
+  <h2>The package's 0.199 splits into three parts</h2>
+  <p class="lead">Brier = reliability + uncertainty − resolution</p>
   <div class="bars">
-    <div class="row"><span>Reliability (miscalibration)</span><div class="bar c-coral" style="--w:100%"></div><span class="val">0.117</span></div>
-    <div class="row"><span>Uncertainty (the base rate)</span><div class="bar c-navy" style="--w:76%"></div><span class="val">0.089</span></div>
-    <div class="row"><span>Resolution (separation)</span><div class="bar c-teal" style="--w:7%"></div><span class="val">0.008</span></div>
+    <div class="row frag"><span>Reliability: how far the levels are off</span><div class="bar c-coral" style="--w:100%"></div><span class="val">0.117</span></div>
+    <div class="row frag"><span>Uncertainty: the base rate alone</span><div class="bar c-navy" style="--w:76%"></div><span class="val">0.089</span></div>
+    <div class="row frag"><span>Resolution: what separating applicants wins back</span><div class="bar c-teal" style="--w:7%"></div><span class="val">0.008</span></div>
   </div>
-  <div class="callout tip mt-s"><b>Read it.</b> The package loses more to miscalibration than it gains from separating applicants. A map can remove most of the first term; no model changes the second.</div>
-  <aside class="notes"><p>Lab 1.2 step 3, on the ten bins (approximate, because predictions vary within a bin: the three terms sum to 0.1990 against a Brier score of 0.1986). Uncertainty depends only on the base rate. Resolution is what the ranking buys; reliability is the price of wrong probabilities.</p></aside>
+  <div class="callout tip mt-s frag"><b>Read the <dfn>Brier decomposition</dfn>.</b> Wrong levels cost far more than the ranking earns. A repair can remove most of the first part; no model changes the second.</div>
+  <aside class="notes"><p>Press 1: reliability, the price of wrong probabilities (lower is better, despite its name). Press 2: uncertainty, which depends only on the base rate. Ask: "So how much does separating applicants win back?" The formula gives it: 0.117 + 0.089 − 0.199. Press 3: 0.008 (the sum gives 0.007, from rounding). Press 4: how to read the split.</p><p>Lab 1.2 step 3, on the ten bins (approximate, because predictions vary within a bin: the three terms sum to 0.1990 against a Brier score of 0.1986).</p></aside>
 </section>
 
 <section class="slide" data-label="The cause" id="rebalancing-inflates" data-lo="LO1">
   <div class="kicker">Why every bin is so high</div>
-  <h2>Trained on a 50/50 sample, applied where one in ten defaults</h2>
+  <h2>One line in the metadata explains it</h2>
+  <p class="lead">"non-defaults dropped at random to a 50/50 sample"</p>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Rebalance</b>Non-defaults dropped until half the rows default</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Train</b>The model learns odds for a world with 50% defaults</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Apply</b>About 10% default: every probability is inflated</div>
+    <div class="step c-teal frag" data-frag="a"><b>1 · Rebalance</b>Half the training rows now default</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>2 · Train</b>The model learns the odds of a world with 50% defaults</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>3 · Apply</b>About 10% default: every probability is inflated</div>
   </div>
-  <div class="callout tip mt"><b>A quick check.</b> Rescaling the odds to the true base rate takes Brier from 0.199 to 0.082; the report still uses a map fitted on set-aside rows.</div>
-  <aside class="notes"><p>The metadata says it in one line: "non-defaults dropped at random to a 50/50 sample". Rebalancing can help a model learn the rare class, but its probabilities then belong to the training prevalence. The prior correction is shown for intuition only.</p><p>Sources: Niculescu-Mizil and Caruana (2005); scikit-learn user guide on probability calibration.</p></aside>
+  <div class="callout tip mt frag"><b>A quick check.</b> Rescaling the odds to the true base rate takes Brier from 0.199 to 0.082.</div>
+  <aside class="notes"><p>Read the line from the metadata. Ask: "How does this make every probability too high?" Give a minute in pairs, then press once per step. Press 4: the check.</p><p>Rebalancing can help a model learn the rare class, but its probabilities then belong to the training sample's base rate. The rescaling is shown for intuition only: the report uses a repair fitted on set-aside rows, the next slide.</p><p>Sources: Niculescu-Mizil and Caruana (2005); scikit-learn user guide on probability calibration.</p></aside>
 </section>
 
-<section class="slide" data-label="Two maps" id="platt-and-isotonic" data-lo="LO1">
-  <div class="kicker">Recalibration as a choice</div>
-  <h2>Platt and isotonic maps, fitted on the calib rows, judged on the holdout</h2>
+<section class="slide" data-label="The repair" id="platt-and-isotonic" data-lo="LO1">
+  <div class="kicker">Two ways to repair the level</div>
+  <h2>A <dfn data-term="recalibration map|recalibration|recalibrated|recalibrate|recalibrating">recalibration map</dfn> turns each score into a probability that fits the outcomes</h2>
   <table class="t small">
-    <tr><th>Holdout</th><th class="num">Brier</th><th class="num">Log loss</th><th class="num">ECE</th><th class="num">AUC</th></tr>
+    <tr><th>Fitted on calib, judged on the holdout</th><th class="num">Brier</th><th class="num">Log loss</th><th class="num">ECE</th><th class="num">AUC</th></tr>
     <tr><td>Raw package</td><td class="num">0.199</td><td class="num">0.586</td><td class="num">0.304</td><td class="num">0.755</td></tr>
-    <tr class="hl"><td>Platt: logistic on the logit, two parameters</td><td class="num">0.081</td><td class="num">0.284</td><td class="num">0.011</td><td class="num">0.755</td></tr>
-    <tr><td>Isotonic: any non-decreasing step</td><td class="num">0.081</td><td class="num">0.287</td><td class="num">0.012</td><td class="num">0.754</td></tr>
+    <tr class="frag"><td><dfn data-term="Platt scaling|Platt">Platt scaling</dfn>: logistic regression on the score's log-odds, two parameters</td><td class="num">0.081</td><td class="num">0.284</td><td class="num">0.011</td><td class="num">0.755</td></tr>
+    <tr class="frag"><td><dfn data-term="isotonic regression|isotonic">Isotonic regression</dfn>: any steps that never go down</td><td class="num">0.081</td><td class="num">0.287</td><td class="num">0.012</td><td class="num">0.754</td></tr>
   </table>
   <ul class="bullets small mt-s">
-    <li>On 10,000 calib rows they tie; on 500, isotonic's log loss is 0.306, Platt's 0.286.</li>
-    <li>Choose Platt: as good, steadier, and it keeps the AUC exactly.</li>
+    <li class="frag">On only 500 calib rows, isotonic's log loss is 0.306, Platt's 0.286.</li>
+    <li class="frag">Choose Platt: as good, steadier, and it keeps the AUC exactly.</li>
   </ul>
-  <aside class="notes"><p>Numbers from the Lab 1.2 solution run (step 4 and the stretch). Isotonic's AUC moves slightly because its steps tie some scores. Platt works on the logit scale, where rebalancing shifted every applicant's log-odds by the same constant, so two parameters can undo it. The rows are the AE-201 rule: fit on rows the model did not train on, judge on rows the map did not see.</p><p>Sources: scikit-learn user guide, probability calibration.</p></aside>
+  <aside class="notes"><p>Ask: "One of these four numbers will not move after a two-parameter map that keeps the order of the scores. Which?" Press 1: the AUC. Press 2: isotonic; its AUC moves slightly because its steps tie some scores. Ask: "On 10,000 rows they tie. Which would you trust with few rows?" Press 3: the figures. Press 4: the choice.</p><p>Numbers from the Lab 1.2 solution run (step 4 and the stretch). Platt works on the log-odds scale, where rebalancing shifted every applicant by the same constant, so two parameters can undo it. The rule for the rows: fit on rows the model did not train on, judge on rows the map did not see.</p><p>Sources: scikit-learn user guide, probability calibration.</p></aside>
 </section>
 
 <section class="slide" data-label="Limits" id="what-no-map-repairs" data-lo="LO1">
-  <div class="kicker">The limit of the repair</div>
-  <h2>A map of the score cannot see what the score cannot see</h2>
+  <div class="kicker">After the repair</div>
+  <h2>What a map of the score repairs, and what it cannot</h2>
   <ul class="bullets">
-    <li>It fixes the <b>average</b> relation between score and outcome: the 50/50 inflation.</li>
-    <li>It cannot improve the ranking.</li>
-    <li>It cannot fix a group whose risk differs at the <b>same score</b>.</li>
-    <li>It holds while new applicants resemble the calib rows; Day 2 asks how long.</li>
+    <li>It repairs the <b>average</b> relation between score and outcome: the 50/50 inflation.</li>
+    <li class="frag">It cannot improve the ranking.</li>
+    <li class="frag">It cannot fix a group whose risk differs at the <b>same score</b>.</li>
+    <li class="frag">It holds while new applicants resemble the calib rows; Day 2 asks how long.</li>
   </ul>
-  <aside class="notes"><p>This sets up Session 4 and Day 2, Session 4. Ask the room to guess which group will be worst after the repair. Collect two guesses on the board and return to them after Lab 1.4.</p></aside>
+  <aside class="notes"><p>Press 1 repeats the last slide's AUC column. Press 2: the map sees only the score. Ask the room to guess which group of applicants will be worst after the repair; collect two guesses on the board and return to them after Lab 1.4. Press 3: the shelf life, Day 2, Session 4.</p></aside>
 </section>
 
 <section class="slide" id="check-proper-score" data-lo="LO1">
@@ -317,87 +332,89 @@ def log_loss(y, p):
   <div class="kicker">When the applicant must be told why</div>
   <h2>A declined applicant is owed a reason the lender can defend</h2>
   <div class="cols cols-2">
-    <div class="card c-navy flat"><h4>The package</h4><p class="small mb0">300 boosted trees and a map. Its reasons are estimated afterwards and move between refits (Day 3).</p></div>
-    <div class="card c-teal flat"><h4>A points scorecard</h4><p class="small mb0">A few characteristics, a few bins each, points that add up. The points lost are the reasons.</p></div>
+    <div class="card c-navy flat"><h4>The package</h4><p class="small mb0">300 boosted trees and a map. Its reasons have to be estimated afterwards.</p></div>
+    <div class="card c-teal flat frag"><h4>A points scorecard</h4><p class="small mb0">A <dfn>scorecard</dfn> uses a few characteristics, a few bins each, and points that add up. The points lost are the reasons.</p></div>
   </div>
-  <div class="callout tip mt-s"><b>The validator's question.</b> Does the boosted model earn its opacity on these rows? A scorecard benchmark answers it.</div>
-  <aside class="notes"><p>Benchmarking against a simpler model is part of outcome analysis in model risk practice (SR 11-7). The validator does not ship the scorecard; the benchmark shows what the complex model adds. The lender's officers already tell declined applicants the reasons, so this is a requirement of the product, not a preference.</p><p>Sources: SR 11-7 (2011); Siddiqi, Intelligent Credit Scoring (2017).</p></aside>
+  <div class="callout tip mt-s frag"><b>The validator's question.</b> Does the boosted model earn its opacity on these rows?</div>
+  <aside class="notes"><p>Ask: "An applicant is declined and wants to know why. What can an officer read out of 300 trees?" Press 1: the alternative that lenders have used for decades. Press 2: the question of this session.</p><p>Benchmarking against a simpler model is part of outcome analysis in model risk practice (SR 11-7). The validator does not ship the scorecard; the benchmark shows what the complex model adds. The lender's officers already tell declined applicants the reasons, so this is a requirement of the product, not a preference.</p><p>Sources: SR 11-7 (2011); Siddiqi, Intelligent Credit Scoring (2017).</p></aside>
 </section>
 
-<section class="slide" data-label="Monotone bins" id="monotone-attributes" data-lo="LO6">
-  <div class="kicker">Lab 1.3 · step 1</div>
-  <h2>Four characteristics, cut into bins whose default rate moves one way</h2>
+<section class="slide" data-label="Bins" id="monotone-attributes" data-lo="LO6">
+  <div class="kicker">First, cut the bins</div>
+  <h2>Four characteristics, cut so the default rate is <dfn>monotone</dfn>: it moves one way</h2>
   <table class="t small">
-    <tr><th>Characteristic (calib rows)</th><th>Attributes and default rate</th></tr>
-    <tr><td>Instalment share of inflow</td><td>below 20%: 4.6% · 20 to 35%: 11.2% · 35% or more: 26.6%</td></tr>
-    <tr><td>Declared income to inflow</td><td>up to 1.3: 6.6% · above 1.3: 18.7%</td></tr>
-    <tr><td>Prior missed payments</td><td>none: 8.2% · one or more: 13.1%</td></tr>
-    <tr><td>Years in business</td><td>0 to 2: 14.0% · 3 to 8: 8.6% · 9 or more: 5.7%</td></tr>
+    <tr><th>Characteristic</th><th>Bins and their default rate, calib rows</th></tr>
+    <tr><td>Instalment share of inflow</td><td><span class="frag" data-frag="a">below 20%: 4.6% · 20 to 35%: 11.2% · 35% or more: 26.6%</span></td></tr>
+    <tr><td>Declared income to inflow</td><td><span class="frag" data-frag="b">up to 1.3: 6.6% · above 1.3: 18.7%</span></td></tr>
+    <tr><td>Prior missed payments</td><td><span class="frag" data-frag="c">none: 8.2% · one or more: 13.1%</span></td></tr>
+    <tr><td>Years in business</td><td><span class="frag" data-frag="c">0 to 2: 14.0% · 3 to 8: 8.6% · 9 or more: 5.7%</span></td></tr>
   </table>
-  <div class="callout warn small mt-s"><b>What goes wrong.</b> Bins that go up and down: read as a reason, more debt helped.</div>
-  <aside class="notes"><p>From the Lab 1.3 solution run. The instalment share is the monthly instalment (loan amount over term) divided by monthly bank inflow. The bins are cut by hand, which is part of a scorecard's cost: someone must own them. Weight of evidence coding, common in practice, fits one coefficient per characteristic instead of one per attribute, so it is more constrained; the lab uses indicators because they read directly.</p></aside>
+  <div class="callout warn small mt-s frag"><b>What goes wrong.</b> Bins that go up and down: read as a reason, more debt helped.</div>
+  <aside class="notes"><p>Explain the first two: the instalment share is the monthly instalment (loan amount over term) divided by monthly bank inflow; inflow is what reaches the account each month. Ask: "Which of the four separates defaulters best?" Press 1: the instalment share, from 4.6% to 26.6%. Press 2: declared income to inflow. Press 3: the other two. Press 4: why one direction matters.</p><p>From the Lab 1.3 solution run. The bins are cut by hand, which is part of a scorecard's cost: someone must own them. The lab calls a bin an attribute, the trade's word. Weight of evidence coding, common in practice, fits one coefficient per characteristic instead of one per attribute, so it is more constrained; the lab uses indicators because they read directly.</p></aside>
 </section>
 
 <section class="slide" data-label="Points" id="points-double-odds" data-lo="LO6">
-  <div class="kicker">Lab 1.3 · steps 2 and 3</div>
+  <div class="kicker">Then, coefficients to points</div>
   <h2>A logistic regression on the bins, scaled so 20 points double the odds</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 1.3 · step 3"><code class="language-python">factor = 20 / np.log(2)      # about 28.9
 worst = t.groupby("characteristic").beta.transform("max")
 t["points"] = (factor * (worst - t.beta)).round()</code></pre>
-    <table class="t small">
-      <tr><th>Attribute</th><th class="num">Points</th></tr>
+    <table class="t small frag">
+      <tr><th>Bin</th><th class="num">Points</th></tr>
       <tr><td>Instalment share below 20%</td><td class="num">57</td></tr>
       <tr><td>Declared to inflow up to 1.3</td><td class="num">34</td></tr>
       <tr><td>Nine or more years in business</td><td class="num">33</td></tr>
       <tr><td>No prior missed payment</td><td class="num">19</td></tr>
     </table>
   </div>
-  <p class="small mt-s">The riskiest attribute of each characteristic scores 0. Base points 461; scores 461 to 604.</p>
-  <aside class="notes"><p>The coefficient of an attribute is its log-odds of default against the reference bin. Multiplying the difference to the riskiest bin by 20 over ln 2 turns log-odds into points where 20 points double the odds of repaying. The base points place 600 at odds of 50 to 1. A 2.0 log-odds gap, as for the instalment share, becomes 57 points. Ask: what does a 20-point difference mean between two applicants? Twice the odds, at any score.</p></aside>
+  <p class="small mt-s frag">The riskiest bin of each characteristic scores 0. Base points 461; scores run from 461 to 604.</p>
+  <p class="small frag">40 points apart means four times the odds of repaying, at any score.</p>
+  <aside class="notes"><p>Press 1: the best bin of each characteristic and its points. Press 2: the zero and the range. Ask: "One applicant scores 540, another 500. How do their odds of repaying compare?" Press 3: doubled twice, so four times.</p><p>A bin's coefficient is its log-odds of default against the reference bin. Multiplying the difference to the riskiest bin by 20 over ln 2 turns log-odds into points where 20 points double the odds of repaying. The base points place 600 at odds of 50 to 1. A 2.0 log-odds gap, as for the instalment share, becomes 57 points. Lab 1.3, steps 2 and 3.</p></aside>
 </section>
 
-<section class="slide" data-label="Reasons" id="reasons-from-points" data-lo="LO6">
-  <div class="kicker">Lab 1.3 · step 4</div>
-  <h2>The reasons are the points the applicant lost, read straight from the card</h2>
+<section class="slide" data-label="One applicant" id="reasons-from-points" data-lo="LO6">
+  <div class="kicker">Last, read the reasons</div>
+  <h2>The reasons are the points the applicant lost</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>One holdout applicant</th><th class="num">Points</th><th class="num">Lost</th></tr>
-      <tr><td>Instalment share 20 to 35%</td><td class="num">29</td><td class="num">28</td></tr>
-      <tr><td>Declared to inflow up to 1.3</td><td class="num">34</td><td class="num">0</td></tr>
-      <tr><td>No prior missed payment</td><td class="num">19</td><td class="num">0</td></tr>
-      <tr><td>3 to 8 years in business</td><td class="num">18</td><td class="num">15</td></tr>
+      <tr><td>Instalment share 20 to 35%</td><td class="num">29</td><td class="num"><span class="frag" data-frag="a">28</span></td></tr>
+      <tr><td>Declared to inflow up to 1.3</td><td class="num">34</td><td class="num"><span class="frag" data-frag="a">0</span></td></tr>
+      <tr><td>No prior missed payment</td><td class="num">19</td><td class="num"><span class="frag" data-frag="a">0</span></td></tr>
+      <tr><td>3 to 8 years in business</td><td class="num">18</td><td class="num"><span class="frag" data-frag="a">15</span></td></tr>
     </table>
     <ul class="bullets small">
-      <li>Score 461 + 100 = 561. Reasons: instalment share, then years in business.</li>
-      <li>Nothing is estimated afterwards: the same applicant always gets the same reasons.</li>
+      <li class="frag">Score 461 + 100 = 561. Reasons: instalment share, then years in business.</li>
+      <li class="frag">Nothing is estimated afterwards: the same applicant always gets the same reasons.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The first holdout applicant of Lab 1.3. Across the holdout the first reason is years in business for 35%, instalment share for 34%, declared to inflow for 18%, prior missed for 5%; 8% lost no points at all. Contrast with Day 3: the package's Shapley reasons change between refits of the same recipe. A scorecard's reason is exact for the scorecard; it is still not a cause, and Day 3 returns to that.</p></aside>
+  <aside class="notes"><p>Ask: "The best bins gave 57, 34, 19 and 33. Where did this applicant lose points, and how many?" Press 1: 28 and 15. Press 2: the score and the two reasons. Press 3: why the lender can defend them.</p><p>The first holdout applicant of Lab 1.3, step 4. Across the holdout the first reason is years in business for 35%, instalment share for 34%, declared to inflow for 18%, prior missed for 5%; 8% lost no points at all. A scorecard's reason is exact for the scorecard; it is still not a cause, and Day 3 returns to that.</p></aside>
 </section>
 
 <section class="slide" data-label="Head to head" id="scorecard-vs-boosted" data-lo="LO6">
-  <div class="kicker">Lab 1.3 · step 5</div>
-  <h2>On the same 10,000 rows the scorecard matches the package within noise</h2>
+  <div class="kicker">Same rows, two models</div>
+  <h2>What does the boosted model gain on the same 10,000 rows?</h2>
   <table class="t">
     <tr><th>Holdout</th><th class="num">AUC</th><th class="num">Brier</th><th class="num">Log loss</th></tr>
     <tr><td>The package, boosted, after the Platt map</td><td class="num">0.755</td><td class="num">0.081</td><td class="num">0.284</td></tr>
-    <tr class="hl"><td>Scorecard, four characteristics</td><td class="num">0.752</td><td class="num">0.081</td><td class="num">0.284</td></tr>
+    <tr><td>Scorecard, four characteristics</td><td class="num"><span class="frag" data-frag="a">0.752</span></td><td class="num"><span class="frag" data-frag="a">0.081</span></td><td class="num"><span class="frag" data-frag="a">0.284</span></td></tr>
   </table>
-  <p class="small mt-s">AUC difference, package minus scorecard: <b>+0.003</b>, 95% paired interval <b>-0.009 to +0.015</b>.</p>
-  <div class="callout tip small"><b>The decision.</b> The interval contains zero and reasons must be given: the scorecard is the defensible choice for this product.</div>
-  <aside class="notes"><p>Paired bootstrap: each draw resamples applicants once and recomputes both AUCs on the same draw, so the interval is for the difference (AE-201's paired challenger comparison, here run by the validator). Brier 0.0809 against 0.0806: the scorecard is no worse as a probability. Say what "within noise" means: on these rows, the boosted model's advantage is not shown. It is not proof the two are equal.</p></aside>
+  <div class="callout recap small mt-s frag"><b>Recap.</b> A <dfn>bootstrap</dfn> redraws the rows many times; the middle 95% of the results is a <dfn>95% interval</dfn>.</div>
+  <p class="small mt-s frag">Each redraw scores both models, a <dfn>paired interval</dfn>: package minus scorecard <b>+0.003</b>, from <b>-0.009 to +0.015</b>.</p>
+  <div class="callout tip small frag"><b>The decision.</b> The interval contains zero and reasons must be given: the scorecard is the defensible choice for this product.</div>
+  <aside class="notes"><p>Ask for a guess at the scorecard's AUC: four characteristics against ten features and 300 trees. Press 1: 0.752. Ask: "Is 0.003 a real gain?" Press 2: the tool that answers. Press 3: the interval for the difference. Press 4: the decision.</p><p>Paired bootstrap: each draw resamples applicants once and recomputes both AUCs on the same draw, so the interval is for the difference. Brier 0.0809 against 0.0806: the scorecard is no worse as a probability. Say what "within noise" means: on these rows, the boosted model's advantage is not shown. It is not proof the two are equal. Lab 1.3, step 5.</p></aside>
 </section>
 
 <section class="slide" data-label="Its cost" id="what-a-scorecard-costs" data-lo="LO6">
   <div class="kicker">What the scorecard costs</div>
   <h2>A scorecard trades detail and upkeep for reasons anyone can check</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-coral"><h4>Detail</h4><p class="small mb0">33 distinct scores on the holdout, so many ties; no interactions unless someone builds them.</p></div>
-    <div class="card c-amber"><h4>Upkeep</h4><p class="small mb0">Bins cut by hand, revisited when the population moves. A left-out characteristic is simply absent.</p></div>
-    <div class="card c-teal"><h4>What it buys</h4><p class="small mb0">Exact reasons, a short validation, and a model cheap enough to rebuild often.</p></div>
+    <div class="card c-coral frag"><h4>Detail</h4><p class="small mb0">33 distinct scores on the holdout, so many ties; no combined effects unless someone builds them.</p></div>
+    <div class="card c-amber frag"><h4>Upkeep</h4><p class="small mb0">Bins cut by hand, revisited when the population moves.</p></div>
+    <div class="card c-teal frag"><h4>What it buys</h4><p class="small mb0">Exact reasons, a short validation, and a model cheap enough to rebuild often.</p></div>
   </div>
-  <aside class="notes"><p>The stretch adds business type as a fifth characteristic: AUC 0.757 against 0.752, and the paired interval still contains zero. The cheap rebuild matters on Day 2: a model that is faster to validate can be retrained more often. When the gap is outside noise and large, the case for the complex model is made with a reason method that is tested for stability, as on Day 3.</p></aside>
+  <aside class="notes"><p>Ask: "Bins of 3, 2, 2 and 3: how many different scores can this card give?" At most 36. Press 1: 33 appear on the holdout. Press 2: the upkeep; a left-out characteristic is simply absent. Press 3: what the lender gets for it.</p><p>The stretch adds business type as a fifth characteristic: AUC 0.757 against 0.752, and the paired interval still contains zero. The cheap rebuild matters on Day 2: a model that is faster to validate can be retrained more often. When the gap is outside noise and large, the case for the complex model is made with a reason method that is itself tested, as on Day 3.</p></aside>
 </section>
 
 <section class="slide" id="check-scorecard" data-lo="LO6">
@@ -409,7 +426,7 @@ t["points"] = (factor * (worst - t.beta)).round()</code></pre>
       <div class="opt" data-why="Reads the point estimate as a proven gain: the interval contains zero, so the advantage is not shown">The boosted model: its AUC is 0.007 higher</div>
       <div class="opt" data-ok>The scorecard: the gap is within noise and its reasons are exact</div>
       <div class="opt" data-why="Assumes unpaired intervals answer a paired question: both models were scored on the same rows">Compare the two separate AUC intervals first</div>
-      <div class="opt" data-why="Treats explanations added afterwards as equal to reasons that are the model: they are estimates and can move between refits">The boosted model, with Shapley values as reasons</div>
+      <div class="opt" data-why="Treats explanations added afterwards as equal to reasons that are the model: they are estimates and can move between refits">The boosted model, with reasons computed afterwards</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The interval contains zero, so the gain is not shown; with reasons required, exact reasons win.</div>
   </div>
@@ -423,57 +440,58 @@ t["points"] = (factor * (worst - t.beta)).round()</code></pre>
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" data-label="Average is not every group" id="calibrated-on-average" data-lo="LO1">
-  <div class="kicker">Calibration by subgroup</div>
-  <h2>Calibrated on average can hide a group the model under-predicts</h2>
+<section class="slide" data-label="After the repair" id="calibrated-on-average" data-lo="LO1">
+  <div class="kicker">One average, many groups</div>
+  <h2>Repaired on average. Is it right for every group?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>After Platt, mean predicted 0.090 against 0.099 observed on the holdout.</li>
-      <li>Region and age band are <b>not features</b> of the package, by design.</li>
-      <li>If risk differs between them at the same score, the average hides it.</li>
+      <li class="frag">Region and age band are <b>not features</b> of the package, by design.</li>
+      <li class="frag">If risk differs between them at the same score, the average hides it.</li>
     </ul>
-    <div class="card c-coral flat"><h4>Why it matters at the lender</h4><p class="small mb0">An under-predicted group gets loans priced below its risk; an over-predicted one is declined too often. Both harm people.</p></div>
+    <div class="card c-coral flat frag"><h4>Why it matters at the lender</h4><p class="small mb0">An under-predicted group gets loans priced below its risk; an over-predicted one is declined too often. Both harm people.</p></div>
   </div>
-  <aside class="notes"><p>Excluding a column is a choice about inputs. It does not make the outcome independent of that column. Ask: does the exclusion protect the young applicant or hide a problem with how the model treats them? This is the start of the fairness thread that Day 4 tags and DS-309 takes further.</p></aside>
+  <aside class="notes"><p>Press 1, then ask: "Does leaving age out protect the young applicant, or hide how the model treats them?" Press 2: it can hide it. Excluding a column is a choice about inputs; it does not make the outcome independent of that column. Press 3: the harm, in both directions. This is the start of the fairness thread that Day 4 tags; depth on mitigation is in DS-309.</p></aside>
 </section>
 
 <section class="slide" data-label="Region" id="calibration-by-region" data-lo="LO1">
-  <div class="kicker">Lab 1.4 · by region</div>
-  <h2>The Northern region defaults 6.7 points more often than predicted</h2>
+  <div class="kicker">Five regions</div>
+  <h2>Which region defaults more often than the model predicts?</h2>
   <table class="t small">
     <tr><th>Region</th><th class="num">n</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">95% interval</th></tr>
-    <tr><td>Central</td><td class="num">3,448</td><td class="num">8.9%</td><td class="num">9.8%</td><td class="num">8.9 to 10.9</td></tr>
-    <tr><td>Western</td><td class="num">2,707</td><td class="num">8.9%</td><td class="num">9.8%</td><td class="num">8.8 to 11.0</td></tr>
-    <tr><td>Eastern</td><td class="num">1,951</td><td class="num">9.2%</td><td class="num">9.0%</td><td class="num">7.8 to 10.4</td></tr>
-    <tr><td>Southern</td><td class="num">1,386</td><td class="num">9.2%</td><td class="num">9.7%</td><td class="num">8.2 to 11.3</td></tr>
-    <tr class="hl"><td>Northern</td><td class="num">508</td><td class="num">8.7%</td><td class="num">15.4%</td><td class="num">12.5 to 18.8</td></tr>
+    <tr><td>Central</td><td class="num">3,448</td><td class="num">8.9%</td><td class="num"><span class="frag" data-frag="a">9.8%</span></td><td class="num"><span class="frag" data-frag="b">8.9 to 10.9</span></td></tr>
+    <tr><td>Western</td><td class="num">2,707</td><td class="num">8.9%</td><td class="num"><span class="frag" data-frag="a">9.8%</span></td><td class="num"><span class="frag" data-frag="b">8.8 to 11.0</span></td></tr>
+    <tr><td>Eastern</td><td class="num">1,951</td><td class="num">9.2%</td><td class="num"><span class="frag" data-frag="a">9.0%</span></td><td class="num"><span class="frag" data-frag="b">7.8 to 10.4</span></td></tr>
+    <tr><td>Southern</td><td class="num">1,386</td><td class="num">9.2%</td><td class="num"><span class="frag" data-frag="a">9.7%</span></td><td class="num"><span class="frag" data-frag="b">8.2 to 11.3</span></td></tr>
+    <tr><td>Northern</td><td class="num">508</td><td class="num">8.7%</td><td class="num"><span class="frag" data-frag="a">15.4%</span></td><td class="num"><span class="frag" data-frag="b">12.5 to 18.8</span></td></tr>
   </table>
-  <p class="small mt-s">As in AE-201, every slice gets an interval before it is compared: here a Wilson interval on the observed rate. A finding is a prediction outside it.</p>
-  <aside class="notes"><p>Recall only: AE-201 put intervals on slice errors. The Wilson interval is taught in DS-309; it is used for a proportion because it stays inside 0 to 1 and keeps close to its 95% coverage for small groups and rates near zero, where the plus-or-minus formula does not. U.wilson computes it. The Northern region has 508 holdout applicants and 78 defaults. A group of 50 would have an interval of about plus or minus ten points, and almost nothing could be called a finding. From the Lab 1.4 solution run, after Platt scaling. Only the Northern row has its prediction outside the interval. The lender's Northern branches are newer and smaller: 5% of applications. Ask what the model would need to know to predict the North correctly. The answer is the subject of Day 4: a condition of use, not a quick fix.</p></aside>
+  <p class="small mt-s frag" data-frag="b">A <dfn>Wilson interval</dfn> is a 95% interval for a proportion that stays sound in small groups.</p>
+  <p class="small frag">A finding is a prediction outside the interval: the North, under-predicted by 6.7 points.</p>
+  <aside class="notes"><p>Take votes on the heading: the predictions are almost equal. Press 1: the observed rates. Ask: "Four regions sit above their prediction. Which of these gaps would you report?" Press 2: an interval before any comparison. Press 3: only the North qualifies.</p><p>The Wilson interval is used for a proportion because it stays inside 0 to 1 and keeps close to its 95% coverage for small groups and rates near zero, where the plus-or-minus formula does not; depth is in DS-309. U.wilson computes it. The Northern region has 508 holdout applicants and 78 defaults. A group of 50 would have an interval of about plus or minus ten points, and almost nothing could be called a finding. From the Lab 1.4 solution run, after Platt scaling. The lender's Northern branches are newer and smaller: 5% of applications. The remedy is the subject of Day 4: a condition of use, not a quick fix.</p></aside>
 </section>
 
 <section class="slide" data-label="Age band" id="calibration-by-age" data-lo="LO1">
-  <div class="kicker">Lab 1.4 · by age band</div>
-  <h2>Applicants aged 18 to 24 are under-predicted by about 5 points</h2>
+  <div class="kicker">Two age bands</div>
+  <h2>The model already gives the young a higher risk. Is it enough?</h2>
   <div class="bars">
-    <div class="row"><span>18-24 · predicted</span><div class="bar c-navy" style="--w:64%"></div><span class="val">12.7%</span></div>
-    <div class="row"><span>18-24 · observed</span><div class="bar c-coral" style="--w:87%"></div><span class="val">17.5%</span></div>
     <div class="row"><span>35-44 · predicted</span><div class="bar c-navy" style="--w:41%"></div><span class="val">8.2%</span></div>
-    <div class="row"><span>35-44 · observed</span><div class="bar c-teal" style="--w:42%"></div><span class="val">8.4%</span></div>
+    <div class="row"><span>35-44 · observed</span><div class="bar c-teal frag" data-frag="a" style="--w:42%"></div><span class="val frag" data-frag="a">8.4%</span></div>
+    <div class="row"><span>18-24 · predicted</span><div class="bar c-navy" style="--w:64%"></div><span class="val">12.7%</span></div>
+    <div class="row"><span>18-24 · observed</span><div class="bar c-teal frag" data-frag="b" style="--w:87%"></div><span class="val frag" data-frag="b">17.5%</span></div>
   </div>
-  <p class="small mt-s">18-24: 1,201 applicants, observed interval 15.4% to 19.7%, prediction outside. The other bands sit inside their intervals.</p>
-  <aside class="notes"><p>The model does give younger applicants higher scores (12.7% against 8.2%), through years in business and prior loans, but not high enough. A recalibration of the score cannot fix it, because the map sees only the score. The stretch adds gender and channel: men are under-predicted by 1.6 points, just outside the interval; the branch channel by 1.0 point. Both are smaller and need judgment on Day 4.</p></aside>
+  <p class="small mt-s frag">18-24: 1,201 applicants, interval 15.4% to 19.7%, prediction outside. The other bands sit inside theirs.</p>
+  <aside class="notes"><p>Press 1: the 35 to 44 band is predicted well. Ask: "And the 18 to 24 band, at 12.7%?" Press 2: 17.5%, about 5 points more. Press 3: the interval makes it a finding.</p><p>The model gives younger applicants higher scores through years in business and prior loans, but not high enough. A recalibration of the score cannot fix it, because the map sees only the score. The stretch adds gender and channel: men are under-predicted by 1.6 points, just outside the interval; the branch channel by 1.0 point. Both are smaller and need judgment on Day 4.</p></aside>
 </section>
 
 <section class="slide" data-label="Reporting it" id="report-gap-not-fix" data-lo="LO1 LO5">
   <div class="kicker">What the validator writes</div>
   <h2>Report the gap, its interval and its likely cause; leave the fix to the owners</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>The finding</h4><p class="small mb0">Northern applicants: 15.4% observed against 8.7% predicted, interval 12.5 to 18.8.</p></div>
-    <div class="card c-cyan"><h4>The likely cause</h4><p class="small mb0">Region is excluded and the North is 5% of the data: the model never learned it.</p></div>
-    <div class="card c-coral"><h4>The options</h4><p class="small mb0">A condition of use, a group-aware calibration, more data: the owners' policy choice.</p></div>
+    <div class="card c-teal frag"><h4>The finding</h4><p class="small mb0">Northern applicants: 15.4% observed against 8.7% predicted, interval 12.5 to 18.8.</p></div>
+    <div class="card c-cyan frag"><h4>The likely cause</h4><p class="small mb0">Region is excluded and the North is 5% of the data: the model never learned it.</p></div>
+    <div class="card c-coral frag"><h4>The options</h4><p class="small mb0">A condition of use, a group-aware calibration, more data: the owners' policy choice.</p></div>
   </div>
-  <aside class="notes"><p>Using location in credit decisions has its own risks, so the validator does not simply recommend adding region as a feature. Day 4 gives the vocabulary (bias types from the SDAIA AI Bias Reference Guide) and the decision format.</p></aside>
+  <aside class="notes"><p>Press 1 and press 2: the two sentences of the finding. Ask: "Which options would you put in front of the owners?" Press 3 gives three. Using location in credit decisions has its own risks, so the validator does not simply recommend adding region as a feature. Day 4 gives the vocabulary (bias types from the SDAIA AI Bias Reference Guide) and the decision format.</p></aside>
 </section>
 
 <section class="slide" id="check-group-gap" data-lo="LO1">
@@ -501,20 +519,20 @@ t["points"] = (factor * (worst - t.beta)).round()</code></pre>
   <div class="kicker">Day 1 · three things to keep</div>
   <h2>What today showed about the package's probabilities</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Claims need rows</h4><p class="small mb0">The 0.864 was in-sample. On the holdout, 0.755.</p></div>
-    <div class="card c-cyan"><h4>Ranking is not risk</h4><p class="small mb0">Probabilities four times too high, repaired by Platt: Brier 0.199 to 0.081. A scorecard matches the package within noise.</p></div>
-    <div class="card c-coral"><h4>Average is not every group</h4><p class="small mb0">The North and the 18 to 24 band stay under-predicted after the repair.</p></div>
+    <div class="card c-teal frag"><h4>Claims need rows</h4><p class="small mb0">The 0.864 was in-sample. On the holdout, 0.755.</p></div>
+    <div class="card c-cyan frag"><h4>Ranking is not risk</h4><p class="small mb0">Probabilities four times too high, repaired by Platt: Brier 0.199 to 0.081. A scorecard matches the package within noise.</p></div>
+    <div class="card c-coral frag"><h4>Average is not every group</h4><p class="small mb0">The North and the 18 to 24 band stay under-predicted after the repair.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant to write the three findings in one line each, in the form of the report: finding, evidence, interval. They are the first page of the capstone report's structure.</p></aside>
+  <aside class="notes"><p>Before the first press, each participant writes three findings in one line each, in the form of the report: finding, evidence, interval. Then press once per card and compare. They are the first page of the capstone report's structure.</p></aside>
 </section>
 
 <section class="slide dark" data-label="Next" id="next">
   <div class="kicker">Tomorrow</div>
   <h2>Day 2: intervals, and how long evidence holds</h2>
   <ul class="bullets">
-    <li>A point prediction of a loss amount says nothing about how wrong it can be.</li>
-    <li>Tomorrow: conformal intervals and prediction sets, the condition their 90% rests on, and how fast a model's evidence decays.</li>
-    <li>Prepare: reread the bootstrap pre-work; bring one question about today's diagram.</li>
+    <li>A single predicted loss says nothing about how wrong it can be.</li>
+    <li>Tomorrow: intervals around predictions, the condition they rest on, and how fast a model's evidence ages.</li>
+
   </ul>
-  <aside class="notes"><p>Close on the assumption table from Session 1: tomorrow tests the third row, exchangeability.</p></aside>
+  <aside class="notes"><p>Close on the table of guarantees from Session 1: tomorrow tests its third row, the interval around a prediction. Tonight: write down one question about today's reliability bins.</p></aside>
 </section>

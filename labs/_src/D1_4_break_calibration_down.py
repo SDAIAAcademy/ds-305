@@ -72,7 +72,7 @@ U.check(int(t_region.n.sum()) == len(hold), "every holdout row is in exactly one
 # %% [markdown]
 # ## 2 · An interval for each observed rate (5')
 #
-# As in AE-201, where each slice's error got an interval before it was compared: the Northern region has
+# A gap means little until you know how far chance alone could move it. The Northern region has
 # about 500 holdout applicants, and its observed rate could move by several points by chance. Here the
 # interval is the **Wilson interval** for a proportion, which behaves well for small groups.
 #

@@ -190,10 +190,10 @@
       "correct": [
         3
       ],
-      "explanation": "Platt scaling is a monotone map of the score, so no pair of applicants changes order and the AUC is unchanged.",
+      "explanation": "Platt scaling keeps the order of the scores, so no pair of applicants changes order and the AUC is unchanged.",
       "misconceptions": [
         "Confuses calibration with discrimination",
-        "A monotone map keeps the order of every pair of applicants",
+        "A two-parameter Platt map keeps the order of every pair of applicants",
         "Nothing was retrained; the map sits after the model",
         ""
       ],
@@ -333,8 +333,8 @@
       "prompt": "A validator's four-characteristic scorecard matches the boosted model within noise on 10,000 holdout rows, and the product requires reasons for declined applicants. The developers ask what the lender gives up by choosing the scorecard. Which answer describes the scorecard's real costs?",
       "options": [
         "Its probabilities cannot be calibrated or judged with proper scores, because points are not probabilities",
-        "Detail and upkeep: coarse bins, no interactions unless built, bins revisited as the population moves",
-        "Its reasons can change between refits of the same recipe, as Shapley values do",
+        "Detail and upkeep: coarse bins, no combined effects unless built, bins revisited as the population moves",
+        "Its reasons can change between refits of the same recipe, as a boosted model's reasons do",
         "It needs a longer validation than a boosted model, so it can be retrained less often"
       ],
       "correct": [

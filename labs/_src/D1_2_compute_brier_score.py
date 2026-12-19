@@ -8,8 +8,7 @@
 # Day 1 · Session 2 (Proper scores and recalibration maps) · 25 min.
 #
 # The credit model package ranks applicants reasonably well (AUC 0.755 on the holdout). Credit officers, though, read its
-# output as a probability. In AE-201 you drew a calibration plot and calibrated your own model on a
-# held-out block. Here you judge someone else's: two proper scores against the simplest honest forecast,
+# output as a probability. Here you judge those probabilities: two proper scores against the simplest honest forecast,
 # the reliability bins and what the Brier score is made of, the cause in the metadata, and two maps
 # compared as a choice.
 #
