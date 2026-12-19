@@ -26,49 +26,35 @@
 
 <section class="slide" data-label="One number" id="point-prediction-silent" data-lo="LO2">
   <div class="kicker">The problem</div>
-  <h2>A loss prediction of 12,000 riyals says nothing about how wrong it can be</h2>
+  <h2>The loss model says 12,000 riyals. How much should finance set aside?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>The package's loss model predicts the riyals lost <b>if</b> a loan defaults.</li>
       <li>Finance provisions on it; collections plan on it.</li>
-      <li>A point prediction is silent about its error: 12,000 could mean 11,000 to 13,000 or 2,000 to 30,000.</li>
+      <li class="frag">A single number is silent about its error: 12,000 could mean 11,000 to 13,000 or 2,000 to 30,000.</li>
     </ul>
-    <div class="card c-teal flat"><h4>What the validator adds</h4><p class="small mb0">An interval around every prediction that contains the real loss 90% of the time, with the condition under which that holds.</p></div>
+    <div class="card c-teal flat frag"><h4>What the validator adds</h4><p class="small mb0">An interval around every prediction that holds the real loss 90% of the time. The share of real losses inside is its <dfn>coverage</dfn>.</p></div>
   </div>
-  <aside class="notes"><p>Ask the chief credit officer's question: "If I provision for the predicted loss on 100 defaults, how many will cost more than I planned, and by how much?" A point prediction cannot answer it. The loss model is trained on defaulted loans only, so its holdout has 993 rows, not 10,000.</p></aside>
+  <aside class="notes"><p>Ask the heading, as the chief credit officer would: "If I provision for the predicted loss on 100 defaults, how many will cost more than I planned, and by how much?" Press 1: one number cannot answer it. Press 2: what can, and the word used all day, coverage. The loss model is trained on defaulted loans only, so its holdout has 993 rows, not 10,000.</p></aside>
 </section>
 
-<section class="slide" data-label="Exchangeable" id="exchangeability" data-lo="LO2">
-  <div class="kicker">The one assumption</div>
-  <h2>Conformal prediction needs only one thing: new rows drawn like the calib rows</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
-      <li><b>Exchangeable</b>: the calib rows and the new row could be shuffled without changing their joint distribution. Independent draws from one population are exchangeable.</li>
-      <li>No assumption on the model, the shape of the errors or the features.</li>
-      <li>The guarantee breaks when the population moves: a new product, a new region, a shift in incomes.</li>
-    </ul>
-    <div class="callout warn small"><b>What goes wrong.</b> Quoting "90% guaranteed" for applicants who no longer look like the calib rows. Session 4 asks how long any of this evidence holds.</div>
-  </div>
-  <aside class="notes"><p>This is the third row of yesterday's assumption table. Keep the definition informal: if you could not tell which row is the new one by looking at the joint distribution, the rows are exchangeable. Time order breaks it (later rows differ), and so does any selection of who applies.</p><p>Sources: Angelopoulos and Bates, A Gentle Introduction to Conformal Prediction.</p></aside>
-</section>
-
-<section class="slide" data-label="Split conformal" id="split-conformal-steps" data-lo="LO2">
-  <div class="kicker">Split conformal, in three steps</div>
-  <h2>Score the calib rows, take a quantile, widen every prediction by it</h2>
+<section class="slide" data-label="Three steps" id="split-conformal-steps" data-lo="LO2">
+  <div class="kicker">The method, in three steps</div>
+  <h2>Let the model's past errors set the width</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Score</b>On calib defaults, the error <code>|loss - prediction|</code></div>
+    <div class="step c-teal frag" data-frag="a"><b>1 · Score</b>On calib defaults, the error <code>|loss - prediction|</code></div>
     <div class="arrow frag" data-frag="b">→</div>
-    <div class="step c-cyan frag" data-frag="b"><b>2 · Threshold</b>The <code>ceil((n+1)(1-α))</code>-th smallest score</div>
+    <div class="step c-cyan frag" data-frag="b"><b>2 · Threshold</b>The <code>ceil((n+1)(1-α))</code>-th smallest error; α = 0.1 for 90%</div>
     <div class="arrow frag" data-frag="c">→</div>
     <div class="step c-coral frag" data-frag="c"><b>3 · Interval</b><code>prediction ± q</code>, clipped at zero</div>
   </div>
-  <div class="callout tip mt frag"><b>No retraining.</b> The model is used as delivered; only its predictions on calib rows are needed.</div>
-  <aside class="notes"><p>Press once per step. Step 1: the score is how badly the model did; any score works, the absolute residual is the simplest. Step 2: with 895 calib defaults and alpha 0.1, the rank is ceil(896 x 0.9) = 807. Step 3: every holdout loan gets the same plus or minus q. The fact that the validator never opens the model is what makes this a validation tool.</p></aside>
+  <div class="callout tip mt frag">This is <dfn data-term="split conformal prediction|split conformal|conformal prediction|conformal">split conformal prediction</dfn>: the model is used as delivered, with no retraining.</div>
+  <aside class="notes"><p>Press 1: the score is how badly the model did on rows it never saw. Ask: "We have 895 errors. Which one, as a width, would hold nine losses in ten?" Press 2: near the 90th percentile, the 807th smallest, because ceil(896 x 0.9) = 807. Press 3: every holdout loan gets the same plus or minus q. Press 4: the name.</p><p>Any score works; the absolute error is the simplest. The fact that the validator never opens the model is what makes this a validation tool.</p></aside>
 </section>
 
 <section class="slide" data-label="The plus one" id="finite-sample-correction" data-lo="LO2">
-  <div class="kicker">Why "n + 1"</div>
-  <h2>Counting the new loan turns "about 90%" into "at least 90%"</h2>
+  <div class="kicker">One row more than you have</div>
+  <h2>Why n + 1, and not n?</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 2.1 · step 2"><code class="language-python">def conformal_quantile(scores, alpha=0.1):
     s = np.sort(scores)
@@ -77,41 +63,54 @@
         return inf          # too few rows
     return s[k - 1]</code></pre>
     <ul class="bullets small">
-      <li>The new loan's score is equally likely to fall at any of the <b>n + 1</b> ranks.</li>
-      <li>So the chance it falls at or below rank k is k / (n + 1), at least 90%.</li>
-      <li>With 8 calib rows, 90% needs a ninth: the interval is infinite. Honest, and a warning about small groups.</li>
+      <li class="frag">The new loan counts too: its error is equally likely to fall at any of the <b>n + 1</b> ranks.</li>
+      <li class="frag">So it falls at or below rank k with chance k / (n + 1): at least 90%, not about 90%.</li>
+      <li class="frag">With 8 calib rows, 90% needs a ninth: the interval is infinite. Honest, and a warning about small groups.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The lab checks the infinite case: with 8 scores and alpha 0.1, k = 9 > 8. Return to it in Session 3: a group-conditional threshold for a group with few calib rows suffers the same way.</p></aside>
+  <aside class="notes"><p>Ask the heading and give a minute with the code. Press 1: the new loan is one of the ranked rows. Press 2: the promise becomes "at least". Press 3: the line with inf, worked through: 8 scores, alpha 0.1, k = 9 > 8. The lab checks this case. Return to it in Session 3: a threshold for a group with few calib rows suffers the same way.</p></aside>
+</section>
+
+<section class="slide" data-label="One condition" id="exchangeability" data-lo="LO2">
+  <div class="kicker">The one assumption</div>
+  <h2>"Equally likely at any rank" is true only under one condition</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li class="frag"><dfn data-term="exchangeable|exchangeability">Exchangeable</dfn>: the calib rows and the new row could be shuffled and nobody could tell. Independent draws from one population are.</li>
+      <li class="frag">No assumption on the model, the shape of the errors or the features.</li>
+    </ul>
+    <div class="callout warn small frag"><b>What goes wrong.</b> Quoting "90% guaranteed" after the population moved: a new product, a new region, a shift in incomes.</div>
+  </div>
+  <aside class="notes"><p>Ask: "What must be true of the new loan for this to hold?" Yesterday's table of guarantees had it in plain words; press 1 gives the name. Press 2: how little else is assumed. Press 3: how the guarantee breaks; Session 4 tests how long any of this evidence holds.</p><p>Keep the definition informal: if you could not tell which row is the new one by looking at them all together, the rows are exchangeable. Time order breaks it (later rows differ), and so does any selection of who applies.</p><p>Sources: Angelopoulos and Bates, A Gentle Introduction to Conformal Prediction.</p></aside>
 </section>
 
 <section class="slide" data-label="Result" id="loss-interval-result" data-lo="LO2">
-  <div class="kicker">Lab 2.1 on the holdout</div>
-  <h2>Plus or minus 8,134 riyals covers 91% of real losses</h2>
+  <div class="kicker">The loss model's intervals</div>
+  <h2>What does 90% cost in riyals?</h2>
+  <p class="lead">993 holdout defaults, with a median loss of 10,520 riyals.</p>
   <div class="cols cols-3 gap-s">
-    <div class="stat"><div class="big">91.0%</div><div class="lbl">coverage on 993 holdout defaults, target 90%</div></div>
-    <div class="stat"><div class="big">8,134</div><div class="lbl">threshold q in riyals, from 895 calib defaults</div></div>
-    <div class="stat"><div class="big">15,667</div><div class="lbl">mean interval width in riyals; median loss 10,520</div></div>
+    <div class="stat frag"><div class="big">8,134</div><div class="lbl">threshold q in riyals, from 895 calib defaults</div></div>
+    <div class="stat frag"><div class="big">15,667</div><div class="lbl">mean interval width in riyals</div></div>
+    <div class="stat frag"><div class="big">91.0%</div><div class="lbl">coverage on the holdout, target 90%</div></div>
   </div>
-  <div class="callout note small mt"><b>Same answer from a library.</b> MAPIE's <code>SplitConformalRegressor</code> with <code>prefit=True</code> returns the same half-width, 8,134.</div>
-  <aside class="notes"><p>Numbers from the Lab 2.1 solution run. Point out the width: intervals wider than the median loss. That is honest about a hard target. The MAPIE cross-check matters for the capstone: participants may use either the course functions or the library, and must show they agree.</p><p>Sources: MAPIE documentation.</p></aside>
+  <div class="callout note small mt frag"><b>Same answer from a library.</b> MAPIE's <code>SplitConformalRegressor</code> with <code>prefit=True</code> returns the same half-width, 8,134.</div>
+  <aside class="notes"><p>Ask for a guess at the width of a 90% interval when the median loss is 10,520. Press 1: plus or minus 8,134. Press 2: 15,667 on average, less than twice q because the interval is clipped at zero, and wider than the median loss. That is honest about a hard target. Press 3: the coverage it buys. Press 4: the cross-check, which matters for the capstone: participants may use either the course functions or the library, and must show they agree.</p><p>Numbers from the Lab 2.1 solution run.</p><p>Sources: MAPIE documentation.</p></aside>
 </section>
 
-<section class="slide" data-label="On average" id="coverage-over-splits" data-lo="LO2">
+<section class="slide" data-label="100 draws" id="coverage-over-splits" data-lo="LO2">
   <div class="kicker">What the 90% promises</div>
-  <h2>Coverage is a promise about the average over draws, not about one interval</h2>
+  <h2>Split the rows again, 100 times: 91% each time?</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="stat"><div class="big">0.900</div><div class="lbl">mean coverage over 100 random calib and test splits</div></div>
-      <div class="stat"><div class="big">0.867 to 0.935</div><div class="lbl">the range across those splits</div></div>
+      <div class="stat frag"><div class="big">0.867 to 0.935</div><div class="lbl">the range of coverage over 100 random calib and test splits</div></div>
+      <div class="stat frag"><div class="big">0.900</div><div class="lbl">the mean over those splits</div></div>
     </div>
     <ul class="bullets small">
-      <li>One calib set can give 87% or 93% on one test set.</li>
-      <li>"This loan has a 90% chance to fall in its interval" is not the promise.</li>
-      <li>The promise is marginal: <b>over</b> loans and calib draws, on average.</li>
+      <li class="frag">"This loan has a 90% chance to fall in its interval" is not the promise.</li>
+      <li class="frag">The promise is <dfn data-term="marginal coverage|marginal">marginal</dfn>: an average <b>over</b> loans and calib draws.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The stretch of Lab 2.1, 100 splits of the 1,888 defaults outside the training rows. Do not let anyone leave with "each interval is 90% sure". The word marginal will carry the next two sessions.</p></aside>
+  <aside class="notes"><p>Ask how far one split can land from 90%. Press 1: one calib set can give 87% on one test set and another 93%. Press 2: the average is on target. Press 3: the sentence nobody should leave with. Press 4: what is promised, and its name. The word marginal carries the next two sessions.</p><p>The stretch of Lab 2.1, 100 splits of the 1,888 defaults outside the training rows.</p></aside>
 </section>
 
 <section class="slide" id="check-conformal-promise" data-lo="LO2">
@@ -143,82 +142,84 @@
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>The package's grade model gives three probabilities: on time (A), late but repaid (B), default (C).</li>
-      <li>The top grade is right for <b>74.4%</b> of holdout applicants.</li>
-      <li>For some it is a near-certainty; for others three grades are close. The top grade looks the same.</li>
+      <li class="frag">The top grade is right for <b>74.4%</b> of holdout applicants.</li>
+      <li class="frag">For some it is a near-certainty; for others three grades are close. The top grade looks the same.</li>
     </ul>
-    <div class="card c-teal flat"><h4>A prediction set</h4><p class="small mb0">The grades the model cannot rule out, chosen so the true grade is in the set 90% of the time. Its size is the doubt.</p></div>
+    <div class="card c-teal flat frag"><h4>A prediction set</h4><p class="small mb0">A <dfn>prediction set</dfn> holds the grades the model cannot rule out, so that 90% of sets contain the true grade. Its size is the doubt.</p></div>
   </div>
-  <aside class="notes"><p>Grades in the holdout: A 72%, B 18%, C 10%. Ask: would the branch credit officers treat an applicant whose set is {A} the same as one whose set is {A, B, C}? They should not, and today they cannot tell them apart.</p></aside>
+  <aside class="notes"><p>Ask: "How often is the top grade right?" Remind the room that 72% of applicants pay on time, so always saying A is right for 72%. Press 1: 74.4%. Press 2: what the officer is not told. Press 3: the remedy. Then discuss: would the branch credit officers treat an applicant whose set is {A} the same as one whose set is {A, B, C}? They should not, and today they cannot tell them apart.</p><p>Grades in the holdout: A 72%, B 18%, C 10%.</p></aside>
 </section>
 
 <section class="slide" data-label="LAC" id="lac-sets" data-lo="LO2">
   <div class="kicker">The simplest sets</div>
-  <h2>LAC keeps every grade whose probability clears one bar</h2>
+  <h2><dfn>LAC</dfn> keeps every grade whose probability clears one bar</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 2.2 · step 1"><code class="language-python">score = 1 - P_cal[i, true_grade]     # calib rows
 q = conformal_quantile(score, 0.1)    # 0.834
 in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
     <ul class="bullets small">
-      <li>Score: one minus the probability of the true grade.</li>
-      <li>On the package: a grade enters the set if its probability is at least <b>0.166</b>.</li>
-      <li>Smallest sets on average; can be empty.</li>
+      <li class="frag">Score: one minus the probability of the true grade.</li>
+      <li class="frag">A grade enters the set if its probability is at least <b>0.166</b>. Try 0.70, 0.20, 0.10.</li>
+      <li class="frag">That applicant's set is {A, B}.</li>
+      <li class="frag">Smallest sets on average; a set can be empty.</li>
     </ul>
   </div>
-  <aside class="notes"><p>LAC stands for least ambiguous set-valued classifier. It is MAPIE's default for classification ("lac"). Its sets are the smallest that keep the marginal guarantee, which is why it spends its errors on the hard cases.</p><p>Sources: Angelopoulos and Bates; MAPIE documentation.</p></aside>
+  <aside class="notes"><p>Press 1: the score, large when the model gave the true grade little. Press 2: the bar, with an applicant to try. Ask: "Which grades enter for A 0.70, B 0.20, C 0.10?" Press 3: A and B. Press 4: what LAC is good at.</p><p>LAC stands for least ambiguous set-valued classifier. It is MAPIE's default for classification ("lac"). Its sets are the smallest that keep the marginal guarantee, which is why it spends its errors on the hard cases.</p><p>Sources: Angelopoulos and Bates; MAPIE documentation.</p></aside>
 </section>
 
 <section class="slide" data-label="APS" id="aps-sets" data-lo="LO2">
-  <div class="kicker">Adaptive sets</div>
-  <h2>APS adds grades from most to least likely until their total reaches the threshold</h2>
+  <div class="kicker">Sets that follow the doubt</div>
+  <h2><dfn data-term="adaptive prediction sets|APS">Adaptive prediction sets</dfn> (APS) add grades until their total passes q</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Sort</b>grades by probability</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Accumulate</b>add the next grade's probability</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Stop</b>when the total passes q (with a random share of the last grade)</div>
+    <div class="step c-teal"><b>Sort</b>grades, most likely first</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Accumulate</b>add the next grade's probability</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>Stop</b>when the total passes q (with a random share of the last grade)</div>
   </div>
   <ul class="bullets small mt">
-    <li>Unsure applicants, whose probabilities are spread, get larger sets.</li>
-    <li>The randomisation makes coverage exact rather than conservative.</li>
+    <li class="frag">Unsure applicants, whose probabilities are spread, get larger sets.</li>
+    <li class="frag">The random share makes coverage exact rather than too high.</li>
   </ul>
-  <aside class="notes"><p>APS is from Romano, Sesia and Candes. The course helper implements the randomised version with a fixed seed so runs repeat. Without randomisation APS over-covers, sometimes badly with three classes: the threshold can land at 1 and every set holds all three grades.</p><p>Sources: Romano, Sesia and Candes, Classification with Valid and Adaptive Coverage.</p></aside>
+  <aside class="notes"><p>Presses 1 and 2: the two steps. Ask: "One applicant is at 0.90, 0.06, 0.04, another at 0.40, 0.35, 0.25. Whose set is larger?" Press 3: the second. Press 4: why there is a random share.</p><p>APS is from Romano, Sesia and Candes. The course helper implements the randomised version with a fixed seed so runs repeat. Without randomisation APS over-covers, sometimes badly with three classes: the threshold can land at 1 and every set holds all three grades.</p><p>Sources: Romano, Sesia and Candes, Classification with Valid and Adaptive Coverage.</p></aside>
 </section>
 
 <section class="slide" data-label="Results" id="set-results" data-lo="LO2">
-  <div class="kicker">Lab 2.2 on the holdout</div>
-  <h2>Both cover 90%; APS gives fewer one-grade sets</h2>
+  <div class="kicker">LAC and APS, same applicants</div>
+  <h2>What does following the doubt cost?</h2>
   <table class="t">
     <tr><th>Method</th><th class="num">Coverage</th><th class="num">Mean size</th><th class="num">Size 1</th><th class="num">Size 2</th><th class="num">Size 3</th></tr>
     <tr><td>LAC</td><td class="num">89.2%</td><td class="num">1.56</td><td class="num">56.7%</td><td class="num">30.6%</td><td class="num">12.7%</td></tr>
-    <tr><td>APS</td><td class="num">90.3%</td><td class="num">1.67</td><td class="num">43.1%</td><td class="num">46.4%</td><td class="num">10.5%</td></tr>
+    <tr><td>APS</td><td class="num"><span class="frag" data-frag="a">90.3%</span></td><td class="num"><span class="frag" data-frag="a">1.67</span></td><td class="num"><span class="frag" data-frag="a">43.1%</span></td><td class="num"><span class="frag" data-frag="a">46.4%</span></td><td class="num"><span class="frag" data-frag="a">10.5%</span></td></tr>
   </table>
-  <p class="small mt-s">No empty sets with either method on this holdout.</p>
-  <aside class="notes"><p>From the Lab 2.2 solution run. Read the table as a cost: APS gives up 14 points of single-grade sets for adaptivity. The stretch shows the cost of the level: mean APS size 1.33 at 80%, 1.67 at 90%, 2.03 at 95%.</p></aside>
+  <p class="small mt-s frag">Both cover about 90%; APS gives up 14 points of one-grade sets. Neither leaves an empty set on this holdout.</p>
+  <aside class="notes"><p>Read the LAC row. Ask: "LAC gives a single grade to 56.7%. How many does APS give a single grade?" Press 1: 43.1%. Press 2: read the table as a cost. From the Lab 2.2 solution run. The stretch shows the cost of the level: mean APS size 1.33 at 80%, 1.67 at 90%, 2.03 at 95%.</p></aside>
 </section>
 
 <section class="slide" data-label="By grade" id="coverage-by-true-grade" data-lo="LO2">
-  <div class="kicker">What the average hides</div>
-  <h2>The sets miss the true grade of more than half the defaulters</h2>
+  <div class="kicker">The same 90%, split by true grade</div>
+  <h2>For which true grade do the sets fail?</h2>
+  <p class="small">Coverage by true grade, LAC / APS</p>
   <div class="bars">
-    <div class="row"><span>A · on time</span><div class="bar c-teal" style="--w:99%"></div><span class="val">99.8% / 99.4%</span></div>
-    <div class="row"><span>B · late</span><div class="bar c-amber" style="--w:75%"></div><span class="val">70.7% / 79.6%</span></div>
-    <div class="row"><span>C · default</span><div class="bar c-coral" style="--w:44%"></div><span class="val">44.9% / 43.0%</span></div>
+    <div class="row"><span>A · on time</span><div class="bar c-teal frag" data-frag="a" style="--w:99%"></div><span class="val frag" data-frag="a">99.8% / 99.4%</span></div>
+    <div class="row"><span>B · late</span><div class="bar c-teal frag" data-frag="b" style="--w:75%"></div><span class="val frag" data-frag="b">70.7% / 79.6%</span></div>
+    <div class="row"><span>C · default</span><div class="bar c-teal frag" data-frag="c" style="--w:44%"></div><span class="val frag" data-frag="c">44.9% / 43.0%</span></div>
   </div>
-  <p class="small mt-s">Coverage by true grade, LAC / APS. Marginal 90% is reached by over-covering the 72% who pay on time.</p>
-  <aside class="notes"><p>This is the most important slide of the session. Neither method promises coverage within a grade. If the decision is about defaulters, the guarantee that matters is class-conditional: one threshold per true grade, computed from calib rows of that grade. Participants meet the same idea for groups of applicants in Session 3.</p></aside>
+  <p class="small mt-s frag">More than half the defaulters are missed. The 90% is reached by over-covering the 72% who pay on time.</p>
+  <aside class="notes"><p>This is the most important slide of the session. Take a vote on the heading, then press once per grade: A, B, C. Before press 3 let the room say a number for the defaulters. Press 4: how the average was reached.</p><p>Neither method promises coverage within a grade. If the decision is about defaulters, the guarantee that matters is class-conditional: one threshold per true grade, computed from calib rows of that grade. Participants meet the same idea for groups of applicants in Session 3.</p></aside>
 </section>
 
-<section class="slide" data-label="Doubt" id="set-size-as-doubt" data-lo="LO2">
+<section class="slide" data-label="Three grades" id="set-size-as-doubt" data-lo="LO2">
   <div class="kicker">Reading set size</div>
-  <h2>Applicants whose set holds all three grades default three times as often</h2>
+  <h2>1,046 applicants have all three grades in their set. How many default?</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="stat"><div class="big">1,046</div><div class="lbl">holdout applicants (10.5%) with the set {A, B, C}</div></div>
-      <div class="stat"><div class="big">24.8% vs 8.2%</div><div class="lbl">their default rate, against everyone else's</div></div>
+      <div class="stat"><div class="big">8.2%</div><div class="lbl">default rate of everyone else on the holdout</div></div>
+      <div class="stat frag"><div class="big">24.8%</div><div class="lbl">default rate of the 1,046 (10.5%) with the set {A, B, C}</div></div>
     </div>
-    <div class="card c-coral flat"><h4>A use for the set</h4><p class="small mb0">A set of three grades could route an application to the branch credit officers for review instead of an automatic decision. Day 4 turns this into a condition of use.</p></div>
+    <div class="card c-coral flat frag"><h4>A use for the set</h4><p class="small mb0">A set of three grades could send an application to a branch credit officer instead of an automatic decision. Day 4 returns to this.</p></div>
   </div>
-  <aside class="notes"><p>From Lab 2.2 step 5. The set size flags exactly the applicants a human should look at. That is a concrete, testable human-review rule, much better than "officers review borderline cases".</p></aside>
+  <aside class="notes"><p>Ask for a guess next to the 8.2%. Press 1: three times as often. Press 2: the use. From Lab 2.2 step 5, with the APS sets. The set size flags exactly the applicants a human should look at. That is a concrete, testable human-review rule, much better than "officers review borderline cases".</p></aside>
 </section>
 
 <section class="slide" id="check-set-size" data-lo="LO2">
@@ -244,34 +245,34 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" data-label="Marginal" id="marginal-not-conditional" data-lo="LO2">
-  <div class="kicker">Marginal and conditional</div>
-  <h2>90% for everyone together can be 77% for the loans that matter</h2>
+<section class="slide" data-label="Average and group" id="marginal-not-conditional" data-lo="LO2">
+  <div class="kicker">Two kinds of coverage</div>
+  <h2>An average of 90% promises nothing about one group</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li><b>Marginal</b> coverage: over all loans, 90%. This is what split conformal guarantees.</li>
-      <li><b>Conditional</b> coverage: within a group (large loans, a region), 90%. Not guaranteed.</li>
-      <li>One width for all loans is too wide for loans whose losses vary little and too narrow for those that vary a lot.</li>
+      <li><b>Marginal</b> coverage, over all loans: 90%. This is what split conformal guarantees.</li>
+      <li class="frag"><dfn>Conditional coverage</dfn>, within a group such as a region or a loan size: not guaranteed.</li>
+      <li class="frag">One width for all is too wide for loans whose losses vary little and too narrow for those that vary a lot.</li>
     </ul>
-    <div class="card c-teal flat"><h4>The question at the lender</h4><p class="small mb0">The chief credit officer provisions large loans separately and needs their intervals to hold, not the average.</p></div>
+    <div class="card c-teal flat frag"><h4>The question at the lender</h4><p class="small mb0">The chief credit officer provisions by loan size and needs the intervals to hold in each size, not on average.</p></div>
   </div>
-  <aside class="notes"><p>Ask the room to predict which loans the single width under-covers before showing the table. Most will say large loans; ask why. Losses are a share of the loan, so their spread grows with the loan. The data generator plants exactly that, and adds extra spread in the North.</p></aside>
+  <aside class="notes"><p>Press 1: the second kind of coverage. Press 2: why one width cannot suit everyone. Press 3: who needs it. Then ask the room to predict which loan size the single width under-covers, and why; keep the answers for the next slide.</p></aside>
 </section>
 
-<section class="slide" data-label="By group" id="coverage-by-loan-size" data-lo="LO2">
-  <div class="kicker">Lab 2.3 · one threshold for all</div>
-  <h2>Large loans are covered 77% of the time, the others 100%</h2>
+<section class="slide" data-label="By loan size" id="coverage-by-loan-size" data-lo="LO2">
+  <div class="kicker">One threshold for all</div>
+  <h2>Which loan size falls short of 90%?</h2>
   <table class="t">
-    <tr><th>Loan size</th><th class="num">Holdout defaults</th><th class="num">Coverage</th><th class="num">Mean width (SAR)</th></tr>
-    <tr class="hl"><td>Large, above 25,000</td><td class="num">382</td><td class="num">76.7%</td><td class="num">16,268</td></tr>
-    <tr><td>Medium, 10,000 to 25,000</td><td class="num">532</td><td class="num">100%</td><td class="num">15,737</td></tr>
-    <tr><td>Small, up to 10,000</td><td class="num">79</td><td class="num">100%</td><td class="num">12,286</td></tr>
+    <tr><th>Loan size (SAR)</th><th class="num">Holdout defaults</th><th class="num">Coverage</th><th class="num">Mean width (SAR)</th></tr>
+    <tr><td>Small, up to 10,000</td><td class="num">79</td><td class="num"><span class="frag" data-frag="a">100%</span></td><td class="num"><span class="frag" data-frag="b">12,286</span></td></tr>
+    <tr><td>Medium, 10,000 to 25,000</td><td class="num">532</td><td class="num"><span class="frag" data-frag="a">100%</span></td><td class="num"><span class="frag" data-frag="b">15,737</span></td></tr>
+    <tr><td>Large, above 25,000</td><td class="num">382</td><td class="num"><span class="frag" data-frag="a">76.7%</span></td><td class="num"><span class="frag" data-frag="b">16,268</span></td></tr>
   </table>
-  <p class="small mt-s">By region, the Northern region is lowest: 87.2% on 78 defaults, too few to call it a finding on its own.</p>
-  <aside class="notes"><p>From Lab 2.3 step 1. First reading AI-off. The overall 91% is an average of near-certainty and three in four. Small loans' widths are smaller only because the interval is clipped at zero.</p></aside>
+  <p class="small mt-s frag">By region, the Northern region is lowest: 87.2% on 78 defaults, too few to call it a finding on its own.</p>
+  <aside class="notes"><p>Compare with the room's predictions. Press 1: large loans, at 76.7%. Why? Losses are a share of the loan, so their spread grows with the loan; the generator plants exactly that, and adds extra spread in the North. Press 2: the widths are nearly the same for medium and large; small loans' are smaller only because the interval is clipped at zero. Press 3: the regions.</p><p>From Lab 2.3 step 1. First reading AI-off. The overall 91% is an average of near-certainty and three in four.</p></aside>
 </section>
 
-<section class="slide" data-label="Mondrian" id="group-conditional-conformal" data-lo="LO2">
+<section class="slide" data-label="Per group" id="group-conditional-conformal" data-lo="LO2">
   <div class="kicker">The repair</div>
   <h2>One threshold per group gives each group its own guarantee</h2>
   <div class="cols cols-2">
@@ -280,37 +281,33 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
                    s[groups == g], alpha)
             for g in sorted(set(groups))}</code></pre>
     <ul class="bullets small">
-      <li>Called <b>group-conditional</b> or <b>Mondrian</b> conformal.</li>
-      <li>Thresholds: large 13,256, medium 4,332, small 1,536 riyals.</li>
-      <li>Each group needs enough calib rows: 79 small-loan defaults give a threshold from 79 scores.</li>
+      <li class="frag">Called <dfn data-term="group-conditional|Mondrian">group-conditional</dfn> or Mondrian conformal.</li>
+      <li class="frag">Thresholds in riyals: large 13,256, medium 4,332, small 1,536.</li>
+      <li class="frag">Each group needs enough calib rows: small loans have 79 defaults, so 79 scores.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The groups must be defined before looking at the holdout and known for a new applicant (loan size is known at application). Calib defaults per band: medium 476, large 340, small 79. With finer groups (band by region by age) the cells empty out and thresholds become infinite.</p></aside>
+  <aside class="notes"><p>Press 1: the name. Ask: "The one threshold was 8,134. What do you expect for large, medium and small loans?" Press 2: the three thresholds. Press 3: the limit; with finer groups (band by region by age) the cells empty out and thresholds become infinite.</p><p>The groups must be defined before looking at the holdout and known for a new applicant (loan size is known at application). Calib defaults per band: medium 476, large 340, small 79.</p></aside>
 </section>
 
-<section class="slide" data-label="Who pays" id="who-pays-in-width" data-lo="LO2">
-  <div class="kicker">Lab 2.3 · before and after</div>
-  <h2>Large loans get wider intervals; small loans get narrower ones</h2>
+<section class="slide" data-label="Before and after" id="who-pays-in-width" data-lo="LO2">
+  <div class="kicker">The cost of the repair</div>
+  <h2>Overall coverage was 91.0%. What does the repair do to it?</h2>
   <table class="t">
-    <tr><th>Loan size</th><th class="num">Coverage before</th><th class="num">after</th><th class="num">Width before</th><th class="num">after</th></tr>
-    <tr class="hl"><td>Large</td><td class="num">76.7%</td><td class="num">90.6%</td><td class="num">16,268</td><td class="num">26,422</td></tr>
-    <tr><td>Medium</td><td class="num">100%</td><td class="num">92.5%</td><td class="num">15,737</td><td class="num">8,665</td></tr>
-    <tr><td>Small</td><td class="num">100%</td><td class="num">86.1%</td><td class="num">12,286</td><td class="num">3,072</td></tr>
+    <tr><th>Loan size</th><th class="num">Coverage before</th><th class="num"><span class="frag" data-frag="a">after</span></th><th class="num">Width before</th><th class="num"><span class="frag" data-frag="b">after</span></th></tr>
+    <tr><td>Large</td><td class="num">76.7%</td><td class="num"><span class="frag" data-frag="a">90.6%</span></td><td class="num">16,268</td><td class="num"><span class="frag" data-frag="b">26,422</span></td></tr>
+    <tr><td>Medium</td><td class="num">100%</td><td class="num"><span class="frag" data-frag="a">92.5%</span></td><td class="num">15,737</td><td class="num"><span class="frag" data-frag="b">8,665</span></td></tr>
+    <tr><td>Small</td><td class="num">100%</td><td class="num"><span class="frag" data-frag="a">86.1%</span></td><td class="num">12,286</td><td class="num"><span class="frag" data-frag="b">3,072</span></td></tr>
   </table>
-  <p class="small mt-s">Overall coverage stays at 91.2%. Small loans' 86.1% is on 79 defaults: within chance of 90%.</p>
-  <aside class="notes"><p>The repair does not create coverage; it moves it to where it was missing. For the report: the cost is 1.6 times wider intervals on large loans. The stretch tries a normalised score (error divided by the predicted loss): large loans reach 86.1%, better than one width, not as good as per-band thresholds.</p></aside>
+  <p class="small mt-s frag">Overall it stays at 91.2%: the repair moves coverage to where it was missing. Small loans' 86.1% is on 79 defaults, within chance of 90%.</p>
+  <aside class="notes"><p>Ask the heading: up, down or the same? Press 1: coverage by size, now near 90% everywhere. Press 2: who pays: intervals on large loans are 1.6 times wider, the others narrower. Press 3: the overall figure hardly moved.</p><p>The stretch tries a normalised score (error divided by the predicted loss): large loans reach 86.1%, better than one width, not as good as per-band thresholds.</p></aside>
 </section>
 
 <section class="slide" data-label="The finding" id="coverage-finding" data-lo="LO2 LO5">
   <div class="kicker">What the report says</div>
   <h2>A coverage finding names the group, the number and the cost of the repair</h2>
-  <div class="callout tip"><b>Finding.</b> The loss intervals cover 91% of defaults overall but only 77% of loans above 25,000 SAR (382 holdout defaults). One threshold per loan-size band restores 91% for large loans, with intervals 1.6 times wider.</div>
-  <div class="cols cols-3 gap-s mt">
-    <div class="card c-teal flat"><h4>What</h4><p class="small mb0">Under-coverage of large loans</p></div>
-    <div class="card c-cyan flat"><h4>Evidence</h4><p class="small mb0">382 holdout defaults, coverage table</p></div>
-    <div class="card c-coral flat"><h4>Recommendation</h4><p class="small mb0">Per-band thresholds, recomputed when the loan mix changes</p></div>
-  </div>
-  <aside class="notes"><p>The sentence is the output of Lab 2.3 step 5, generated from the numbers. Insist on this shape all week: what, how much, for whom, the repair and its cost.</p></aside>
+  <div class="callout tip frag"><b>Finding.</b> The loss intervals cover 91% of defaults overall but only 77% of loans above 25,000 SAR (382 holdout defaults).</div>
+  <div class="callout note mt-s frag"><b>Recommendation.</b> One threshold per loan-size band restores 91% for large loans, with intervals 1.6 times wider. Recompute when the loan mix changes.</div>
+  <aside class="notes"><p>Give two minutes: each participant writes the finding from the last two tables, in two sentences. Press 1: the course's finding. Press 2: its recommendation. The text is the output of Lab 2.3 step 5, generated from the numbers. Insist on this shape all week: what, how much, for whom, the repair and its cost.</p></aside>
 </section>
 
 <section class="slide" id="check-group-coverage" data-lo="LO2">
@@ -341,93 +338,97 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
   <h2>Every number this week was measured on 2023 and 2024; how long will it stay true?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>The lender's loan book also holds <b>version 1.0</b> of the package, the version before.</li>
-      <li>Trained on 2019 to mid-2020, calibrated on late 2020, then used for 2021 and 2022. Never retrained.</li>
-      <li>The recipe is in the metadata: rebuild 1.0 on its own months and replay its two years.</li>
+      <li class="frag">The lender's loan book also holds <b>version 1.0</b> of the package, the version before.</li>
+      <li class="frag">Trained on 2019 to mid-2020, calibrated on late 2020, then used for 2021 and 2022. Never retrained.</li>
+      <li class="frag">The recipe is in the metadata: rebuild 1.0 on its own months and replay its two years.</li>
     </ul>
-    <div class="card c-coral flat"><h4>One known change</h4><p class="small mb0">October 2021: instalments move from cash at the branch to automatic deductions on a fixed date.</p></div>
+    <div class="card c-coral flat frag"><h4>One known change</h4><p class="small mb0">October 2021: instalments move from cash at the branch to automatic deductions on a fixed date.</p></div>
   </div>
-  <aside class="notes"><p>The record is synthetic, like everything in the course, and generated deterministically. Before the change, officers rescheduled cash instalments freely, so past missed payments said a lot about default. After it, a deduction fails when the account is short on the day, so the instalment share of inflow matters more. Incomes also grow slowly, and the base risk drifts up through 2022. Coverage under a shift in who applies belongs to DS-404, which builds on today's conformal intervals; this session is about time.</p></aside>
+  <aside class="notes"><p>Ask: "We cannot wait until 2027. What could we look at today?" Press 1: the version before has already lived through two years. Press 2: its dates. Press 3: the replay. Press 4: the event to keep in mind.</p><p>The record is synthetic, like everything in the course, and generated deterministically. Before the change, officers rescheduled cash instalments freely, so past missed payments said a lot about default. After it, a deduction fails when the account is short on the day, so the instalment share of inflow matters more. Incomes also grow slowly, and the base risk drifts up through 2022. This session is about time; coverage when the mix of applicants shifts is covered in depth in DS-404.</p></aside>
 </section>
 
-<section class="slide" data-label="Decay" id="decay-by-quarter" data-lo="LO4 LO2">
-  <div class="kicker">Lab 2.4 · step 1</div>
-  <h2>The ranking fell in the quarter of the change, the level slid, the intervals held</h2>
+<section class="slide" data-label="Two years" id="decay-by-quarter" data-lo="LO4 LO2">
+  <div class="kicker">Version 1.0, quarter by quarter</div>
+  <h2>Ranking, level, interval: which one slips?</h2>
   <table class="t small">
-    <tr><th>Version 1.0, quarter</th><th class="num">AUC</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">Loss interval coverage</th></tr>
-    <tr><td>2021 Q1 (age 6 to 8 months)</td><td class="num">0.764</td><td class="num">8.8%</td><td class="num">8.4%</td><td class="num">89.7%</td></tr>
-    <tr><td>2021 Q3</td><td class="num">0.757</td><td class="num">9.0%</td><td class="num">10.1%</td><td class="num">89.4%</td></tr>
-    <tr class="hl"><td>2021 Q4 (the change)</td><td class="num">0.704</td><td class="num">8.7%</td><td class="num">9.5%</td><td class="num">92.0%</td></tr>
-    <tr><td>2022 Q2</td><td class="num">0.691</td><td class="num">8.7%</td><td class="num">10.0%</td><td class="num">89.2%</td></tr>
-    <tr><td>2022 Q4</td><td class="num">0.684</td><td class="num">8.9%</td><td class="num">10.6%</td><td class="num">87.7%</td></tr>
+    <tr><th>Quarter</th><th class="num">AUC</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">Loss interval coverage</th></tr>
+    <tr><td>2021 Q1 (age 6 to 8 months)</td><td class="num"><span class="frag" data-frag="a">0.764</span></td><td class="num"><span class="frag" data-frag="b">8.8%</span></td><td class="num"><span class="frag" data-frag="b">8.4%</span></td><td class="num"><span class="frag" data-frag="c">89.7%</span></td></tr>
+    <tr><td>2021 Q3</td><td class="num"><span class="frag" data-frag="a">0.757</span></td><td class="num"><span class="frag" data-frag="b">9.0%</span></td><td class="num"><span class="frag" data-frag="b">10.1%</span></td><td class="num"><span class="frag" data-frag="c">89.4%</span></td></tr>
+    <tr><td>2021 Q4 (the change)</td><td class="num"><span class="frag" data-frag="a">0.704</span></td><td class="num"><span class="frag" data-frag="b">8.7%</span></td><td class="num"><span class="frag" data-frag="b">9.5%</span></td><td class="num"><span class="frag" data-frag="c">92.0%</span></td></tr>
+    <tr><td>2022 Q2</td><td class="num"><span class="frag" data-frag="a">0.691</span></td><td class="num"><span class="frag" data-frag="b">8.7%</span></td><td class="num"><span class="frag" data-frag="b">10.0%</span></td><td class="num"><span class="frag" data-frag="c">89.2%</span></td></tr>
+    <tr><td>2022 Q4</td><td class="num"><span class="frag" data-frag="a">0.684</span></td><td class="num"><span class="frag" data-frag="b">8.9%</span></td><td class="num"><span class="frag" data-frag="b">10.6%</span></td><td class="num"><span class="frag" data-frag="c">87.7%</span></td></tr>
   </table>
-  <p class="small mt-s">Three measures, three promises: ranking, level, interval. One staying green says nothing about the others.</p>
-  <aside class="notes"><p>From the Lab 2.4 solution run; the lab prints all eight quarters. AUC at validation, on 1.0's own calib rows: 0.773. The level is calibration in the large: mean predicted against observed default rate. The loss intervals held near 90% because the change moved who defaults, not what a default costs. Ask: which of the three would the developers' usual dashboard have shown?</p></aside>
+  <p class="small mt-s frag"><dfn data-term="decay|decays|decayed">Decay</dfn> is a model's loss of performance with age. One measure staying green says nothing about the others.</p>
+  <aside class="notes"><p>Take one vote per measure, then press. Press 1: the ranking fell in the quarter of the change. Press 2: the level slid, a little more each year. Press 3: the intervals held. Press 4: the name, and the lesson: three measures, three promises.</p><p>From the Lab 2.4 solution run; the lab prints all eight quarters. AUC at validation, on 1.0's own calib rows: 0.773. The level is calibration in the large: mean predicted against observed default rate. The loss intervals held near 90% because the change moved who defaults, not what a default costs. A developers' usual dashboard shows the AUC and nothing else.</p></aside>
 </section>
 
-<section class="slide" data-label="Repair or rebuild" id="recalibrate-or-retrain" data-lo="LO4">
-  <div class="kicker">Lab 2.4 · step 2</div>
-  <h2>Recalibration fixes the level; only a new model fixes the ranking</h2>
+<section class="slide" data-label="Two repairs" id="recalibrate-or-retrain" data-lo="LO4">
+  <div class="kicker">A new map, or a new model</div>
+  <h2>Two repairs for an aged model: what does each one move?</h2>
+  <p class="small">Scored on all of 2022; observed default rate 10.2%</p>
   <table class="t">
-    <tr><th>Scored on all of 2022</th><th class="num">AUC</th><th class="num">Mean predicted</th></tr>
-    <tr><td>Version 1.0 as validated</td><td class="num">0.692</td><td class="num">8.8%</td></tr>
-    <tr><td>Platt map refitted on 2021 Q4</td><td class="num">0.692</td><td class="num">9.5%</td></tr>
-    <tr><td>Retrained on the 12 months of 2021</td><td class="num">0.710</td><td class="num">·</td></tr>
-    <tr class="hl"><td>Retrained on October to December 2021</td><td class="num">0.727</td><td class="num">·</td></tr>
+    <tr><th>Version 1.0</th><th class="num">AUC</th><th class="num">Mean predicted</th></tr>
+    <tr><td>As validated</td><td class="num">0.692</td><td class="num">8.8%</td></tr>
+    <tr><td>Platt map refitted on 2021 Q4</td><td class="num"><span class="frag" data-frag="a">0.692</span></td><td class="num"><span class="frag" data-frag="a">9.5%</span></td></tr>
+    <tr><td>Retrained on the 12 months of 2021</td><td class="num"><span class="frag" data-frag="b">0.710</span></td><td class="num">·</td></tr>
+    <tr><td>Retrained on October to December 2021</td><td class="num"><span class="frag" data-frag="c">0.727</span></td><td class="num">·</td></tr>
   </table>
-  <p class="small mt-s">Observed default rate in 2022: 10.2%. Recalibration is cheap and leaves no new model to validate.</p>
-  <aside class="notes"><p>A map is monotone, so it cannot reorder applicants: exactly Day 1's limit, now over time. The twelve-month retrain mixes nine months of the old world with three of the new; three months after the change, with 4,500 applications, rank better. After a known change, train on rows after it. The level also keeps drifting, so even the refitted map falls behind by the end of 2022.</p></aside>
+  <p class="small mt-s frag">Recalibration fixes the level, cheaply, with no new model to validate. Only a new model fixes the ranking.</p>
+  <aside class="notes"><p>Press 1: the refitted map moves the level and not the AUC; a map keeps the order, Day 1's limit, now over time. Ask: "Retrain on all twelve months of 2021, or only on the three after the change? Which ranks 2022 better?" Press 2: twelve months, 0.710. Press 3: three months, 0.727. Press 4: the takeaway.</p><p>The twelve-month retrain mixes nine months of the old world with three of the new; three months after the change, with 4,500 applications, rank better. After a known change, train on rows after it. The level also keeps drifting, so even the refitted map falls behind by the end of 2022. The table leaves the mean out for the two retrained models, because the question there is the ranking.</p></aside>
 </section>
 
-<section class="slide" data-label="Replay" id="replay-cadences" data-lo="LO4">
-  <div class="kicker">Lab 2.4 · step 3</div>
-  <h2>Replaying four schedules: retraining more often lowers the losses</h2>
+<section class="slide" data-label="Four schedules" id="replay-cadences" data-lo="LO4">
+  <div class="kicker">How often to rebuild</div>
+  <h2>Replaying four schedules over 2021 and 2022</h2>
+  <p class="small">A <dfn data-term="retraining cadence|cadence">retraining cadence</dfn> is how often the model is rebuilt and validated again.</p>
   <table class="t">
-    <tr><th>Schedule, 2021 to 2022</th><th class="num">Retrains</th><th class="num">Mean monthly AUC</th><th class="num">Losses on approved loans (SAR)</th></tr>
+    <tr><th>Schedule</th><th class="num">Retrains</th><th class="num">Mean monthly AUC</th><th class="num">Losses on approved loans (SAR)</th></tr>
     <tr><td>Never</td><td class="num">0</td><td class="num">0.718</td><td class="num">22,292,400</td></tr>
-    <tr><td>Yearly</td><td class="num">1</td><td class="num">0.727</td><td class="num">22,092,010</td></tr>
-    <tr><td>Half-yearly</td><td class="num">3</td><td class="num">0.734</td><td class="num">21,271,130</td></tr>
-    <tr><td>Quarterly</td><td class="num">7</td><td class="num">0.734</td><td class="num">20,941,770</td></tr>
+    <tr><td>Yearly</td><td class="num">1</td><td class="num"><span class="frag" data-frag="a">0.727</span></td><td class="num"><span class="frag" data-frag="a">22,092,010</span></td></tr>
+    <tr><td>Half-yearly</td><td class="num">3</td><td class="num"><span class="frag" data-frag="b">0.734</span></td><td class="num"><span class="frag" data-frag="b">21,271,130</span></td></tr>
+    <tr><td>Quarterly</td><td class="num">7</td><td class="num"><span class="frag" data-frag="c">0.734</span></td><td class="num"><span class="frag" data-frag="c">20,941,770</span></td></tr>
   </table>
-  <p class="small mt-s">Each month the model in use approves the 80% it ranks safest. Outcomes are assumed known at once: this flatters retraining.</p>
-  <aside class="notes"><p>Each retrain uses the developers' recipe on the previous twelve months. Losses are the riyals lost on approved loans that defaulted. The replay is one path through history: Lab 2.4 resamples the months to put an interval on each saving. Quarterly against never: 1.35 million SAR saved, interval about 0.82 to 1.94 million; half-yearly 1.02 million, about 0.32 to 1.75 million; yearly 0.20 million, and its interval contains zero.</p></aside>
+  <p class="small mt-s frag">Each month the model in use approves the 80% it ranks safest. Outcomes are assumed known at once, which flatters retraining.</p>
+  <aside class="notes"><p>Read the first row: 22.3 million SAR lost without any retraining. Ask: "Seven retrains in two years: how many riyals do they save?" Presses 1 to 3: one schedule each. Quarterly saves 1.35 million. Press 4: how the replay works, and its one generous assumption.</p><p>Each retrain uses the developers' recipe on the previous twelve months. Losses are the riyals lost on approved loans that defaulted. The replay is one path through history: Lab 2.4 resamples the months to put an interval on each saving. Quarterly against never: 1.35 million SAR saved, interval about 0.82 to 1.94 million; half-yearly 1.02 million, about 0.32 to 1.75 million; yearly 0.20 million, and its interval contains zero.</p></aside>
 </section>
 
 <section class="slide" data-label="Cost" id="cadence-by-cost" data-lo="LO4">
-  <div class="kicker">Lab 2.4 · step 4</div>
-  <h2>At 150,000 SAR a cycle, half-yearly has the lowest expected cost</h2>
+  <div class="kicker">Price the cycles</div>
+  <h2>One cycle costs 150,000 SAR. Which schedule is cheapest?</h2>
+  <p class="small">A cycle is one retraining with its independent validation.</p>
   <table class="t">
     <tr><th>Schedule</th><th class="num">Losses (SAR)</th><th class="num">Cycles × 150,000</th><th class="num">Total (SAR)</th></tr>
-    <tr><td>Never</td><td class="num">22,292,400</td><td class="num">0</td><td class="num">22,292,400</td></tr>
-    <tr><td>Yearly</td><td class="num">22,092,010</td><td class="num">150,000</td><td class="num">22,242,010</td></tr>
-    <tr class="hl"><td>Half-yearly</td><td class="num">21,271,130</td><td class="num">450,000</td><td class="num">21,721,130</td></tr>
-    <tr><td>Quarterly</td><td class="num">20,941,770</td><td class="num">1,050,000</td><td class="num">21,991,770</td></tr>
+    <tr><td>Never</td><td class="num">22,292,400</td><td class="num"><span class="frag" data-frag="a">0</span></td><td class="num"><span class="frag" data-frag="b">22,292,400</span></td></tr>
+    <tr><td>Yearly</td><td class="num">22,092,010</td><td class="num"><span class="frag" data-frag="a">150,000</span></td><td class="num"><span class="frag" data-frag="b">22,242,010</span></td></tr>
+    <tr><td>Half-yearly</td><td class="num">21,271,130</td><td class="num"><span class="frag" data-frag="a">450,000</span></td><td class="num"><span class="frag" data-frag="b">21,721,130</span></td></tr>
+    <tr><td>Quarterly</td><td class="num">20,941,770</td><td class="num"><span class="frag" data-frag="a">1,050,000</span></td><td class="num"><span class="frag" data-frag="b">21,991,770</span></td></tr>
   </table>
-  <p class="small mt-s">Four more cycles save 329,360 SAR: quarterly pays only below about 82,000 SAR a cycle.</p>
-  <aside class="notes"><p>A cycle is the developers' retraining time plus an independent validation, about six weeks for a boosted model like the package. The break-even is the extra saving divided by the extra cycles. The cadence is a cost decision with an assumption under it; the report states the cost per cycle it used and who agreed it.</p></aside>
+  <p class="small mt-s frag">Half-yearly. Four more cycles save 329,360 SAR, so quarterly pays only below about 82,000 SAR a cycle, the break-even.</p>
+  <aside class="notes"><p>Give two minutes to work it out from the losses and the cycles of the last slide (0, 1, 3, 7). Press 1: the cost of the cycles. Press 2: the totals; half-yearly is lowest. Ask: "How cheap must a cycle be before quarterly wins?" Press 3: the break-even, the extra saving divided by the four extra cycles.</p><p>A cycle is about six weeks for a boosted model like the package. The cadence is a cost decision with an assumption under it; the report states the cost per cycle it used and who agreed it.</p></aside>
 </section>
 
 <section class="slide" data-label="Limits" id="validation-time-limits" data-lo="LO4">
   <div class="kicker">What bounds the cadence</div>
-  <h2>A model that takes longer to validate cannot be retrained as often</h2>
+  <h2>Two delays decide how often retraining is worth it</h2>
   <div class="cols cols-2">
-    <div class="card c-amber"><h4>Validation time</h4><p class="small mb0">Six weeks per boosted model: a quarterly cycle keeps one in validation half the time. Day 1's scorecard validates faster, so its break-even is easier to reach.</p></div>
-    <div class="card c-coral"><h4>Outcome delay</h4><p class="small mb0">With outcomes six months late, every retrain learns the old world. No schedule then saves more than its cycles cost.</p></div>
+    <div class="card c-amber frag"><h4>Validation time</h4><p class="small mb0">Six weeks per boosted model: a quarterly cycle keeps one in validation half the time. Day 1's scorecard validates faster, so its break-even is easier to reach.</p></div>
+    <div class="card c-coral frag"><h4>Outcome delay</h4><p class="small mb0">With outcomes six months late, every retrain learns the old world. No schedule then saves more than its cycles cost.</p></div>
   </div>
-  <aside class="notes"><p>The stretch of Lab 2.4 replays with a six-month delay: yearly loses 491,070 SAR against never, half-yearly saves 49,370 and quarterly 222,480, all less than their cycle costs. This is why the trigger after a known change is the change itself: revalidate on the first matured months after it and rebuild on rows after it, rather than wait for the calendar.</p></aside>
+  <aside class="notes"><p>Ask: "The calendar says retrain today. What might you still be waiting for?" Press 1: the validation of the last one. Press 2: the outcomes of recent loans.</p><p>The stretch of Lab 2.4 replays with a six-month delay: yearly loses 491,070 SAR against never, half-yearly saves 49,370 and quarterly 222,480, all less than their cycle costs. This is why the trigger after a known change is the change itself: revalidate on the first matured months after it and rebuild on rows after it, rather than wait for the calendar.</p></aside>
 </section>
 
 <section class="slide" data-label="The rule" id="trigger-and-action" data-lo="LO4">
-  <div class="kicker">Lab 2.4 · step 5</div>
+  <div class="kicker">From evidence to a rule</div>
   <h2>A monitoring rule names its trigger and its action</h2>
   <table class="t small">
     <tr><th>Trigger</th><th>Action</th></tr>
-    <tr><td>Any change to products, collections or data feeds</td><td>Revalidate on the first matured months after it</td></tr>
-    <tr><td>Matured-quarter AUC more than 0.03 below the validation AUC</td><td>Retrain, on rows after any change, and validate before use</td></tr>
-    <tr><td>Predicted rate outside the observed rate's 95% interval</td><td>Refit the map on the latest matured quarter</td></tr>
-    <tr><td>None of these, six months since the last cycle</td><td>The scheduled half-yearly retrain</td></tr>
+    <tr><td>Any change to products, collections or data feeds</td><td><span class="frag">Revalidate on the first matured months after it</span></td></tr>
+    <tr><td>Matured-quarter AUC more than 0.03 below the validation AUC</td><td><span class="frag">Retrain, on rows after any change, and validate before use</span></td></tr>
+    <tr><td>Predicted rate outside the observed rate's 95% interval</td><td><span class="frag">Refit the map on the latest matured quarter</span></td></tr>
+    <tr><td>None of these, six months since the last cycle</td><td><span class="frag">The scheduled half-yearly retrain</span></td></tr>
   </table>
-  <aside class="notes"><p>Applied to 1.0's record, the rule says recalibrate in 2021 Q3, revalidate in 2021 Q4 and retrain from 2022 Q1. The first row would have fired before a single loan matured: the lender decided the collections change itself. Monitoring inputs for unit errors is Day 4.</p></aside>
+  <p class="xsmall muted mt-s">Matured: the loans' outcomes are known.</p>
+  <aside class="notes"><p>Before each press ask: "This trigger fires. What do you do?" The room has all it needs from the last slides. Presses 1 to 4: one action each.</p><p>Applied to 1.0's record, the rule says recalibrate in 2021 Q3, revalidate in 2021 Q4 and retrain from 2022 Q1. The first row would have fired before a single loan matured: the lender decided the collections change itself. Monitoring inputs for unit errors is Day 4.</p></aside>
 </section>
 
 <section class="slide" id="check-cadence" data-lo="LO4">
@@ -455,20 +456,19 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
   <div class="kicker">Day 2 · three things to keep</div>
   <h2>What today showed about the package's intervals and their shelf life</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>The guarantee is marginal</h4><p class="small mb0">91% overall; 77% for large loans; defaulters' grade covered 45% of the time.</p></div>
-    <div class="card c-cyan"><h4>Groups need their own threshold</h4><p class="small mb0">Per-band thresholds restore 91% for large loans, at 1.6 times the width.</p></div>
-    <div class="card c-coral"><h4>Evidence has a shelf life</h4><p class="small mb0">Version 1.0 lost 0.05 of AUC in one quarter. Retrain half-yearly; revalidate on any change.</p></div>
+    <div class="card c-teal frag"><h4>The guarantee is marginal</h4><p class="small mb0">91% overall; 77% for large loans; defaulters' grade covered 45% of the time.</p></div>
+    <div class="card c-cyan frag"><h4>Groups need their own threshold</h4><p class="small mb0">Per-band thresholds restore 91% for large loans, at 1.6 times the width.</p></div>
+    <div class="card c-coral frag"><h4>Evidence has a shelf life</h4><p class="small mb0">Version 1.0 lost 0.05 of AUC in one quarter. Retrain half-yearly; revalidate on any change.</p></div>
   </div>
-  <aside class="notes"><p>Each participant writes the coverage table of the report: target against achieved, with widths and set sizes, overall, by group and by quarter, and a costed cadence with its trigger. That is the evidence of outcomes LO2 and LO4.</p></aside>
+  <aside class="notes"><p>Before the presses, each participant writes the coverage table of the report: target against achieved, with widths and set sizes, overall, by group and by quarter, and a costed cadence with its trigger. That is the evidence of outcomes LO2 and LO4. Then press once per card and compare.</p></aside>
 </section>
 
 <section class="slide dark" data-label="Next" id="next">
   <div class="kicker">Tomorrow</div>
   <h2>Day 3: what drives the predictions</h2>
   <ul class="bullets">
-    <li>Officers see three reasons with every application. Are they right, and are they stable?</li>
-    <li>Permutation importance, effect plots and Shapley values, on two income features that move together.</li>
-    <li>Prepare: one question about the reasons a credit model should be allowed to give.</li>
+    <li>Officers see three reasons with every application. Can they be trusted?</li>
+    <li>Three ways to explain a model, tried on two income features that move together.</li>
   </ul>
-  <aside class="notes"><p>Close on claim 6 of the model card: "the reasons shown to officers are the causes of an applicant's risk". Tomorrow tests what the reasons are, if not causes.</p></aside>
+  <aside class="notes"><p>Close on claim 6 of the model card: "the reasons shown to officers are the causes of an applicant's risk". Tomorrow tests what the reasons are, if not causes. Tonight: write down one question about the reasons a credit model should be allowed to give.</p></aside>
 </section>
