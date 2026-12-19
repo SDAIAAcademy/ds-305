@@ -340,7 +340,7 @@
       "correct": [
         1
       ],
-      "explanation": "Points map to odds, so a scorecard is calibrated and scored like any model. Its costs are lost detail (few distinct scores, no interactions) and upkeep of hand-cut bins. Its reasons are exact for a given card, and it validates faster, not slower.",
+      "explanation": "Points map to odds, so a scorecard is calibrated and scored like any model. Its costs are lost detail (few distinct scores, no combined effects unless built) and upkeep of hand-cut bins. Its reasons are exact for a given card, and it validates faster, not slower.",
       "misconceptions": [
         "Points convert to odds and probabilities, so calibration and proper scores apply",
         "",

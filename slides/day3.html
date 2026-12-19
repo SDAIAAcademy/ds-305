@@ -34,7 +34,7 @@
     <tr><td>3</td><td>How much did each feature move this one prediction?</td><td><span class="frag" data-frag="c">Splits one prediction among the features</span></td></tr>
   </table>
   <div class="callout warn small mt-s frag"><b>None of them asks</b> what causes default. All three describe the model, on data that may have features moving together.</div>
-  <aside class="notes"><p>Read the three questions. Before each press let the room propose how one could answer the question with only the model and the holdout; the press shows the idea. Then ask: "An officer wants to know why people default. Which of the three answers that?" Press 4: none.</p><p>Built-in split-gain importances say what the trees used in training, not what matters on new data. Today's three methods are model-agnostic or exact, and each fails in its own way with correlated features. Tools are interchangeable: the scikit-learn inspection module, the SHAP library, DALEX; the labs use the course functions and LightGBM's own TreeSHAP.</p></aside>
+  <aside class="notes"><p>Read the three questions. Before each press let the room propose how one could answer the question with only the model and the holdout; the press shows the idea. Press 4: an officer will want to know why people default, and none of the three answers that.</p><p>Built-in split-gain importances say what the trees used in training, not what matters on new data. Today's three methods are model-agnostic or exact, and each fails in its own way with correlated features. Tools are interchangeable: the scikit-learn inspection module, the SHAP library, DALEX; the labs use the course functions and LightGBM's own TreeSHAP.</p></aside>
 </section>
 
 <section class="slide" data-label="Shuffle" id="permutation-idea" data-lo="LO3">
@@ -147,7 +147,7 @@
       <li class="frag">With bank inflow fixed, a high <b>v</b> means overstatement for most applicants.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Press 1: the question it answers. Press 2: when that is harmless. Ask: "Set everyone's declared income to 19,000. How does an applicant with an inflow of 4,000 now look to this model?" Press 3: like someone overstating their income.</p><p>The question PD answers is a what-if about the model's input, which is exactly where correlated features create rows that never occur.</p><p>Sources: scikit-learn user guide, partial dependence and individual conditional expectation.</p></aside>
+  <aside class="notes"><p>Press 1: the question it answers. Press 2: when that is harmless. Press 3: here it is not. Set everyone's declared income to 19,000, and an applicant with an inflow of 4,000 looks to this model like someone overstating their income.</p><p>The question PD answers is a what-if about the model's input, which is exactly where correlated features create rows that never occur.</p><p>Sources: scikit-learn user guide, partial dependence and individual conditional expectation.</p></aside>
 </section>
 
 <section class="slide" data-label="ALE" id="ale-idea" data-lo="LO3">
@@ -166,7 +166,7 @@
 
 <section class="slide" data-label="Two curves" id="pd-ale-disagree" data-lo="LO3">
   <div class="kicker">The same feature, twice</div>
-  <h2>Where do the two curves part, and by how much?</h2>
+  <h2>Declared income, drawn by both methods</h2>
   <table class="t small">
     <tr><th>Declared income (SAR)</th><th class="num">4,310</th><th class="num">7,290</th><th class="num">9,070</th><th class="num">11,650</th><th class="num">13,880</th><th class="num">18,930</th></tr>
     <tr><td>PD, centred at zero</td><td class="num">-0.036</td><td class="num">-0.055</td><td class="num">-0.033</td><td class="num">0.035</td><td class="num">0.073</td><td class="num">0.133</td></tr>
@@ -174,7 +174,7 @@
     <tr><td>PD rows outside the data</td><td class="num"><span class="frag" data-frag="b">75%</span></td><td class="num"><span class="frag" data-frag="b">29%</span></td><td class="num"><span class="frag" data-frag="b">17%</span></td><td class="num"><span class="frag" data-frag="b">17%</span></td><td class="num"><span class="frag" data-frag="b">27%</span></td><td class="num"><span class="frag" data-frag="b">53%</span></td></tr>
   </table>
   <p class="small mt-s frag">From 9,070 to 18,930 riyals PD rises by 0.166 and ALE by 0.106, in predicted default probability: 1.6 times as much.</p>
-  <aside class="notes"><p>Read the PD row: from 9,070 to 18,930 it climbs from -0.033 to 0.133. Ask: "Will ALE climb as much?" Press 1: no. Ask: "At which incomes are most PD rows fiction?" Press 2: at the ends. Press 3: the gap in one number.</p><p>From the Lab 3.2 solution run on 4,000 holdout applicants. The two agree best where few PD rows are impossible (the middle of the grid) and part at the top, where most are. The disagreement is not huge, and that is a fair finding too: the report says by how much the curves differ and why, rather than declaring PD wrong.</p></aside>
+  <aside class="notes"><p>Read the PD row: from 9,070 to 18,930 it climbs from -0.033 to 0.133. Ask: "Over the same stretch, how far does ALE climb? Write a number." Press 1: from -0.026 to 0.080, so 0.106. Ask: "Which end of the grid has the larger share of impossible PD rows?" Press 2: the low end, 75%, against 53% at the top. Press 3: the gap in one number.</p><p>From the Lab 3.2 solution run on 4,000 holdout applicants. The two part most at the top (0.053 apart), where 53% of the PD rows are impossible. At the bottom the centred curves happen to lie close (0.004 apart) although 75% are impossible. So the share of impossible rows warns about a point of the curve; it does not measure the gap. The disagreement is not huge, and that is a fair finding too: the report says by how much the curves differ and why, rather than declaring PD wrong.</p></aside>
 </section>
 
 <section class="slide" data-label="Count them" id="counting-impossible-rows" data-lo="LO3">

@@ -53,7 +53,7 @@
 </section>
 
 <section class="slide" data-label="The plus one" id="finite-sample-correction" data-lo="LO2">
-  <div class="kicker">One row more than you have</div>
+  <div class="kicker">The rank in the code</div>
   <h2>Why n + 1, and not n?</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 2.1 · step 2"><code class="language-python">def conformal_quantile(scores, alpha=0.1):
@@ -147,7 +147,7 @@
     </ul>
     <div class="card c-teal flat frag"><h4>A prediction set</h4><p class="small mb0">A <dfn>prediction set</dfn> holds the grades the model cannot rule out, so that 90% of sets contain the true grade. Its size is the doubt.</p></div>
   </div>
-  <aside class="notes"><p>Ask: "How often is the top grade right?" Remind the room that 72% of applicants pay on time, so always saying A is right for 72%. Press 1: 74.4%. Press 2: what the officer is not told. Press 3: the remedy. Then discuss: would the branch credit officers treat an applicant whose set is {A} the same as one whose set is {A, B, C}? They should not, and today they cannot tell them apart.</p><p>Grades in the holdout: A 72%, B 18%, C 10%.</p></aside>
+  <aside class="notes"><p>Ask: "How often is the top grade right?" Remind the room that 72% of applicants pay on time, so always saying A is right for 72%. Press 1: 74.4%. Press 2: what the officer is not told. Press 3: the remedy. Today the branch credit officers cannot tell an applicant whose set is {A} from one whose set is {A, B, C}. Discuss: "What should an officer do with a set of all three?" Keep the ideas for the slide on three grades.</p><p>Grades in the holdout: A 72%, B 18%, C 10%.</p></aside>
 </section>
 
 <section class="slide" data-label="LAC" id="lac-sets" data-lo="LO2">
@@ -168,7 +168,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
 </section>
 
 <section class="slide" data-label="APS" id="aps-sets" data-lo="LO2">
-  <div class="kicker">Sets that follow the doubt</div>
+  <div class="kicker">A second way to build sets</div>
   <h2><dfn data-term="adaptive prediction sets|APS">Adaptive prediction sets</dfn> (APS) add grades until their total passes q</h2>
   <div class="flow">
     <div class="step c-teal"><b>Sort</b>grades, most likely first</div>
@@ -181,7 +181,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
     <li class="frag">Unsure applicants, whose probabilities are spread, get larger sets.</li>
     <li class="frag">The random share makes coverage exact rather than too high.</li>
   </ul>
-  <aside class="notes"><p>Presses 1 and 2: the two steps. Ask: "One applicant is at 0.90, 0.06, 0.04, another at 0.40, 0.35, 0.25. Whose set is larger?" Press 3: the second. Press 4: why there is a random share.</p><p>APS is from Romano, Sesia and Candes. The course helper implements the randomised version with a fixed seed so runs repeat. Without randomisation APS over-covers, sometimes badly with three classes: the threshold can land at 1 and every set holds all three grades.</p><p>Sources: Romano, Sesia and Candes, Classification with Valid and Adaptive Coverage.</p></aside>
+  <aside class="notes"><p>Presses 1 and 2: the two steps. Ask: "Take q as 0.85 and leave the random share aside. One applicant is at 0.90, 0.06, 0.04, another at 0.40, 0.35, 0.25. How many grades does each get?" One, because 0.90 already passes; and three, because 0.75 does not. Press 3: the pattern. Press 4: why there is a random share.</p><p>APS is from Romano, Sesia and Candes. The course helper implements the randomised version with a fixed seed so runs repeat. Without randomisation APS over-covers, sometimes badly with three classes: the threshold can land at 1 and every set holds all three grades.</p><p>Sources: Romano, Sesia and Candes, Classification with Valid and Adaptive Coverage.</p></aside>
 </section>
 
 <section class="slide" data-label="Results" id="set-results" data-lo="LO2">
@@ -206,7 +206,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
     <div class="row"><span>C · default</span><div class="bar c-teal frag" data-frag="c" style="--w:44%"></div><span class="val frag" data-frag="c">44.9% / 43.0%</span></div>
   </div>
   <p class="small mt-s frag">More than half the defaulters are missed. The 90% is reached by over-covering the 72% who pay on time.</p>
-  <aside class="notes"><p>This is the most important slide of the session. Take a vote on the heading, then press once per grade: A, B, C. Before press 3 let the room say a number for the defaulters. Press 4: how the average was reached.</p><p>Neither method promises coverage within a grade. If the decision is about defaulters, the guarantee that matters is class-conditional: one threshold per true grade, computed from calib rows of that grade. Participants meet the same idea for groups of applicants in Session 3.</p></aside>
+  <aside class="notes"><p>This is the most important slide of the session. Take a vote on the heading. Press 1: A, on time. Press 2: B, late. Ask for a number for the defaulters. Press 3: C, default. Press 4: how the average was reached.</p><p>Neither method promises coverage within a grade. If the decision is about defaulters, the guarantee that matters is class-conditional: one threshold per true grade, computed from calib rows of that grade. Participants meet the same idea for groups of applicants in Session 3.</p></aside>
 </section>
 
 <section class="slide" data-label="Three grades" id="set-size-as-doubt" data-lo="LO2">
@@ -269,7 +269,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
     <tr><td>Large, above 25,000</td><td class="num">382</td><td class="num"><span class="frag" data-frag="a">76.7%</span></td><td class="num"><span class="frag" data-frag="b">16,268</span></td></tr>
   </table>
   <p class="small mt-s frag">By region, the Northern region is lowest: 87.2% on 78 defaults, too few to call it a finding on its own.</p>
-  <aside class="notes"><p>Compare with the room's predictions. Press 1: large loans, at 76.7%. Why? Losses are a share of the loan, so their spread grows with the loan; the generator plants exactly that, and adds extra spread in the North. Press 2: the widths are nearly the same for medium and large; small loans' are smaller only because the interval is clipped at zero. Press 3: the regions.</p><p>From Lab 2.3 step 1. First reading AI-off. The overall 91% is an average of near-certainty and three in four.</p></aside>
+  <aside class="notes"><p>Compare with the room's predictions. Press 1: large loans, at 76.7%. Give the reason: losses are a share of the loan, so their spread grows with the loan; the generator plants exactly that, and adds extra spread in the North. Press 2: the widths are nearly the same for medium and large; small loans' are smaller only because the interval is clipped at zero. Press 3: the regions.</p><p>From Lab 2.3 step 1. First reading AI-off. The overall 91% is an average of near-certainty and three in four.</p></aside>
 </section>
 
 <section class="slide" data-label="Per group" id="group-conditional-conformal" data-lo="LO2">

@@ -132,7 +132,7 @@
           "title": "Proper scores and recalibration maps",
           "outcomes": [
             "Score probabilities with the Brier score and log loss against the base-rate forecast",
-            "Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample",
+            "Read reliability bins and the Brier decomposition, and trace what they show to its cause in the metadata",
             "Choose between a Platt and an isotonic map and state what no map can repair"
           ],
           "lo": [
@@ -168,7 +168,7 @@
             ],
             "stretch": "Fit both maps on only 500 calib rows and compare them again"
           },
-          "summary": "Proper scores against the base rate show what AUC hides; a map fitted on held-out rows repairs part of it"
+          "summary": "Score the probabilities against the base rate, read them in bins, then fit and choose a repair map"
         },
         {
           "title": "Scorecards when reasons must be given",
@@ -252,7 +252,7 @@
             ],
             "stretch": "Run the same table for gender and channel and say which gap you would report"
           },
-          "summary": "Calibrated on average can hide a group the model never saw; each group's gap needs its interval"
+          "summary": "The repaired probabilities are checked again by region and by age band, each rate with its interval"
         }
       ],
       "subtitle": "Read the package as a validator, score and repair its probabilities, benchmark it against a scorecard that gives reasons, and check the repair in every group"
@@ -303,7 +303,7 @@
             ],
             "stretch": "Repeat over 100 random calib and test splits and plot the coverage you get"
           },
-          "summary": "Split conformal prediction turns any regression into intervals with 90% coverage, as long as the rows are exchangeable"
+          "summary": "Split conformal prediction turns any regression into intervals with 90% coverage, as long as one condition holds"
         },
         {
           "title": "Prediction sets",
@@ -430,7 +430,7 @@
             ],
             "stretch": "Replay the schedules with outcomes known six months late"
           },
-          "summary": "Ranking, level and coverage decay at different speeds; the cadence is a cost decision"
+          "summary": "Ranking, level and coverage are followed as a model ages; how often to retrain is a cost decision"
         }
       ],
       "subtitle": "Wrap the loss model and the grade model in conformal intervals and prediction sets, test the guarantee by group, then measure how fast a model's evidence decays and choose a retraining cadence"
@@ -668,7 +668,7 @@
           "outcomes": [
             "Find the slice and the month where performance fell",
             "Check feature distributions, coverage and explanations in that slice",
-            "Replay the same applications through the training and serving paths to tell a broken path from a changed population",
+            "Replay the same applications through the training and serving paths and read the pattern of differences",
             "Write a memo that names one cause and one action"
           ],
           "lo": [
@@ -927,6 +927,7 @@
     "Aggregation Bias",
     "Evaluation Bias",
     "population stability index|PSI",
+    "Model Drift",
     "Concept Drift",
     "Measurement Bias",
     "training-serving skew",
