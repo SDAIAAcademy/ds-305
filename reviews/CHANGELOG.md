@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+- Pacing: every teaching slide now builds up in steps, the notes follow the presses, and each question comes before its answer. Questions replace many headings that gave the result away. Slide ids, outcome tags, answer keys and measured numbers are unchanged.
+- New slides on Day 1: `course-map` and `course-assumes`, a short refresher of what the course relies on. Each technical term is defined once, where it is first needed; `course.json` lists the terms.
+- Order: `exchangeability` follows `finite-sample-correction` (Day 2, session 1); `partial-is-wrong` comes before `package-scored` (Day 4, session 3).
+- Earlier courses are no longer presumed on the slides: calibration and intervals are recalled in a line. The introductions of Labs 1.2 and 1.4 were reworded to match; the lab code is unchanged.
+- Practice questions: three explanations or comments reworded so that they use no term before it is taught; one wrong option of the checkpoint `check-scorecard` reworded. No key changed.
+- Closing slide: the next courses are DS-309 and DS-404.
+
 ## 2027.3.1 (2026-12-15)
 
 - Day 1, session 4: the notes of `calibration-by-region`, the first use of the Wilson interval, now say that DS-309 teaches it and why it suits a proportion (it stays inside 0 to 1 and keeps its coverage for small groups). The interval is used here as a tool; DS-309 is not a prerequisite.

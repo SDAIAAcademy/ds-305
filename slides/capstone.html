@@ -20,12 +20,12 @@
   <div class="cols cols-2">
     <ul class="bullets small">
       <li><b>Package.</b> The top-up package or the farm package from <code>labs/capstone/</code>, or a peer's model with its card, data and a later batch.</li>
-      <li><b>The week, repeated.</b> Recompute the claims, calibration, intervals and sets, explanation stability, the subgroup table, the later batch, the checklist.</li>
-      <li><b>The decision.</b> Fit, fit with conditions or not fit, with owned conditions and named human review.</li>
+      <li class="frag"><b>The week, repeated.</b> Recompute the claims, calibration, intervals and sets, explanation stability, the subgroup table, the later batch, the checklist.</li>
+      <li class="frag"><b>The decision.</b> Fit, fit with conditions or not fit, with owned conditions and named human review.</li>
     </ul>
-    <div class="card c-teal flat"><h4>Submission</h4><p class="small mb0">A link to a public GitHub repository holding the validation notebooks, the run logs, and a README that reports calibration, coverage, explanation stability, subgroup findings and the decision.</p></div>
+    <div class="card c-teal flat frag"><h4>Submission</h4><p class="small mb0">A link to a public GitHub repository holding the validation notebooks, the run logs, and a README that reports calibration, coverage, explanation stability, subgroup findings and the decision.</p></div>
   </div>
-  <aside class="notes"><p>The course functions in labs/lending.py work on both packages: pass the package folder to U.model and read its CSV files directly, as Lab 4.4 does. A peer's package needs the same parts; agree it with the trainer by the end of Day 4. The data are synthetic, so public repositories are fine.</p></aside>
+  <aside class="notes"><p>Press 1: the work. Press 2: the decision. Press 3: what to hand in.</p><p>The course functions in labs/lending.py work on both packages: pass the package folder to U.model and read its CSV files directly, as Lab 4.4 does. A peer's package needs the same parts; agree it with the trainer by the end of Day 4. The data are synthetic, so public repositories are fine.</p></aside>
 </section>
 
 <section class="slide" data-label="Report" id="report-sections" data-lo="LO1 LO2 LO3 LO4 LO5 LO6">
@@ -63,11 +63,11 @@
   <h2>Eight minutes before the committee, then four minutes of questions</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>2 min · the package</h4><p class="small mb0">What it claims, and which claims failed on your numbers.</p></div>
-    <div class="card c-cyan"><h4>4 min · the findings</h4><p class="small mb0">The high findings, each with its evidence; the later batch's cause.</p></div>
-    <div class="card c-coral"><h4>2 min · the decision</h4><p class="small mb0">The decision, the conditions and their owners.</p></div>
+    <div class="card c-cyan frag"><h4>4 min · the findings</h4><p class="small mb0">The high findings, each with its evidence; the later batch's cause.</p></div>
+    <div class="card c-coral frag"><h4>2 min · the decision</h4><p class="small mb0">The decision, the conditions and their owners.</p></div>
   </div>
-  <div class="callout note small mt"><b>The panel plays the committee.</b> In the questions it picks one finding and you rerun the cell that produced it.</div>
-  <aside class="notes"><p>Also expect "why not approve it as it is?" and "who will review these applicants?". Panel questions that separate strong from weak: Which of your findings would you drop if challenged, and why? What would change your decision? Show me the cell that produced this number. If the later batch's cause was not found, a clear account of what was ruled out still scores.</p></aside>
+  <div class="callout note small mt frag"><b>The panel plays the committee.</b> In the questions it picks one finding and you rerun the cell that produced it.</div>
+  <aside class="notes"><p>Press 1: the findings. Press 2: the decision. Press 3: what the panel does. Also expect "why not approve it as it is?" and "who will review these applicants?". Panel questions that separate strong from weak: Which of your findings would you drop if challenged, and why? What would change your decision? Show me the cell that produced this number. If the later batch's cause was not found, a clear account of what was ruled out still scores.</p></aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -110,10 +110,10 @@
   <h2>What the validations showed</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Found by most</h4><p class="small mb0">Which planted problem did nearly everyone find, and with what evidence?</p></div>
-    <div class="card c-coral"><h4>Missed by most</h4><p class="small mb0">Which one was quieter, and which check would have caught it?</p></div>
-    <div class="card c-purple"><h4>Best condition</h4><p class="small mb0">Whose condition would you send to a real committee unchanged?</p></div>
+    <div class="card c-coral frag"><h4>Missed by most</h4><p class="small mb0">Which one was quieter, and which check would have caught it?</p></div>
+    <div class="card c-purple frag"><h4>Best condition</h4><p class="small mb0">Whose condition would you send to a real committee unchanged?</p></div>
   </div>
-  <aside class="notes"><p>Fill these in from your scoring notes during the last break. The answer key in labs/solutions/answer_key.md lists each package's planted problems: reveal them now. Name participants for strengths; keep gaps anonymous.</p></aside>
+  <aside class="notes"><p>One question at a time: the first is on the slide; presses 1 and 2 bring the others. Let the room answer before you do. Fill in your own answers from your scoring notes during the last break. The answer key in labs/solutions/answer_key.md lists each package's planted problems: reveal them now. Name participants for strengths; keep gaps anonymous.</p></aside>
 </section>
 
 <section class="slide" id="what-next" data-label="After the course">
@@ -121,10 +121,10 @@
   <h2>Keep going</h2>
   <ul class="bullets">
     <li><b>Follow-up task.</b> A one-page checklist review of a model from your workplace, or a published one, against the twelve items of Lab 4.3.</li>
-    <li><b>Keep the repository.</b> It is the evidence the DS Associate badge looks at.</li>
-    <li><b>Next Academy course:</b> DS-309, fairness mitigation and documentation, takes this week's findings to their remedies.</li>
+    <li><b>Keep the repository.</b> It shows how you reach a decision from evidence.</li>
+    <li><b>Next courses:</b> DS-309 takes the subgroup findings to their remedies; DS-404 takes coverage to a population that shifts.</li>
   </ul>
-  <aside class="notes"><p>The follow-up task is tracked; tell participants when it is due and where to submit it. An item that a published model's documentation cannot settle is marked missing, with the evidence that would settle it.</p></aside>
+  <aside class="notes"><p>DS-404 also expects DS-304. The follow-up task is tracked; tell participants when it is due and where to submit it. An item that a published model's documentation cannot settle is marked missing, with the evidence that would settle it.</p></aside>
 </section>
 
 <section class="slide dark" id="thanks" data-label="Thank you">

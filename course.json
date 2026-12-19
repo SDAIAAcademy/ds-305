@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-305",
   "code": "DS-305",
-  "version": "2027.3.1",
+  "version": "2027.4.0",
   "lang": "en",
   "title": {
     "en": "Uncertainty, Interpretability and Model Validation",
@@ -126,7 +126,7 @@
             ],
             "stretch": "Find out on which rows the developers measured their AUC, and say why it is higher"
           },
-          "summary": "Validation is evidence on conceptual soundness, outcomes and monitoring, and each claim in a model card is supported, unsupported or untestable"
+          "summary": "Validation is evidence of three kinds, and each claim in a model card is supported, unsupported or untestable"
         },
         {
           "title": "Proper scores and recalibration maps",
@@ -168,7 +168,7 @@
             ],
             "stretch": "Fit both maps on only 500 calib rows and compare them again"
           },
-          "summary": "Proper scores against the base rate show what AUC hides; a map fitted on held-out rows repairs the level, not the ranking"
+          "summary": "Proper scores against the base rate show what AUC hides; a map fitted on held-out rows repairs part of it"
         },
         {
           "title": "Scorecards when reasons must be given",
@@ -210,7 +210,7 @@
             ],
             "stretch": "Add business type as a fifth characteristic and see whether the gap moves"
           },
-          "summary": "Where reasons are owed to applicants, a scorecard that matches the boosted model within noise is the defensible choice"
+          "summary": "Where reasons are owed to applicants, a scorecard is compared with the boosted model on the same rows before one is recommended"
         },
         {
           "title": "Calibration by subgroup",
@@ -387,7 +387,7 @@
             ],
             "stretch": "Scale the residuals by the predicted loss and compare with the group-conditional repair"
           },
-          "summary": "The 90% is an average over everyone: large loans and the Northern region can sit far below it, and a group-conditional variant repairs that"
+          "summary": "The 90% is an average over everyone: a group can sit far below it, and a group-conditional variant repairs that"
         },
         {
           "title": "Decay and retraining cadence",
@@ -430,7 +430,7 @@
             ],
             "stretch": "Replay the schedules with outcomes known six months late"
           },
-          "summary": "Ranking, level and coverage decay at different speeds; the cadence is a cost decision bounded by validation time"
+          "summary": "Ranking, level and coverage decay at different speeds; the cadence is a cost decision"
         }
       ],
       "subtitle": "Wrap the loss model and the grade model in conformal intervals and prediction sets, test the guarantee by group, then measure how fast a model's evidence decays and choose a retraining cadence"
@@ -623,7 +623,7 @@
           "title": "Subgroup validation",
           "outcomes": [
             "Tabulate calibration, coverage and error by subgroup in one table",
-            "Put AE-201's slice interval on every gap before flagging it",
+            "Put an interval on every gap before flagging it",
             "Tag each gap with a bias type from the SDAIA AI Bias Reference Guide"
           ],
           "lo": [
@@ -871,6 +871,66 @@
         "model cards"
       ]
     }
+  ],
+  "terms": [
+    "calib",
+    "holdout",
+    "boosted model",
+    "AUC",
+    "calibrated|calibration|miscalibration|miscalibrated",
+    "logistic regression",
+    "log-odds",
+    "Conceptual soundness",
+    "Outcome analysis",
+    "model card",
+    "in-sample",
+    "proper score",
+    "Brier score",
+    "Log loss",
+    "base-rate forecast",
+    "Reliability bins",
+    "expected calibration error|ECE",
+    "Brier decomposition",
+    "recalibration map|recalibration|recalibrated|recalibrate|recalibrating",
+    "Platt scaling|Platt",
+    "isotonic regression|isotonic",
+    "scorecard",
+    "monotone",
+    "bootstrap",
+    "95% interval",
+    "paired interval",
+    "Wilson interval",
+    "coverage",
+    "split conformal prediction|split conformal|conformal prediction|conformal",
+    "exchangeable|exchangeability",
+    "marginal coverage|marginal",
+    "prediction set",
+    "LAC",
+    "adaptive prediction sets|APS",
+    "Conditional coverage",
+    "group-conditional|Mondrian",
+    "decay|decays|decayed",
+    "retraining cadence|cadence",
+    "permutation importance",
+    "correlation|correlated|correlates|correlate",
+    "grouped importance",
+    "causal lever",
+    "partial dependence|PD",
+    "accumulated local effects|ALE",
+    "ICE curve|ICE|individual conditional expectation",
+    "interaction|interacting",
+    "Shapley values",
+    "base value",
+    "Stability panel",
+    "protected attribute",
+    "proxy",
+    "Aggregation Bias",
+    "Evaluation Bias",
+    "population stability index|PSI",
+    "Concept Drift",
+    "Measurement Bias",
+    "training-serving skew",
+    "Automation Bias"
   ],
   "sources": [
     {
