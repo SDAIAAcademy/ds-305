@@ -137,12 +137,17 @@ uv run jupyter lab</code></pre>
     <div class="bars">
       <div class="row"><span>Claimed in the card</span><div class="bar c-coral" style="--w:86%"></div><span class="val">0.864</span></div>
       <div class="row"><span>On the holdout</span><div class="bar c-teal frag" data-frag="a" style="--w:76%"></div><span class="val frag" data-frag="a">0.755</span></div>
-      <div class="row frag" data-frag="c"><span>On the training rows</span><div class="bar c-amber" style="--w:86%"></div><span class="val">0.858</span></div>
     </div>
     <ul class="bullets small">
       <li class="frag" data-frag="b">The developers held out 4,000 rows, measured, then <b>retrained on all rows</b> and shipped that model.</li>
       <li class="frag" data-frag="c">The shipped model has learned from those 4,000 rows: its 0.864 is an <dfn>in-sample</dfn> number.</li>
     </ul>
+  </div>
+  <div class="cols cols-2 mt-s">
+    <div class="bars">
+      <div class="row frag" data-frag="c"><span>On the training rows</span><div class="bar c-amber" style="--w:86%"></div><span class="val">0.858</span></div>
+    </div>
+    <div></div>
   </div>
   <aside class="notes"><p>Ask each person to write down the holdout AUC they expect. Press 1: 0.755. Ask: "The developers did hold rows out. How can both numbers be honest?" Press 2: they retrained afterwards. Press 3: the training rows give 0.858, close to the claim, because the 4,000 rows are training rows for the model that shipped.</p><p>Numbers from Lab 1.1 (solution run). This is the most common way a headline number goes wrong: the evaluation was honest, then the model changed. The fix is not to forbid retraining on all rows; it is to state that the reported number belongs to a different model, and to validate the one that ships.</p></aside>
 </section>

@@ -72,15 +72,15 @@
   <div class="kicker">The income pair</div>
   <h2>Two incomes move together. What does shuffling one of them do?</h2>
   <div class="cols cols-2">
-    <div class="stack">
-      <div class="stat"><div class="big">0.84</div><div class="lbl">correlation of log declared income and log bank inflow</div></div>
-      <div class="stat frag" data-frag="b"><div class="big">36%</div><div class="lbl">of rows outside the real declared-to-inflow range after shuffling declared income</div></div>
-    </div>
     <ul class="bullets small">
       <li class="frag" data-frag="a">98% of real applicants declare between 0.72 and 2.36 times their bank inflow.</li>
       <li class="frag" data-frag="b">After the shuffle, a row may declare 20,000 against an inflow of 4,000. Nobody does.</li>
       <li class="frag">The model reads that as overstatement and predicts high risk: importance measures its reaction to fiction.</li>
     </ul>
+    <div class="stack">
+      <div class="stat"><div class="big">0.84</div><div class="lbl">correlation of log declared income and log bank inflow</div></div>
+      <div class="stat frag" data-frag="b"><div class="big">36%</div><div class="lbl">of rows outside the real declared-to-inflow range after shuffling declared income</div></div>
+    </div>
   </div>
   <div class="callout recap small mt-s"><b>Recap.</b> <dfn data-term="correlation|correlated|correlates|correlate">Correlation</dfn> runs from -1 to 1; near 1, two features rise together.</div>
   <aside class="notes"><p>Start from the recap line and the 0.84. Press 1: how real applicants look. Ask: "Shuffle declared income alone. Give me one row you might get." Press 2: 36% of rows fall outside the real range. Press 3: what the importance then measures.</p><p>This is the extrapolation problem named by Hooker, Mentch and Zhou: unrestricted permutation forces the model to predict outside the data. Overstatement is a real risk signal in these data (the generator plants it), so the model is right to react; the importance number is simply not about the feature alone.</p><p>Sources: Hooker, Mentch and Zhou, Unrestricted Permutation forces Extrapolation.</p></aside>

@@ -169,10 +169,10 @@
   <p class="small">The <dfn data-term="population stability index|PSI">population stability index</dfn> (PSI) compares two distributions: below 0.1 little change, above 0.25 large.</p>
   <div class="cols cols-2">
     <div class="bars">
-      <div class="row frag" data-frag="b"><span>bank_inflow</span><div class="bar c-coral" style="--w:100%"></div><span class="val">8.28</span></div>
-      <div class="row frag" data-frag="a"><span>declared_income</span><div class="bar c-teal" style="--w:2%"></div><span class="val">0.037</span></div>
-      <div class="row frag" data-frag="a"><span>loan_amount</span><div class="bar c-teal" style="--w:1%"></div><span class="val">0.016</span></div>
-      <div class="row frag" data-frag="a"><span>five others</span><div class="bar c-teal" style="--w:1%"></div><span class="val">below 0.011</span></div>
+      <div class="row frag" data-frag="a"><span>bank_inflow</span><div class="bar c-coral" style="--w:100%"></div><span class="val">8.28</span></div>
+      <div class="row frag" data-frag="b"><span>declared_income</span><div class="bar c-teal" style="--w:2%"></div><span class="val">0.037</span></div>
+      <div class="row frag" data-frag="b"><span>loan_amount</span><div class="bar c-teal" style="--w:1%"></div><span class="val">0.016</span></div>
+      <div class="row frag" data-frag="b"><span>five others</span><div class="bar c-teal" style="--w:1%"></div><span class="val">below 0.011</span></div>
     </div>
     <ul class="bullets small">
       <li class="frag">Median app bank inflow: 8,065 SAR in January, <b>8.14</b> in March.</li>
@@ -186,9 +186,9 @@
   <h2>The explanations changed before anyone read the outcomes</h2>
   <table class="t small">
     <tr><th>Slice</th><th class="num">Bank inflow is the top reason</th><th class="num">Loss coverage</th></tr>
+    <tr><td>2025, app from March</td><td class="num"><span class="frag" data-frag="a">98.4%</span></td><td class="num"><span class="frag" data-frag="b">94.8%</span></td></tr>
     <tr><td>Holdout, app</td><td class="num">21.6%</td><td class="num"><span class="frag" data-frag="b">92.4%</span></td></tr>
     <tr><td>2025, branch</td><td class="num">15.9%</td><td class="num"><span class="frag" data-frag="b">88.1%</span></td></tr>
-    <tr><td>2025, app from March</td><td class="num"><span class="frag" data-frag="a">98.4%</span></td><td class="num"><span class="frag" data-frag="b">94.8%</span></td></tr>
   </table>
   <div class="callout tip small mt-s frag"><b>Use it.</b> Reasons exist on the day of scoring, outcomes twelve months later: a sudden change in reasons is an early alarm.</div>
   <aside class="notes"><p>Ask: "For how many app applicants is bank inflow now the top reason?" Press 1: almost all. Ask: "Would the loss intervals have raised the alarm?" Press 2: no, their coverage barely moves, because the loss model relies on bank inflow less. Different monitors see different failures. Press 3: what to watch. Lab 4.2, step 3.</p></aside>
