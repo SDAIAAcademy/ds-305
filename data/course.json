@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:49Z",
-    "version": "2027.3.1",
-    "commit": "208c0f0"
+    "at": "2026-12-20T01:35:46Z",
+    "version": "2027.4.0",
+    "commit": "c7ae623"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-305",
     "code": "DS-305",
-    "version": "2027.3.1",
+    "version": "2027.4.0",
     "title": "Uncertainty, Interpretability and Model Validation",
     "tagline": "Produce the evidence an independent validator needs: calibrated probabilities, intervals with guarantees, honest explanations and a fit-for-use decision",
     "description": "Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For a fictional community microfinance lender (the case organisation), they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.",
@@ -107,7 +107,7 @@
             "n": 1,
             "label": "Session 1",
             "title": "What a validator needs",
-            "summary": "Validation is evidence on conceptual soundness, outcomes and monitoring, and each claim in a model card is supported, unsupported or untestable",
+            "summary": "Validation is evidence of three kinds, and each claim in a model card is supported, unsupported or untestable",
             "outcomes": [
               "Name the three kinds of evidence an independent validation must produce",
               "Separate a claim the data can test from one it cannot",
@@ -152,10 +152,10 @@
             "n": 2,
             "label": "Session 2",
             "title": "Proper scores and recalibration maps",
-            "summary": "Proper scores against the base rate show what AUC hides; a map fitted on held-out rows repairs the level, not the ranking",
+            "summary": "Score the probabilities against the base rate, read them in bins, then fit and choose a repair map",
             "outcomes": [
               "Score probabilities with the Brier score and log loss against the base-rate forecast",
-              "Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample",
+              "Read reliability bins and the Brier decomposition, and trace what they show to its cause in the metadata",
               "Choose between a Platt and an isotonic map and state what no map can repair"
             ],
             "lo": [
@@ -197,7 +197,7 @@
             "n": 3,
             "label": "Session 3",
             "title": "Scorecards when reasons must be given",
-            "summary": "Where reasons are owed to applicants, a scorecard that matches the boosted model within noise is the defensible choice",
+            "summary": "Where reasons are owed to applicants, a scorecard is compared with the boosted model on the same rows before one is recommended",
             "outcomes": [
               "Build a points scorecard from binned, monotone characteristics, with 20 points to double the odds",
               "Read an applicant's reasons straight from the points",
@@ -242,7 +242,7 @@
             "n": 4,
             "label": "Session 4",
             "title": "Calibration by subgroup",
-            "summary": "Calibrated on average can hide a group the model never saw; each group's gap needs its interval",
+            "summary": "The repaired probabilities are checked again by region and by age band, each rate with its interval",
             "outcomes": [
               "Break calibration down by a grouping column with an interval for each group",
               "Name the worst group and the evidence that it is not chance",
@@ -302,7 +302,7 @@
             "n": 1,
             "label": "Session 1",
             "title": "Conformal intervals",
-            "summary": "Split conformal prediction turns any regression into intervals with 90% coverage, as long as the rows are exchangeable",
+            "summary": "Split conformal prediction turns any regression into intervals with 90% coverage, as long as one condition holds",
             "outcomes": [
               "Compute the split conformal threshold with its finite-sample correction",
               "Wrap a fitted regression in intervals and check coverage on new rows",
@@ -392,7 +392,7 @@
             "n": 3,
             "label": "Session 3",
             "title": "Coverage by group",
-            "summary": "The 90% is an average over everyone: large loans and the Northern region can sit far below it, and a group-conditional variant repairs that",
+            "summary": "The 90% is an average over everyone: a group can sit far below it, and a group-conditional variant repairs that",
             "outcomes": [
               "Measure coverage and width by subgroup",
               "Explain why marginal coverage says nothing about a group",
@@ -437,9 +437,9 @@
             "n": 4,
             "label": "Session 4",
             "title": "Decay and retraining cadence",
-            "summary": "Ranking, level and coverage decay at different speeds; the cadence is a cost decision bounded by validation time",
+            "summary": "Ranking, level and coverage are followed as a model ages; how often to retrain is a cost decision",
             "outcomes": [
-              "Measure AUC, calibration in the large and interval coverage by the model's age",
+              "Measure AUC, level (mean predicted against observed rate) and interval coverage by the model's age",
               "Tell what recalibration fixes from what only retraining fixes",
               "Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action"
             ],
@@ -697,7 +697,7 @@
             "summary": "Calibration, coverage and error by subgroup are validation evidence, and each gap gets a cause and a bias type from the national guide",
             "outcomes": [
               "Tabulate calibration, coverage and error by subgroup in one table",
-              "Put AE-201's slice interval on every gap before flagging it",
+              "Put an interval on every gap before flagging it",
               "Tag each gap with a bias type from the SDAIA AI Bias Reference Guide"
             ],
             "lo": [
@@ -745,7 +745,7 @@
             "outcomes": [
               "Find the slice and the month where performance fell",
               "Check feature distributions, coverage and explanations in that slice",
-              "Replay the same applications through the training and serving paths to tell a broken path from a changed population",
+              "Replay the same applications through the training and serving paths and read the pattern of differences",
               "Write a memo that names one cause and one action"
             ],
             "lo": [

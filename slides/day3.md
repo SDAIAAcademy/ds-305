@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -36,7 +36,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 2*
 
-**Question:** The package's loss intervals cover 91% of holdout defaults and 77% of loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence belongs in the report?
+**Question:** The package's loss intervals cover 91% of holdout defaults and 77% of defaults on loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68.
 
 - A. Every loan's interval holds 90% of the time
 - B. Coverage holds overall, not for large loans, and says nothing about ranking
@@ -59,17 +59,17 @@ Course map: Day 3 of 4, session 1 of 4
 
 *Explanations*
 
-| Method | Its question | Session |
+| Session | Its question | What it does |
 | --- | --- | --- |
-| Permutation importance | How much worse does the model do without this feature? | 1 |
-| Partial dependence, ALE | How does the prediction change as this feature changes? | 2 |
-| Shapley values | How much did each feature move this one prediction? | 3 |
+| 1 | How much worse does the model do without this feature? | Scrambles one column |
+| 2 | How does the prediction change as this feature changes? | Moves one feature and watches |
+| 3 | How much did each feature move this one prediction? | Splits one prediction among the features |
 
 > **None of them asks** what causes default. All three describe the model, on data that may have features moving together.
 
 #### [day3#permutation-idea] Shuffle one column on the holdout and measure how much worse the predictions get
 
-*Permutation importance*
+*Doing without one feature*
 
 ```python
 # file: Lab 3.1 · step 1
@@ -79,13 +79,13 @@ def rise_one(df, col, rng):
     return log_loss(y, predict(d)) - base
 ```
 
-- On the **holdout**: importance for new applicants, not memorised noise.
-- On the validator's model: the package with the Platt repair, log loss 0.284.
-- One shuffle is one draw: repeat and report the spread.
+- The rise in log loss is the feature's permutation importance. Base: 0.284, the package after Platt.
+- On the **holdout**: what matters for new applicants, not memorised noise.
+- One shuffle is one draw: repeat and report the spread. A small fall is chance.
 
-#### [day3#importance-with-spread] Two income features lead; the last two cannot be told from zero
+#### [day3#importance-with-spread] Which features does the package lean on?
 
-*Lab 3.1 · ten repeats*
+*Ten features, ten repeats each*
 
 | Item | Value |
 | --- | --- |
@@ -96,20 +96,22 @@ def rise_one(df, col, rng):
 | prior_missed | 0.009 |
 | household_size, channel | range includes 0 |
 
-#### [day3#shuffle-creates-impossible] Shuffling one income creates applicants who do not exist
+#### [day3#shuffle-creates-impossible] Two incomes move together. What does shuffling one of them do?
 
-*The correlated pair*
+*The income pair*
+
+- 98% of real applicants in the holdout declare between 0.72 and 2.36 times their bank inflow.
+- After the shuffle, a row may declare 20,000 against an inflow of 4,000. Nobody does.
+- The model reads that as overstatement and predicts high risk: importance measures its reaction to fiction.
 
 - **0.84** correlation of log declared income and log bank inflow
 - **36%** of rows outside the real declared-to-inflow range after shuffling declared income
 
-- 98% of real applicants declare between 0.72 and 2.36 times their bank inflow.
-- Shuffle declared income alone and a third of rows declare 20,000 against an inflow of 4,000.
-- The model reads that as overstatement and predicts high risk: importance measures its reaction to fiction.
+> **Recap.** Correlation runs from -1 to 1; near 1, two features rise together.
 
-#### [day3#grouped-permutation] Shuffled together, the pair matters less than either one alone
+#### [day3#grouped-permutation] Shuffle both incomes together: does the loss rise more, or less?
 
-*Lab 3.1 · step 4*
+*One shuffle for the pair*
 
 | Shuffled | Rise in log loss | Range over 10 repeats |
 | --- | --- | --- |
@@ -119,7 +121,7 @@ def rise_one(df, col, rng):
 
 > **For the report.** Give features that travel together one grouped importance. Do not rank them against each other.
 
-#### [day3#what-importance-may-say] Importance is not a causal lever
+#### [day3#what-importance-may-say] Importance is not a causal lever: something you change to change defaults
 
 *Writing it up*
 
@@ -166,9 +168,9 @@ Write permutation importance on the holdout with ten repeats, report the spread,
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#partial-dependence-idea] Partial dependence sets everyone's value to the same number and averages
+#### [day3#partial-dependence-idea] Partial dependence (PD) sets everyone's value to the same number and averages
 
-*Partial dependence*
+*One value for everyone*
 
 ```python
 # file: Lab 3.2 · step 1
@@ -182,9 +184,9 @@ for v in grid:
 - Fine when the feature is independent of the others.
 - With bank inflow fixed, a high **v** means overstatement for most applicants.
 
-#### [day3#ale-idea] ALE moves each applicant only a little, inside their own bin
+#### [day3#ale-idea] Accumulated local effects (ALE) move each applicant only a little, inside their own bin
 
-*Accumulated local effects*
+*Small, local moves*
 
 1. **1 · Bin** Cut declared income at the grid values
 2. **2 · Nudge** Move only that bin's applicants from its lower to its upper edge
@@ -192,17 +194,17 @@ for v in grid:
 
 Every prediction is for a nearby, realistic applicant: their bank inflow already matches an income in that bin.
 
-#### [day3#pd-ale-disagree] Both curves rise above 10,000 riyals; partial dependence rises 1.6 times as much
+#### [day3#pd-ale-disagree] Declared income, drawn by both methods
 
-*Lab 3.2*
+*The same feature, twice*
 
-| Declared income (SAR) | 4,310 | 7,290 | 9,070 | 11,650 | 13,880 | 18,930 |
+| Declared income (SAR), six of ten grid values | 4,310 | 7,290 | 9,070 | 11,650 | 13,880 | 18,930 |
 | --- | --- | --- | --- | --- | --- | --- |
-| PD, centred | -0.036 | -0.055 | -0.033 | 0.035 | 0.073 | 0.133 |
-| ALE, centred | -0.032 | -0.032 | -0.026 | 0.012 | 0.047 | 0.080 |
+| PD, centred at zero | -0.036 | -0.055 | -0.033 | 0.035 | 0.073 | 0.133 |
+| ALE, centred at zero | -0.032 | -0.032 | -0.026 | 0.012 | 0.047 | 0.080 |
 | PD rows outside the data | 75% | 29% | 17% | 17% | 27% | 53% |
 
-From 9,070 to 18,930 riyals: PD rises by 0.166, ALE by 0.106 (change in predicted default probability).
+From 9,070 to 18,930 riyals PD rises by 0.166 and ALE by 0.106, in predicted default probability: 1.6 times as much.
 
 #### [day3#counting-impossible-rows] Count the rows a curve was built from that no real applicant resembles
 
@@ -214,21 +216,20 @@ From 9,070 to 18,930 riyals: PD rises by 0.166, ALE by 0.106 (change in predicte
 
 > **A habit for any effect plot.** Report, under the plot, the share of evaluated rows outside the data.
 
-#### [day3#ice-curves] Individual curves show who the average hides
+#### [day3#ice-curves] An ICE curve is one applicant's partial dependence; PD is their average
 
 *Behind the average*
 
 **37 of 50** applicants whose predicted risk moves more than 10 points across the grid
 
-- An ICE curve is one applicant's partial dependence.
-- Their average is the PD curve.
-- The curves are not parallel: how much a declared income moves risk depends on the applicant's own bank inflow, through the overstatement signal.
+- The curves are not parallel: how much a declared income moves risk depends on the applicant's own bank inflow.
+- That is an interaction: a single curve misdescribes many applicants.
 
-#### [day3#which-curve-report] Put ALE in the report, and say what PD would have claimed
+#### [day3#which-curve-report] One curve goes in the report. Which one, and with what caption?
 
 *What the report shows*
 
-> Among realistic applicants, predicted risk changes little with declared income below about 12,000 riyals and rises above it, by 0.11 between 9,070 and 18,930 riyals. Partial dependence shows 1.6 times that rise because, at the top of the grid, 53% of the rows it averages over pair a high declared income with a bank inflow no real applicant has.
+> **ALE, and say what PD would have claimed.** Among realistic applicants, predicted risk changes little with declared income below about 9,000 riyals and rises above it, by 0.11 between 9,070 and 18,930 riyals. PD shows 1.6 times that rise: at the top, 53% of its rows pair a high declared income with a bank inflow no real applicant has.
 
 > **Neither is causal.** ALE does not say what would happen if an applicant earned more.
 
@@ -272,11 +273,11 @@ Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#shapley-accounting] Shapley values split one prediction exactly among the features
 
-*Shapley values*
+*Sharing out one prediction*
 
 - Each feature's value is its average contribution over all orders of adding features.
-- For trees it is computed exactly and fast (TreeSHAP).
-- They **add up**: base value plus the features' values equals the raw score of that applicant.
+- They **add up**: the base value (the model's average raw score) plus the features' values equals this applicant's raw score.
+- For trees they are computed exactly and fast (TreeSHAP).
 
 ```python
 # file: Lab 3.3 · step 1
@@ -299,46 +300,45 @@ np.allclose(v.sum(axis=1), raw)   # True
 
 > **The question.** Would the same applicant get the same reasons from a model the developers could equally have shipped?
 
-#### [day3#refits-equally-shippable] Refit with the developers' own recipe and see whether the reasons survive
+#### [day3#refits-equally-shippable] Train again with the developers' own recipe and see whether the reasons survive
 
-*Stability*
+*A test for reasons*
 
-1. **Recipe** From metadata.json: rebalance to 50/50, 300 rounds, bagging
+1. **Recipe** From metadata.json: rebalance to 50/50, 300 trees
 2. **Five refits** Bootstrap samples of the training rows, seeds 1 to 5
-3. **Panel** Top reason per applicant per refit
+3. **Stability panel** Top reason per applicant per refit
 
 Each refit is a model the developers could have shipped: same data source, same recipe, different random draws.
 
-#### [day3#stability-panel] Two of ten applicants change their top reason; only one keeps all three
+#### [day3#stability-panel] Ten applicants, five refits: who keeps the same top reason?
 
-*Lab 3.3 · the stability panel*
+*The stability panel*
 
 | Applicant | Refit 1 | Refit 2 | Refit 3 | Refit 4 | Refit 5 |
 | --- | --- | --- | --- | --- | --- |
-| M004026 | bank_inflow | prior_missed | bank_inflow | prior_missed | bank_inflow |
-| M008361 | loan_amount | years_in_business | loan_amount | loan_amount | years_in_business |
 | M008832 | bank_inflow | bank_inflow | bank_inflow | bank_inflow | bank_inflow |
 | Seven others | the same top reason in all five refits |  |  |  |  |
+| M004026 | bank_inflow | prior_missed | bank_inflow | prior_missed | bank_inflow |
+| M008361 | loan_amount | years_in_business | loan_amount | loan_amount | years_in_business |
 
-The set of three reasons is the same in all five refits for 1 of the 10 applicants.
+All three reasons stay the same in all five refits for only 1 of the 10 applicants.
 
-#### [day3#incomes-trade-credit] The two incomes trade credit between refits; their sum moves less
+#### [day3#incomes-trade-credit] Why does a reason move between refits?
 
-*Why they move*
+*One applicant, five refits*
 
 - **3.35** widest range of one income feature's value for one applicant, in log-odds
 - **1.70** widest range of the two incomes' sum
 
 - The model needs both incomes; how it splits the credit between them is partly chance.
-- "Your bank inflow" and "your declared income" are one reason told two ways.
-- Grouping them as "income" is the more honest reason.
+- "Your bank inflow" and "your declared income" are one reason told two ways: show them as "income".
 
 #### [day3#reason-display-rule] Show a reason only when it survives refits
 
 *From the panel to a rule*
 
-- **Proposed rule.** Show a reason when it is the top reason in at least four of five refits; group correlated features into one reason; otherwise say the model has no stable main reason.
 - **Why it matters.** An applicant told a reason that flips with a refit has been given an accident of training, not an explanation.
+- **Proposed rule.** Show a reason when it is the top reason in at least four of five refits; group correlated features into one reason; otherwise say the model has no stable main reason.
 
 #### [day3#check-shapley] What does "the values add up" guarantee?
 
@@ -378,19 +378,19 @@ Explain ten applicants with LightGBM's exact tree Shapley values, check they add
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#wallet-proposal] Version 2.2 adds mobile-wallet months and gains 0.004 of AUC
+#### [day3#wallet-proposal] The developers propose one more feature for version 2.2
 
 *A change request*
 
-- The credit analytics team proposes one new feature: how long the applicant has used a mobile wallet.
+- **Wallet months:** how long the applicant has used a mobile wallet.
 - Holdout AUC: 0.757 without, 0.761 with.
-- Age is excluded from the model on purpose, and remains so.
+- Age, a protected attribute (a decision should not turn on it), stays excluded from the model.
 
 - **The validator's question.** What does the new feature carry, and who will be told it is their reason?
 
 #### [day3#what-a-proxy-is] A proxy is a permitted feature that carries an excluded one
 
-*Proxies*
+*A permitted feature*
 
 - Wallet months correlates with age band at **-0.44**: median 43 months for 18 to 24, 12 for 55 and over.
 - Age is related to default in these data, so the model learns to use what wallet months carries of it.
@@ -398,9 +398,11 @@ Course map: Day 3 of 4, session 4 of 4
 
 > **What goes wrong.** Checking only the feature list. Claim 3 of the card passed Lab 1.1 on exactly that check.
 
-#### [day3#who-gets-wallet-reason] Applicants over 55 are told "short wallet history" more than twice as often
+#### [day3#who-gets-wallet-reason] Who is told "short wallet history"?
 
-*Lab 3.4*
+*One reason, five age bands*
+
+Holdout applicants for whom wallet months is among the three reasons
 
 | Item | Value |
 | --- | --- |
@@ -410,11 +412,11 @@ Course map: Day 3 of 4, session 4 of 4
 | 45-54 | 30.7% |
 | 55+ | 46.5% |
 
-Share of holdout applicants for whom wallet months is among the three reasons. For the 55+ band its mean value pushes risk up (+0.073 log-odds).
+For the 55+ band its mean value pushes risk up (+0.073 log-odds).
 
-#### [day3#proxy-narrows-gap] The proxy narrows the age calibration gap a little, which is what a proxy does
+#### [day3#proxy-narrows-gap] What does the new feature do to the age calibration gap?
 
-*The tell-tale*
+*The calibration side*
 
 | Age band | Gap without wallet months | Gap with it |
 | --- | --- | --- |
@@ -422,6 +424,8 @@ Share of holdout applicants for whom wallet months is among the three reasons. F
 | 55+ | 1.2 points | 0.8 points |
 
 Observed minus predicted default rate after Platt scaling, holdout rows.
+
+The gaps narrow a little: a proxy brings age information back.
 
 #### [day3#writing-the-caution] A caution names what the feature carries, who receives it and what to do
 

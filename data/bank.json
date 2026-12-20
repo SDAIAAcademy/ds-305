@@ -6,7 +6,7 @@
     "code": "DS-305",
     "title": "Uncertainty, Interpretability and Model Validation",
     "lang": "en",
-    "version": "2027.3.1"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -77,7 +77,7 @@
         "The boosted model: its AUC is 0.007 higher",
         "The scorecard: the gap is within noise and its reasons are exact",
         "Compare the two separate AUC intervals first",
-        "The boosted model, with Shapley values as reasons"
+        "The boosted model, with reasons computed afterwards"
       ],
       "correct": [
         1
@@ -281,7 +281,7 @@
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "The package's loss intervals cover 91% of holdout defaults and 77% of loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence belongs in the report?",
+      "prompt": "The package's loss intervals cover 91% of holdout defaults and 77% of defaults on loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68.",
       "options": [
         "Every loan's interval holds 90% of the time",
         "Coverage holds overall, not for large loans, and says nothing about ranking",
@@ -770,10 +770,10 @@
       "correct": [
         3
       ],
-      "explanation": "Platt scaling is a monotone map of the score, so no pair of applicants changes order and the AUC is unchanged.",
+      "explanation": "Platt scaling keeps the order of the scores, so no pair of applicants changes order and the AUC is unchanged.",
       "misconceptions": [
         "Confuses calibration with discrimination",
-        "A monotone map keeps the order of every pair of applicants",
+        "A two-parameter Platt map keeps the order of every pair of applicants",
         "Nothing was retrained; the map sits after the model",
         ""
       ],
@@ -918,14 +918,14 @@
       "prompt": "A validator's four-characteristic scorecard matches the boosted model within noise on 10,000 holdout rows, and the product requires reasons for declined applicants. The developers ask what the lender gives up by choosing the scorecard. Which answer describes the scorecard's real costs?",
       "options": [
         "Its probabilities cannot be calibrated or judged with proper scores, because points are not probabilities",
-        "Detail and upkeep: coarse bins, no interactions unless built, bins revisited as the population moves",
-        "Its reasons can change between refits of the same recipe, as Shapley values do",
+        "Detail and upkeep: coarse bins, no combined effects unless built, bins revisited as the population moves",
+        "Its reasons can change between refits of the same recipe, as a boosted model's reasons do",
         "It needs a longer validation than a boosted model, so it can be retrained less often"
       ],
       "correct": [
         1
       ],
-      "explanation": "Points map to odds, so a scorecard is calibrated and scored like any model. Its costs are lost detail (few distinct scores, no interactions) and upkeep of hand-cut bins. Its reasons are exact for a given card, and it validates faster, not slower.",
+      "explanation": "Points map to odds, so a scorecard is calibrated and scored like any model. Its costs are lost detail (few distinct scores, no combined effects unless built) and upkeep of hand-cut bins. Its reasons are exact for a given card, and it validates faster, not slower.",
       "misconceptions": [
         "Points convert to odds and probabilities, so calibration and proper scores apply",
         "",

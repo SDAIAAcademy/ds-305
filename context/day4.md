@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -50,7 +50,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Session 1*
 
 - Tabulate calibration, coverage and error by subgroup in one table
-- Put AE-201's slice interval on every gap before flagging it
+- Put an interval on every gap before flagging it
 - Tag each gap with a bias type from the SDAIA AI Bias Reference Guide
 
 Course map: Day 4 of 4, session 1 of 4
@@ -59,7 +59,7 @@ Course map: Day 4 of 4, session 1 of 4
 
 *Subgroup validation*
 
-| Column | Measures per group |
+| Groups | Measures per group |
 | --- | --- |
 | region, age band, gender, channel | n, mean predicted, observed rate with a 95% interval, Brier, AUC |
 | the same groups, defaulters only | loss interval coverage and the number of defaults behind it |
@@ -67,9 +67,9 @@ Course map: Day 4 of 4, session 1 of 4
 
 > **The validator's model.** The package with the Platt repair from Day 1 and one conformal threshold of 8,134 SAR from Day 2.
 
-#### [day4#region-table] The Northern region defaults at 15.4% against 8.7% predicted
+#### [day4#region-table] Day 1's regions again, now with ranking and loss coverage
 
-*Lab 4.1 · region*
+*The first block of the table*
 
 | Region | n | Predicted | Observed (95% interval) | AUC | Loss coverage |
 | --- | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Course map: Day 4 of 4, session 1 of 4
 | Southern | 1,386 | 9.2% | 9.7% (8.2 to 11.3) | 0.751 | 93.3% |
 | Western | 2,707 | 8.9% | 9.8% (8.8 to 11.0) | 0.740 | 91.0% |
 
-#### [day4#flag-rules] The rule from AE-201: flag a gap only when its interval supports it
+#### [day4#flag-rules] Flag a gap only when its interval supports it
 
 *From numbers to flags*
 
@@ -90,19 +90,19 @@ Course map: Day 4 of 4, session 1 of 4
 | --- | --- |
 | Northern, calibration | +6.7 points |
 | Age 18 to 24, calibration | +4.8 points |
-| Age 55+, coverage | 83.1% on 83 defaults |
 | Men; branch channel, calibration | +1.6; +1.0 points |
+| Age 55+, coverage | 83.1% on 83 defaults |
 | Loans above 25,000 SAR, coverage | 76.7% on 382 defaults |
 
 #### [day4#bias-guide-tags] A tag names how the gap arose, which points to the remedy
 
 *SDAIA AI Bias Reference Guide*
 
-| Gap | Tag | Guide | Mechanism in the package |
+| Gap | Mechanism in the package | Tag | Guide |
 | --- | --- | --- | --- |
-| Northern | Aggregation Bias | p. 12 | 5% of rows, pooled with larger regions, fitted worst |
-| Age 18 to 24 | Age Bias | p. 11 | age excluded, its differences not accounted for |
-| Large loans | Evaluation Bias | p. 42 | 91% marginal coverage overstates how well they are covered |
+| Northern | 5% of rows, pooled with larger regions, fitted worst | Aggregation Bias | p. 12 |
+| Age 18 to 24 | age excluded, its differences not accounted for | Age Bias | p. 11 |
+| Large loans | 91% marginal coverage overstates how well they are covered | Evaluation Bias | p. 42 |
 
 > **A tag is not a verdict.** It names a mechanism from the guide. Whether a gap is unfair is the committee's judgement, made with the evidence.
 
@@ -118,14 +118,14 @@ Two high findings from this table: the Northern region and applicants aged 18 to
 
 #### [day4#small-cells] Crossing groups multiplies the cells and divides the evidence
 
-*Lab 4.1 · stretch*
-
-- **6 to 30** defaults per age band within the Northern region
-- **9 to 27** points: width of the observed rate's interval per cell
+*Two groups at once*
 
 - Young Northern applicants default at 39% in the sample, on 18 defaults.
 - The interval runs from 26% to 54%: a reason to watch, not a finding.
 - Report crossed cells with their counts and intervals, or not at all.
+
+- **6 to 30** defaults per age band within the Northern region
+- **9 to 27** points: width of the observed rate's interval per cell
 
 #### [day4#check-subgroup] How do you report the gap for men?
 
@@ -161,7 +161,7 @@ Build one audit table of calibration, loss-interval coverage and error by region
 
 - Find the slice and the month where performance fell
 - Check feature distributions, coverage and explanations in that slice
-- Replay the same applications through the training and serving paths to tell a broken path from a changed population
+- Replay the same applications through the training and serving paths and read the pattern of differences
 - Write a memo that names one cause and one action
 
 Course map: Day 4 of 4, session 2 of 4
@@ -175,9 +175,9 @@ Course map: Day 4 of 4, session 2 of 4
 
 - **The tempting memo.** "The model has degraded and must be retrained on recent data."
 
-#### [day4#where-and-since-when] Slice by month and channel: the failure is the app channel from March
+#### [day4#where-and-since-when] Where did it fail, and since when?
 
-*Lab 4.2 · step 1*
+*Slice before you explain*
 
 | Month | App predicted | App observed | App AUC | Branch AUC |
 | --- | --- | --- | --- | --- |
@@ -186,9 +186,13 @@ Course map: Day 4 of 4, session 2 of 4
 | 2025-03 | 46.6% | 11.0% | 0.680 | 0.766 |
 | 2025-04 to 06 | 46% | 9 to 11% | 0.53 to 0.68 | 0.69 to 0.77 |
 
-#### [day4#psi-inputs] One input has moved: bank inflow, by a factor of a thousand
+One channel, from one month: a change in a process, not in the world.
 
-*Lab 4.2 · step 2*
+#### [day4#psi-inputs] Which input has moved?
+
+*Check the inputs of the failing slice*
+
+The population stability index (PSI) compares two distributions: below 0.1 little change, above 0.25 large.
 
 | Item | Value |
 | --- | --- |
@@ -197,33 +201,32 @@ Course map: Day 4 of 4, session 2 of 4
 | loan_amount | 0.016 |
 | five others | below 0.011 |
 
-- Population stability index against the holdout's app applicants: below 0.1 little change, above 0.25 large.
 - Median app bank inflow: 8,065 SAR in January, **8.14** in March.
 
 #### [day4#coverage-and-reasons] The explanations changed before anyone read the outcomes
 
-*Lab 4.2 · step 3*
+*Two more monitors*
 
 | Slice | Bank inflow is the top reason | Loss coverage |
 | --- | --- | --- |
-| Holdout, app | 21.6% | 92.4% |
 | 2025, app from March | 98.4% | 94.8% |
+| Holdout, app | 21.6% | 92.4% |
 | 2025, branch | 15.9% | 88.1% |
 
 > **Use it.** Reasons exist on the day of scoring, outcomes twelve months later: a sudden change in reasons is an early alarm.
 
-#### [day4#rule-out-decoy] Incomes also rose, in both channels; the branch channel is unharmed
+#### [day4#rule-out-decoy] Incomes also rose in 2025. Could that be the cause?
 
-*Lab 4.2 · step 4*
+*A second suspect*
 
-- Median declared income +9.3% (app) and +8.7% (branch).
-- Branch channel 2025 AUC 0.747, as before.
+- Median declared income rose 9.3% in the app.
+- In the branches it rose 8.7%, and their 2025 AUC is 0.747, as before: same rise, no harm.
 
-- **Model drift or a broken input?** The guide's Model Drift (p. 66) and Concept Drift (p. 28) describe a changing world. This is Measurement Bias (p. 63): values recorded too low.
+- **Which type in the guide?** Not Model Drift (p. 66), a model's decline as its world changes, or Concept Drift (p. 28), a new link between inputs and outcome. This is Measurement Bias (p. 63): values recorded too low.
 
 #### [day4#cause-memo] The memo: one cause, three numbers, one action, one thing not to do
 
-*Lab 4.2 · step 5*
+*One page to the chief credit officer*
 
 | **Cause** | From March 2025 the app channel's bank inflow arrives about a thousand times too small: a unit change in the data feed. |
 | --- | --- |
@@ -238,19 +241,19 @@ Course map: Day 4 of 4, session 2 of 4
 - **Training path.** The job that built the training table, run again on the source records.
 - **Serving path.** The values the scoring service received and logged on the day.
 
-- **Drift:** different applicants, different values; the two paths agree.
-- **Skew:** the same applicant gets different values from the two paths.
-- **Replay:** take scored applications, rebuild them through the training path, compare column by column with a tolerance fixed before looking.
+- **Population drift:** different applicants, different values; the two paths agree.
+- **Training-serving skew:** the same applicant gets different values from the two paths.
+- **Replay:** rebuild scored applications through the training path and compare each column, with a tolerance fixed before looking.
 
-#### [day4#replay-diff-table] Before go-live, 200 replayed applications: the loan amount is 2% higher on every row
+#### [day4#replay-diff-table] Before go-live, 200 applications go through both paths
 
 *Parallel example · a new branch tablet form*
 
 | Input | Differ | Over tolerance | Serving ÷ training |
 | --- | --- | --- | --- |
-| Loan amount | 200 | 200 | 1.020 |
+| Six inputs | 0 | 0 | 1.000 |
 | Declared income | 183 | 0 | 1.000 |
-| Six others | 0 | 0 | 1.000 |
+| Loan amount | 200 | 200 | 1.020 |
 
 > **Monitoring would miss it.** PSI of the served loan amount is 0.046, against 0.036 for the training values of the same rows. Yet 25 of 200 predictions rise by more than a point.
 
@@ -311,9 +314,9 @@ Course map: Day 4 of 4, session 3 of 4
 
 - Each item is **present**, **partial** or **missing**, with the file and field that decide it.
 - Two validators reach the same score; the developers know what to send.
-- The course list adapts REFORMS (reporting standards for science that uses machine learning) to a credit model. The model card is the developers' document from AE-201; the list tests it.
+- The course list adapts REFORMS (reporting standards for science that uses machine learning) to a credit model.
 
-- **Three parts.** Conceptual soundness (S1 to S5), outcomes (O1 to O5), monitoring (M1, M2): the three elements of validation in SR 11-7.
+- **Three parts.** Conceptual soundness (S1 to S5), outcomes (O1 to O5), monitoring (M1, M2): Day 1's three questions.
 
 #### [day4#checklist-items] Twelve items, each with the evidence that would satisfy it
 
@@ -327,9 +330,18 @@ Course map: Day 4 of 4, session 3 of 4
 | S4 features, when known, exclusions | O4 results by subgroup |  |
 | S5 recipe, seeds, versions | O5 explanation and its stability |  |
 
-#### [day4#package-scored] The package: two items present, five partial, nothing about monitoring
+#### [day4#partial-is-wrong] How do you score these two items?
 
-*Lab 4.3*
+*Present, partial or missing?*
+
+- **O1 · AUC on unseen rows.** evidence.json holds an AUC of 0.864, the one you checked in Lab 1.1. **Partial.** It was measured on rows the shipped model trained on.
+- **O2 · calibration.** You computed calibration this week, in Labs 1.2 to 1.4. **Missing.** The package has none. The report says who supplied the evidence.
+
+> A number in the evidence file is not full evidence if it answers a different question.
+
+#### [day4#package-scored] How many of the twelve items does the package satisfy?
+
+*The package against the list*
 
 | Part | Present | Partial | Missing |
 | --- | --- | --- | --- |
@@ -337,18 +349,11 @@ Course map: Day 4 of 4, session 3 of 4
 | Outcomes | 0 | 2 | 3 |
 | Monitoring | 0 | 0 | 2 |
 
-Partial means the package answers part of the item, or answers it in a way you showed to be wrong.
-
-#### [day4#partial-is-wrong] A number in the evidence file is not evidence if it answers a different question
-
-*The hard calls*
-
-- **O1 · partial.** AUC 0.864 is in evidence.json, measured on rows the shipped model trained on (Lab 1.1).
-- **O2 · missing.** You computed calibration yourself. The package still lacks it; the report says who supplied the evidence.
+Partial: the package answers part of the item, or answers it in a way you showed to be wrong.
 
 #### [day4#request-to-developers] The request names each item and what would satisfy it
 
-*Lab 4.3 · step 4*
+*What to send back*
 
 | S4 | The reason for each exclusion and when each feature is known |
 | --- | --- |
@@ -363,7 +368,7 @@ Partial means the package answers part of the item, or answers it in a way you s
 
 - Subgroup tables use gender, age band and region of real applicants: the data protection officer signs off the report's annexes.
 - Report groups and rates, not rows; the stability panel uses application identifiers, never names.
-- The Personal Data Protection Law and its implementing regulation apply to the validator's copy as to the developers'.
+- The Personal Data Protection Law applies to the validator's copy as to the developers'.
 
 #### [day4#check-checklist] How do you score O5 for the package?
 
@@ -411,9 +416,9 @@ Course map: Day 4 of 4, session 4 of 4
 - **Fit with conditions.** Use only while named conditions hold, each with an owner.
 - **Not fit.** Do not use. Say what would change the answer.
 
-#### [day4#week-findings] Eleven findings from the week; six are high
+#### [day4#week-findings] Eleven findings from the week. Which are high?
 
-*Lab 4.4 · step 1*
+*The week on one page*
 
 | High | Finding |
 | --- | --- |
@@ -425,7 +430,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#conditions-with-owners] Every condition says what must hold, who owns it and which findings it answers
 
-*Lab 4.4 · step 2*
+*From findings to conditions*
 
 | Condition | Owner | Answers |
 | --- | --- | --- |
@@ -435,26 +440,26 @@ Course map: Day 4 of 4, session 4 of 4
 | C4 One grouped income reason; only stable reasons | Credit analytics | F8, F9 |
 | C5 Monthly monitoring; two breaches or any product change return it to validation | Model risk | F11, F5, F7 |
 
-#### [day4#human-review-real] Name which applicants an officer must see, and give the officer the evidence
+#### [day4#human-review-real] C3 sends two groups to an officer. Who else should see one?
 
 *Human review*
 
-- **A slogan.** "Borderline cases are reviewed by a human."
+- **First draft.** "Borderline cases are reviewed by a human."
 - **A rule.** Every application from the Northern region, aged 18 to 24, or with all three grades in its 90% set.
 
 > **Automation Bias** (guide p. 19): officers who see only a score defer to it. They need the grade set, stable reasons, authority to decide differently, and their overrides monitored.
 
-#### [day4#when-not-fit] "Fit with conditions" is only as good as its owners and its monitoring
+#### [day4#when-not-fit] When is the honest answer "not fit"?
 
-*Judgement*
+*The hardest call*
 
 - The model ranks well (AUC 0.755) and its probabilities are repaired: the harms found have conditions that remove them while causes are fixed.
 - If no one will own C2 or C5, the honest decision is **not fit**.
 - A condition without an owner is a wish; a review rule without a list of applicants is a slogan.
 
-#### [day4#capstone-packages] Two packages wait for the capstone; both claim more than they deliver
+#### [day4#capstone-packages] Two packages wait for the capstone. Do their claims hold?
 
-*Lab 4.4 · steps 4 and 5*
+*Your own validation*
 
 |  | Claimed AUC | Holdout AUC | Mean raw prediction | Default rate |
 | --- | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.3.1"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-305/index.html"
@@ -38,7 +38,7 @@ Slides: https://sdaiaacademy.github.io/ds-305/slides/day1.md
   - [Lab 1.1: Six claims, three verdicts](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_1_mark_six_model.ipynb)
 - **Session 2: Proper scores and recalibration maps**
   - Score probabilities with the Brier score and log loss against the base-rate forecast
-  - Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample
+  - Read reliability bins and the Brier decomposition, and trace what they show to its cause in the metadata
   - Choose between a Platt and an isotonic map and state what no map can repair
   - [Lab 1.2: Proper scores and a recalibration map](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D1_2_compute_brier_score.ipynb)
 - **Session 3: Scorecards when reasons must be given**
@@ -72,7 +72,7 @@ Slides: https://sdaiaacademy.github.io/ds-305/slides/day2.md
   - Apply group-conditional (Mondrian) conformal and read its cost in width
   - [Lab 2.3: Coverage by group, then per group](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_3_measure_subgroup_coverage.ipynb)
 - **Session 4: Decay and retraining cadence**
-  - Measure AUC, calibration in the large and interval coverage by the model's age
+  - Measure AUC, level (mean predicted against observed rate) and interval coverage by the model's age
   - Tell what recalibration fixes from what only retraining fixes
   - Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action
   - [Lab 2.4: Decay and a retraining cadence](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D2_4_replay_decay_cadence.ipynb)
@@ -108,13 +108,13 @@ Slides: https://sdaiaacademy.github.io/ds-305/slides/day4.md
 
 - **Session 1: Subgroup validation**
   - Tabulate calibration, coverage and error by subgroup in one table
-  - Put AE-201's slice interval on every gap before flagging it
+  - Put an interval on every gap before flagging it
   - Tag each gap with a bias type from the SDAIA AI Bias Reference Guide
   - [Lab 4.1: Gaps by group, tagged](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_1_tabulate_calibration_coverage.ipynb)
 - **Session 2: Diagnosing degradation**
   - Find the slice and the month where performance fell
   - Check feature distributions, coverage and explanations in that slice
-  - Replay the same applications through the training and serving paths to tell a broken path from a changed population
+  - Replay the same applications through the training and serving paths and read the pattern of differences
   - Write a memo that names one cause and one action
   - [Lab 4.2: The cause of the decline](https://colab.research.google.com/github/SDAIAAcademy/ds-305/blob/main/labs/D4_2_find_seeded_cause.ipynb)
 - **Session 3: The validator's checklist**
@@ -223,4 +223,4 @@ An independent validation of another participant's or a course model package, in
 
 SDAIA Academy · Data Science Track · Uncertainty, Interpretability and Model Validation
 
-Course version 2027.3.1 · engine 1.1.1 · built 2026-12-15 · commit 208c0f0
+Course version 2027.4.0 · engine 1.1.1 · built 2026-12-20 · commit c7ae623

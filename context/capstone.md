@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -120,8 +120,8 @@ Clone your public repository into a new folder and run one notebook from its REA
 *After the course*
 
 - **Follow-up task.** A one-page checklist review of a model from your workplace, or a published one, against the twelve items of Lab 4.3.
-- **Keep the repository.** It is the evidence the DS Associate badge looks at.
-- **Next Academy course:** DS-309, fairness mitigation and documentation, takes this week's findings to their remedies.
+- **Keep the repository.** It shows how you reach a decision from evidence.
+- **Next courses:** DS-309 takes the subgroup findings to their remedies; DS-404 takes coverage to a population that shifts.
 
 #### [capstone#thanks] Thank you
 

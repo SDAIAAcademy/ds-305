@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -27,10 +27,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Conformal intervals**: Split conformal prediction turns any regression into intervals with 90% coverage, as long as the rows are exchangeable
+- **Session 1 · Conformal intervals**: Split conformal prediction turns any regression into intervals with 90% coverage, as long as one condition holds
 - **Session 2 · Prediction sets**: For the three risk grades, conformal prediction returns a set of grades, and the size of the set is the uncertainty
-- **Session 3 · Coverage by group**: The 90% is an average over everyone: large loans and the Northern region can sit far below it, and a group-conditional variant repairs that
-- **Session 4 · Decay and retraining cadence**: Ranking, level and coverage decay at different speeds; the cadence is a cost decision bounded by validation time
+- **Session 3 · Coverage by group**: The 90% is an average over everyone: a group can sit far below it, and a group-conditional variant repairs that
+- **Session 4 · Decay and retraining cadence**: Ranking, level and coverage are followed as a model ages; how often to retrain is a cost decision
 
 #### [day2#review-day1] Which statement about the package after Platt scaling is right?
 
@@ -55,39 +55,29 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#point-prediction-silent] A loss prediction of 12,000 riyals says nothing about how wrong it can be
+#### [day2#point-prediction-silent] The loss model says 12,000 riyals. How much should finance set aside?
 
 *The problem*
 
 - The package's loss model predicts the riyals lost **if** a loan defaults.
 - Finance provisions on it; collections plan on it.
-- A point prediction is silent about its error: 12,000 could mean 11,000 to 13,000 or 2,000 to 30,000.
+- A single number is silent about its error: 12,000 could mean 11,000 to 13,000 or 2,000 to 30,000.
 
-- **What the validator adds.** An interval around every prediction that contains the real loss 90% of the time, with the condition under which that holds.
+- **What the validator adds.** An interval around every prediction that holds the real loss 90% of the time. The share of real losses inside is its coverage.
 
-#### [day2#exchangeability] Conformal prediction needs only one thing: new rows drawn like the calib rows
+#### [day2#split-conformal-steps] Let the model's past errors set the width
 
-*The one assumption*
-
-- **Exchangeable**: the calib rows and the new row could be shuffled without changing their joint distribution. Independent draws from one population are exchangeable.
-- No assumption on the model, the shape of the errors or the features.
-- The guarantee breaks when the population moves: a new product, a new region, a shift in incomes.
-
-> **What goes wrong.** Quoting "90% guaranteed" for applicants who no longer look like the calib rows. Session 4 asks how long any of this evidence holds.
-
-#### [day2#split-conformal-steps] Score the calib rows, take a quantile, widen every prediction by it
-
-*Split conformal, in three steps*
+*The method, in three steps*
 
 1. **1 · Score** On calib defaults, the error `|loss - prediction|`
-2. **2 · Threshold** The `ceil((n+1)(1-α))`-th smallest score
+2. **2 · Threshold** The `ceil((n+1)(1-α))`-th smallest error; α = 0.1 for 90%
 3. **3 · Interval** `prediction ± q`, clipped at zero
 
-> **No retraining.** The model is used as delivered; only its predictions on calib rows are needed.
+> This is split conformal prediction: the model is used as delivered, with no retraining.
 
-#### [day2#finite-sample-correction] Counting the new loan turns "about 90%" into "at least 90%"
+#### [day2#finite-sample-correction] Why n + 1, and not n?
 
-*Why "n + 1"*
+*The rank in the code*
 
 ```python
 # file: Lab 2.1 · step 2
@@ -99,30 +89,40 @@ def conformal_quantile(scores, alpha=0.1):
     return s[k - 1]
 ```
 
-- The new loan's score is equally likely to fall at any of the **n + 1** ranks.
-- So the chance it falls at or below rank k is k / (n + 1), at least 90%.
+- The new loan counts too: its error is equally likely to fall at any of the **n + 1** ranks.
+- So it falls at or below rank k with chance k / (n + 1): at least 90%, not about 90%.
 - With 8 calib rows, 90% needs a ninth: the interval is infinite. Honest, and a warning about small groups.
 
-#### [day2#loss-interval-result] Plus or minus 8,134 riyals covers 91% of real losses
+#### [day2#exchangeability] "Equally likely at any rank" is true only under one condition
 
-*Lab 2.1 on the holdout*
+*The one assumption*
 
-- **91.0%** coverage on 993 holdout defaults, target 90%
+- Exchangeable: the calib rows and the new row could be shuffled and nobody could tell. Independent draws from one population are.
+- No assumption on the model, the shape of the errors or the features.
+
+> **What goes wrong.** Quoting "90% guaranteed" after the population moved: a new product, a new region, a shift in incomes.
+
+#### [day2#loss-interval-result] What does 90% cost in riyals?
+
+*The loss model's intervals*
+
+993 holdout defaults, with a median loss of 10,520 riyals.
+
 - **8,134** threshold q in riyals, from 895 calib defaults
-- **15,667** mean interval width in riyals; median loss 10,520
+- **15,667** mean interval width in riyals
+- **91.0%** coverage on the holdout, target 90%
 
 > **Same answer from a library.** MAPIE's `SplitConformalRegressor` with `prefit=True` returns the same half-width, 8,134.
 
-#### [day2#coverage-over-splits] Coverage is a promise about the average over draws, not about one interval
+#### [day2#coverage-over-splits] Split the rows again, 100 times: 91% each time?
 
 *What the 90% promises*
 
-- **0.900** mean coverage over 100 random calib and test splits
-- **0.867 to 0.935** the range across those splits
+- **0.867 to 0.935** the range of coverage over 100 random calib and test splits
+- **0.900** the mean over those splits
 
-- One calib set can give 87% or 93% on one test set.
 - "This loan has a 90% chance to fall in its interval" is not the promise.
-- The promise is marginal: **over** loans and calib draws, on average.
+- The promise is marginal: an average **over** loans and calib draws.
 
 #### [day2#check-conformal-promise] What does the 90% interval promise?
 
@@ -170,7 +170,7 @@ Course map: Day 2 of 4, session 2 of 4
 - The top grade is right for **74.4%** of holdout applicants.
 - For some it is a near-certainty; for others three grades are close. The top grade looks the same.
 
-- **A prediction set.** The grades the model cannot rule out, chosen so the true grade is in the set 90% of the time. Its size is the doubt.
+- **A prediction set.** A prediction set holds the grades the model cannot rule out, so that 90% of sets contain the true grade. Its size is the doubt.
 
 #### [day2#lac-sets] LAC keeps every grade whose probability clears one bar
 
@@ -184,34 +184,37 @@ in_set = P_hold >= 1 - q              # 0.166
 ```
 
 - Score: one minus the probability of the true grade.
-- On the package: a grade enters the set if its probability is at least **0.166**.
-- Smallest sets on average; can be empty.
+- A grade enters the set if its probability is at least **0.166**. Try 0.70, 0.20, 0.10.
+- That applicant's set is {A, B}.
+- Smallest sets on average; a set can be empty.
 
-#### [day2#aps-sets] APS adds grades from most to least likely until their total reaches the threshold
+#### [day2#aps-sets] Adaptive prediction sets (APS) add grades until their total passes q
 
-*Adaptive sets*
+*A second way to build sets*
 
-1. **Sort** grades by probability
+1. **Sort** grades, most likely first
 2. **Accumulate** add the next grade's probability
 3. **Stop** when the total passes q (with a random share of the last grade)
 
 - Unsure applicants, whose probabilities are spread, get larger sets.
-- The randomisation makes coverage exact rather than conservative.
+- The random share makes coverage exact rather than too high.
 
-#### [day2#set-results] Both cover 90%; APS gives fewer one-grade sets
+#### [day2#set-results] What does following the doubt cost?
 
-*Lab 2.2 on the holdout*
+*LAC and APS, same applicants*
 
 | Method | Coverage | Mean size | Size 1 | Size 2 | Size 3 |
 | --- | --- | --- | --- | --- | --- |
 | LAC | 89.2% | 1.56 | 56.7% | 30.6% | 12.7% |
 | APS | 90.3% | 1.67 | 43.1% | 46.4% | 10.5% |
 
-No empty sets with either method on this holdout.
+Both cover about 90%; APS gives up 14 points of one-grade sets. Neither leaves an empty set on this holdout.
 
-#### [day2#coverage-by-true-grade] The sets miss the true grade of more than half the defaulters
+#### [day2#coverage-by-true-grade] For which true grade do the sets fail?
 
-*What the average hides*
+*The same 90%, split by true grade*
+
+Coverage by true grade, LAC / APS
 
 | Item | Value |
 | --- | --- |
@@ -219,16 +222,16 @@ No empty sets with either method on this holdout.
 | B · late | 70.7% / 79.6% |
 | C · default | 44.9% / 43.0% |
 
-Coverage by true grade, LAC / APS. Marginal 90% is reached by over-covering the 72% who pay on time.
+More than half the defaulters are missed. The 90% is reached by over-covering the 72% who pay on time.
 
-#### [day2#set-size-as-doubt] Applicants whose set holds all three grades default three times as often
+#### [day2#set-size-as-doubt] 1,046 applicants have all three grades in their set. How many default?
 
 *Reading set size*
 
-- **1,046** holdout applicants (10.5%) with the set {A, B, C}
-- **24.8% vs 8.2%** their default rate, against everyone else's
+- **8.2%** default rate of everyone else on the holdout
+- **24.8%** default rate of the 1,046 (10.5%) with the set {A, B, C}
 
-- **A use for the set.** A set of three grades could route an application to the branch credit officers for review instead of an automatic decision. Day 4 turns this into a condition of use.
+- **A use for the set.** A set of three grades could send an application to a branch credit officer instead of an automatic decision. Day 4 returns to this.
 
 #### [day2#check-set-size] What does a set of size one tell the officer?
 
@@ -268,25 +271,25 @@ Build LAC and adaptive prediction sets for grades A, B and C from the grade mode
 
 Course map: Day 2 of 4, session 3 of 4
 
-#### [day2#marginal-not-conditional] 90% for everyone together can be 77% for the loans that matter
+#### [day2#marginal-not-conditional] An average of 90% promises nothing about one group
 
-*Marginal and conditional*
+*Two kinds of coverage*
 
-- **Marginal** coverage: over all loans, 90%. This is what split conformal guarantees.
-- **Conditional** coverage: within a group (large loans, a region), 90%. Not guaranteed.
-- One width for all loans is too wide for loans whose losses vary little and too narrow for those that vary a lot.
+- **Marginal** coverage, over all loans: 90%. This is what split conformal guarantees.
+- Conditional coverage, within a group such as a region or a loan size: not guaranteed.
+- One width for all is too wide for loans whose losses vary little and too narrow for those that vary a lot.
 
-- **The question at the lender.** The chief credit officer provisions large loans separately and needs their intervals to hold, not the average.
+- **The question at the lender.** The chief credit officer provisions by loan size and needs the intervals to hold in each size, not on average.
 
-#### [day2#coverage-by-loan-size] Large loans are covered 77% of the time, the others 100%
+#### [day2#coverage-by-loan-size] Which loan size falls short of 90%?
 
-*Lab 2.3 · one threshold for all*
+*One threshold for all*
 
-| Loan size | Holdout defaults | Coverage | Mean width (SAR) |
+| Loan size (SAR) | Holdout defaults | Coverage | Mean width (SAR) |
 | --- | --- | --- | --- |
-| Large, above 25,000 | 382 | 76.7% | 16,268 |
-| Medium, 10,000 to 25,000 | 532 | 100% | 15,737 |
 | Small, up to 10,000 | 79 | 100% | 12,286 |
+| Medium, 10,000 to 25,000 | 532 | 100% | 15,737 |
+| Large, above 25,000 | 382 | 76.7% | 16,268 |
 
 By region, the Northern region is lowest: 87.2% on 78 defaults, too few to call it a finding on its own.
 
@@ -302,13 +305,13 @@ def group_thresholds(s, groups, alpha=0.1):
             for g in sorted(set(groups))}
 ```
 
-- Called **group-conditional** or **Mondrian** conformal.
-- Thresholds: large 13,256, medium 4,332, small 1,536 riyals.
-- Each group needs enough calib rows: 79 small-loan defaults give a threshold from 79 scores.
+- Called group-conditional or Mondrian conformal.
+- Thresholds in riyals: large 13,256, medium 4,332, small 1,536.
+- Each group needs enough calib rows: small loans have 79 defaults, so 79 scores.
 
-#### [day2#who-pays-in-width] Large loans get wider intervals; small loans get narrower ones
+#### [day2#who-pays-in-width] Overall coverage was 91.0%. What does the repair do to it?
 
-*Lab 2.3 · before and after*
+*The cost of the repair*
 
 | Loan size | Coverage before | after | Width before | after |
 | --- | --- | --- | --- | --- |
@@ -316,17 +319,15 @@ def group_thresholds(s, groups, alpha=0.1):
 | Medium | 100% | 92.5% | 15,737 | 8,665 |
 | Small | 100% | 86.1% | 12,286 | 3,072 |
 
-Overall coverage stays at 91.2%. Small loans' 86.1% is on 79 defaults: within chance of 90%.
+Overall it stays at 91.2%: the repair moves coverage to where it was missing. Small loans' 86.1% is on 79 defaults, within chance of 90%.
 
 #### [day2#coverage-finding] A coverage finding names the group, the number and the cost of the repair
 
 *What the report says*
 
-> **Finding.** The loss intervals cover 91% of defaults overall but only 77% of loans above 25,000 SAR (382 holdout defaults). One threshold per loan-size band restores 91% for large loans, with intervals 1.6 times wider.
+> **Finding.** The loss intervals cover 91% of defaults overall but only 77% of loans above 25,000 SAR (382 holdout defaults).
 
-- **What.** Under-coverage of large loans
-- **Evidence.** 382 holdout defaults, coverage table
-- **Recommendation.** Per-band thresholds, recomputed when the loan mix changes
+> **Recommendation.** One threshold per loan-size band restores 91% for large loans, with intervals 1.6 times wider. Recompute when the loan mix changes.
 
 #### [day2#check-group-coverage] Why did one threshold under-cover large loans?
 
@@ -360,7 +361,7 @@ Measure the loss intervals' coverage by loan size and region, find the large loa
 
 *Session 4*
 
-- Measure AUC, calibration in the large and interval coverage by the model's age
+- Measure AUC, level (mean predicted against observed rate) and interval coverage by the model's age
 - Tell what recalibration fixes from what only retraining fixes
 - Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action
 
@@ -376,11 +377,11 @@ Course map: Day 2 of 4, session 4 of 4
 
 - **One known change.** October 2021: instalments move from cash at the branch to automatic deductions on a fixed date.
 
-#### [day2#decay-by-quarter] The ranking fell in the quarter of the change, the level slid, the intervals held
+#### [day2#decay-by-quarter] Ranking, level, interval: which one slips?
 
-*Lab 2.4 · step 1*
+*Version 1.0, quarter by quarter*
 
-| Version 1.0, quarter | AUC | Predicted | Observed | Loss interval coverage |
+| Quarter | AUC | Predicted | Observed | Loss interval coverage |
 | --- | --- | --- | --- | --- |
 | 2021 Q1 (age 6 to 8 months) | 0.764 | 8.8% | 8.4% | 89.7% |
 | 2021 Q3 | 0.757 | 9.0% | 10.1% | 89.4% |
@@ -388,37 +389,43 @@ Course map: Day 2 of 4, session 4 of 4
 | 2022 Q2 | 0.691 | 8.7% | 10.0% | 89.2% |
 | 2022 Q4 | 0.684 | 8.9% | 10.6% | 87.7% |
 
-Three measures, three promises: ranking, level, interval. One staying green says nothing about the others.
+Decay is a model's loss of performance with age. One measure staying green says nothing about the others.
 
-#### [day2#recalibrate-or-retrain] Recalibration fixes the level; only a new model fixes the ranking
+#### [day2#recalibrate-or-retrain] Two repairs for an aged model: what does each one move?
 
-*Lab 2.4 · step 2*
+*A new map, or a new model*
 
-| Scored on all of 2022 | AUC | Mean predicted |
+Scored on all of 2022; observed default rate 10.2%
+
+| Version 1.0 | AUC | Mean predicted |
 | --- | --- | --- |
-| Version 1.0 as validated | 0.692 | 8.8% |
+| As validated | 0.692 | 8.8% |
 | Platt map refitted on 2021 Q4 | 0.692 | 9.5% |
 | Retrained on the 12 months of 2021 | 0.710 | · |
 | Retrained on October to December 2021 | 0.727 | · |
 
-Observed default rate in 2022: 10.2%. Recalibration is cheap and leaves no new model to validate.
+Recalibration fixes the level, cheaply, with no new model to validate. Only a new model fixes the ranking.
 
-#### [day2#replay-cadences] Replaying four schedules: retraining more often lowers the losses
+#### [day2#replay-cadences] Replaying four schedules over 2021 and 2022
 
-*Lab 2.4 · step 3*
+*How often to rebuild*
 
-| Schedule, 2021 to 2022 | Retrains | Mean monthly AUC | Losses on approved loans (SAR) |
+A retraining cadence is how often the model is rebuilt and validated again.
+
+| Schedule | Retrains | Mean monthly AUC | Losses on approved loans (SAR) |
 | --- | --- | --- | --- |
 | Never | 0 | 0.718 | 22,292,400 |
 | Yearly | 1 | 0.727 | 22,092,010 |
 | Half-yearly | 3 | 0.734 | 21,271,130 |
 | Quarterly | 7 | 0.734 | 20,941,770 |
 
-Each month the model in use approves the 80% it ranks safest. Outcomes are assumed known at once: this flatters retraining.
+Each month the model in use approves the 80% it ranks safest. Outcomes are assumed known at once, which flatters retraining.
 
-#### [day2#cadence-by-cost] At 150,000 SAR a cycle, half-yearly has the lowest expected cost
+#### [day2#cadence-by-cost] One cycle costs 150,000 SAR. Which schedule is cheapest?
 
-*Lab 2.4 · step 4*
+*Price the cycles*
+
+A cycle is one retraining with its independent validation.
 
 | Schedule | Losses (SAR) | Cycles × 150,000 | Total (SAR) |
 | --- | --- | --- | --- |
@@ -427,9 +434,9 @@ Each month the model in use approves the 80% it ranks safest. Outcomes are assum
 | Half-yearly | 21,271,130 | 450,000 | 21,721,130 |
 | Quarterly | 20,941,770 | 1,050,000 | 21,991,770 |
 
-Four more cycles save 329,360 SAR: quarterly pays only below about 82,000 SAR a cycle.
+Half-yearly. Four more cycles save 329,360 SAR, so quarterly pays only below about 82,000 SAR a cycle, the break-even.
 
-#### [day2#validation-time-limits] A model that takes longer to validate cannot be retrained as often
+#### [day2#validation-time-limits] Two delays decide how often retraining is worth it
 
 *What bounds the cadence*
 
@@ -438,7 +445,7 @@ Four more cycles save 329,360 SAR: quarterly pays only below about 82,000 SAR a 
 
 #### [day2#trigger-and-action] A monitoring rule names its trigger and its action
 
-*Lab 2.4 · step 5*
+*From evidence to a rule*
 
 | Trigger | Action |
 | --- | --- |
@@ -446,6 +453,8 @@ Four more cycles save 329,360 SAR: quarterly pays only below about 82,000 SAR a 
 | Matured-quarter AUC more than 0.03 below the validation AUC | Retrain, on rows after any change, and validate before use |
 | Predicted rate outside the observed rate's 95% interval | Refit the map on the latest matured quarter |
 | None of these, six months since the last cycle | The scheduled half-yearly retrain |
+
+Matured: the loans' outcomes are known.
 
 #### [day2#check-cadence] Which cadence has the lowest expected cost?
 
@@ -485,6 +494,5 @@ Rebuild the package's version 1.0 from its recipe and replay its two years of us
 
 *Tomorrow*
 
-- Officers see three reasons with every application. Are they right, and are they stable?
-- Permutation importance, effect plots and Shapley values, on two income features that move together.
-- Prepare: one question about the reasons a credit model should be allowed to give.
+- Officers see three reasons with every application. Can they be trusted?
+- Three ways to explain a model, tried on two income features that move together.

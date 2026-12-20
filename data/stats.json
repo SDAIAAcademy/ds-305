@@ -2,31 +2,31 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:49Z",
-    "version": "2027.3.1",
-    "commit": "208c0f0"
+    "at": "2026-12-20T01:35:46Z",
+    "version": "2027.4.0",
+    "commit": "c7ae623"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
-    "slides": 181,
-    "words": 13103,
-    "notes": 161,
+    "slides": 183,
+    "words": 13144,
+    "notes": 163,
     "notes_ratio": 0.89,
     "activities": 19,
     "styles": 33,
     "slide_minutes": null,
     "components": {
-      "cards": 74,
+      "cards": 70,
       "pills": 0,
-      "callouts": 54,
+      "callouts": 55,
       "tables": 41,
-      "code": 9,
+      "code": 10,
       "tokens": 0,
       "flows": 6,
       "stats": 16,
-      "bars": 8,
+      "bars": 9,
       "meters": 0,
       "agendas": 5,
       "quizzes": 19,
@@ -39,10 +39,10 @@
       "figures": 0,
       "matrices": 0,
       "timers": 3,
-      "columns": 71,
+      "columns": 70,
       "images": 0,
       "drawings": 16,
-      "fragments": 5
+      "fragments": 491
     },
     "minutes": 800
   },
@@ -52,23 +52,23 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Can the probabilities be trusted",
-      "slides": 44,
-      "words": 3383,
-      "notes": 39,
+      "slides": 46,
+      "words": 3401,
+      "notes": 41,
       "notes_ratio": 0.89,
       "activities": 4,
       "styles": 10,
       "slide_minutes": null,
       "components": {
-        "cards": 29,
+        "cards": 28,
         "pills": 0,
-        "callouts": 17,
+        "callouts": 15,
         "tables": 10,
-        "code": 3,
+        "code": 4,
         "tokens": 0,
         "flows": 1,
         "stats": 0,
-        "bars": 3,
+        "bars": 4,
         "meters": 0,
         "agendas": 1,
         "quizzes": 4,
@@ -84,7 +84,7 @@
         "columns": 21,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 123
       },
       "minutes": 200,
       "sessions": [
@@ -93,22 +93,22 @@
           "label": "Session 1",
           "title": "What a validator needs",
           "slides": 10,
-          "words": 776,
+          "words": 710,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
           "styles": 3,
           "slide_minutes": null,
           "components": {
-            "cards": 7,
+            "cards": 6,
             "pills": 0,
-            "callouts": 6,
+            "callouts": 3,
             "tables": 2,
             "code": 0,
             "tokens": 0,
             "flows": 0,
             "stats": 0,
-            "bars": 1,
+            "bars": 2,
             "meters": 0,
             "agendas": 0,
             "quizzes": 1,
@@ -124,7 +124,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,7 +134,7 @@
           "label": "Session 2",
           "title": "Proper scores and recalibration maps",
           "slides": 10,
-          "words": 729,
+          "words": 784,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -145,7 +145,7 @@
             "pills": 0,
             "callouts": 4,
             "tables": 3,
-            "code": 1,
+            "code": 2,
             "tokens": 0,
             "flows": 1,
             "stats": 0,
@@ -165,7 +165,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 31
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "Scorecards when reasons must be given",
           "slides": 9,
-          "words": 710,
+          "words": 727,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -184,7 +184,7 @@
           "components": {
             "cards": 5,
             "pills": 0,
-            "callouts": 4,
+            "callouts": 5,
             "tables": 4,
             "code": 1,
             "tokens": 0,
@@ -206,7 +206,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Calibration by subgroup",
           "slides": 9,
-          "words": 628,
+          "words": 602,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -247,7 +247,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -260,16 +260,16 @@
       "label": "Day 2",
       "title": "Intervals, and how long evidence holds",
       "slides": 41,
-      "words": 3035,
+      "words": 3012,
       "notes": 36,
       "notes_ratio": 0.88,
       "activities": 5,
       "styles": 3,
       "slide_minutes": null,
       "components": {
-        "cards": 13,
+        "cards": 10,
         "pills": 0,
-        "callouts": 9,
+        "callouts": 10,
         "tables": 8,
         "code": 3,
         "tokens": 0,
@@ -288,10 +288,10 @@
         "figures": 0,
         "matrices": 0,
         "timers": 0,
-        "columns": 18,
+        "columns": 17,
         "images": 0,
         "drawings": 4,
-        "fragments": 5
+        "fragments": 129
       },
       "minutes": 200,
       "sessions": [
@@ -300,7 +300,7 @@
           "label": "Session 1",
           "title": "Conformal intervals",
           "slides": 9,
-          "words": 689,
+          "words": 649,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -331,7 +331,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 5
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Prediction sets",
           "slides": 9,
-          "words": 625,
+          "words": 650,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -372,7 +372,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 28
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,16 +382,16 @@
           "label": "Session 3",
           "title": "Coverage by group",
           "slides": 8,
-          "words": 569,
+          "words": 562,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 4,
+            "cards": 1,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 2,
             "code": 1,
             "tokens": 0,
@@ -410,10 +410,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 4,
+            "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 24
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Decay and retraining cadence",
           "slides": 12,
-          "words": 872,
+          "words": 876,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -454,7 +454,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 55
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "What drives the predictions",
       "slides": 40,
-      "words": 2884,
+      "words": 2927,
       "notes": 35,
       "notes_ratio": 0.88,
       "activities": 5,
@@ -476,7 +476,7 @@
       "components": {
         "cards": 8,
         "pills": 0,
-        "callouts": 15,
+        "callouts": 16,
         "tables": 6,
         "code": 3,
         "tokens": 0,
@@ -498,7 +498,7 @@
         "columns": 14,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 97
       },
       "minutes": 200,
       "sessions": [
@@ -507,7 +507,7 @@
           "label": "Session 1",
           "title": "Permutation importance",
           "slides": 9,
-          "words": 623,
+          "words": 662,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -516,7 +516,7 @@
           "components": {
             "cards": 2,
             "pills": 0,
-            "callouts": 4,
+            "callouts": 5,
             "tables": 2,
             "code": 1,
             "tokens": 0,
@@ -538,7 +538,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 23
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Effect plots",
           "slides": 9,
-          "words": 665,
+          "words": 676,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -579,7 +579,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 29
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -589,7 +589,7 @@
           "label": "Session 3",
           "title": "Shapley values",
           "slides": 9,
-          "words": 633,
+          "words": 628,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -620,7 +620,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 19
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "When explanations mislead",
           "slides": 10,
-          "words": 692,
+          "words": 694,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -661,7 +661,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Validate and decide",
       "slides": 44,
-      "words": 3197,
+      "words": 3198,
       "notes": 39,
       "notes_ratio": 0.89,
       "activities": 5,
@@ -683,7 +683,7 @@
       "components": {
         "cards": 17,
         "pills": 0,
-        "callouts": 11,
+        "callouts": 12,
         "tables": 15,
         "code": 0,
         "tokens": 0,
@@ -705,7 +705,7 @@
         "columns": 15,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 134
       },
       "minutes": 200,
       "sessions": [
@@ -714,7 +714,7 @@
           "label": "Session 1",
           "title": "Subgroup validation",
           "slides": 9,
-          "words": 688,
+          "words": 686,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -745,7 +745,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 35
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -755,7 +755,7 @@
           "label": "Session 2",
           "title": "Diagnosing degradation",
           "slides": 12,
-          "words": 866,
+          "words": 874,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -786,7 +786,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 37
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -796,7 +796,7 @@
           "label": "Session 3",
           "title": "The validator's checklist",
           "slides": 9,
-          "words": 630,
+          "words": 637,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -805,7 +805,7 @@
           "components": {
             "cards": 3,
             "pills": 0,
-            "callouts": 1,
+            "callouts": 2,
             "tables": 3,
             "code": 0,
             "tokens": 0,
@@ -827,7 +827,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 31
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "The fit-for-use decision",
           "slides": 11,
-          "words": 744,
+          "words": 732,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -868,7 +868,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 31
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone: an independent validation",
       "slides": 12,
-      "words": 604,
+      "words": 606,
       "notes": 12,
       "notes_ratio": 1,
       "activities": 0,
@@ -912,7 +912,7 @@
         "columns": 3,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 8
       },
       "minutes": null,
       "sessions": []
@@ -975,9 +975,9 @@
       "level": "Applied",
       "slides": [
         "day2#point-prediction-silent",
-        "day2#exchangeability",
         "day2#split-conformal-steps",
         "day2#finite-sample-correction",
+        "day2#exchangeability",
         "day2#loss-interval-result",
         "day2#coverage-over-splits",
         "day2#check-conformal-promise",
@@ -1184,8 +1184,8 @@
         "day4#check-subgroup",
         "day4#why-a-checklist",
         "day4#checklist-items",
-        "day4#package-scored",
         "day4#partial-is-wrong",
+        "day4#package-scored",
         "day4#request-to-developers",
         "day4#personal-data-in-package",
         "day4#check-checklist",

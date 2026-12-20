@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -27,40 +27,40 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The course at a glance*
 
-- **Day 1 · Probabilities.** Read the claims, score and repair the probabilities, benchmark a scorecard, check every group.
-- **Day 2 · Intervals.** Conformal intervals and sets by group, and how long the evidence holds.
-- **Day 3 · Explanations.** Importance, effect plots, Shapley values, and where they mislead.
-- **Day 4 · Decide.** Subgroup findings, a decline diagnosed, a checklist, a decision.
+- **Day 1 · Probabilities.** Can the lender read them as rates, for everyone?
+- **Day 2 · Intervals.** How wrong can a prediction be, and how long does the evidence hold?
+- **Day 3 · Explanations.** What drives a prediction, and when does the reason mislead?
+- **Day 4 · Decide.** Which findings count, and is the model fit for use?
 
-> **Day 5 · Capstone.** An independent validation of another package, in a public repository, defended before a panel.
+> **Day 5 · Capstone.** An independent validation of another package, defended before a panel.
 
 #### [day1#evidence-not-opinion] A validator's job is evidence, and every number is rerun
 
 *How this course works*
 
-- **Rows nobody trained on.** Every claim is checked on rows the developers never saw: the calib and holdout splits.
-- **Guarantees with assumptions.** Calibration, coverage and explanations each hold under conditions. The report names them.
-- **A decision at the end.** Fit, fit with conditions, or not fit. Evidence without a decision is not a validation.
+- **Rows nobody trained on.** Every claim is checked on rows the developers never saw.
+- **Conditions, named.** Every method holds under conditions. The report names them.
+- **A decision at the end.** Fit, fit with conditions, or not fit.
 
-> **AI policy.** AI off for the entry and exit checks and for your first reading of a diagram or a coverage table. In labs an AI tutor may explain, not write code or findings. In the capstone anything goes, defended live.
+> **AI policy.** AI off for the entry and exit checks and for your first reading of a diagram or a results table. In labs an AI tutor may explain, not write code or findings. In the capstone anything goes, defended live.
 
 #### [day1#lender-and-package] A lender hands you its credit model package to validate
 
 *One case study all week*
 
-A fictional community microfinance lender (the case organisation). Its credit analytics team built **the credit model package**; you are the independent model risk team.
+The credit analytics team of a fictional community microfinance lender (the case organisation) built **the credit model package**. You are the independent model risk team.
 
-- **Three models.** Probability of default, a grade (on time, late, default) and the loss in riyals if a loan defaults.
-- **Your data.** 50,000 applications from 2023 and 2024: 30,000 the developers trained on, 10,000 calib and 10,000 holdout rows that are yours.
-- **A later batch.** 10,000 applications from early 2025, with their outcomes. Something in it changed.
+- **Three models.** The probability of default (a loan not repaid), a grade (on time, late, default) and the riyals lost if a loan defaults.
+- **50,000 applications.** From 2023 and 2024. The developers trained on 30,000. Yours: 10,000 calib rows, to fit any repair, and 10,000 holdout rows, only to judge.
+- **A later batch.** 10,000 applications from early 2025, with outcomes. Something in it changed.
 
 #### [day1#setup-and-reference-state] Open the notebooks in Colab, or run them locally with uv
 
 *Lab environment*
 
-1. **Colab:** open a notebook from the course page. Its first cell clones the repository and installs one package.
-2. **Locally:** the commands on the right, then `00_setup_check.ipynb` once.
-3. Every lab starts from a **supplied reference state**: the package, the data and the course functions in `lending.py`. No lab needs your earlier run.
+- **Colab:** open a notebook from the course page.
+- **Locally:** these commands, then `00_setup_check.ipynb`.
+- Every lab starts from a **supplied reference state**.
 
 ```bash
 # file: terminal (local option)
@@ -74,10 +74,25 @@ uv run jupyter lab
 
 *Today*
 
-- **Session 1 · What a validator needs**: Validation is evidence on conceptual soundness, outcomes and monitoring, and each claim in a model card is supported, unsupported or untestable
-- **Session 2 · Proper scores and recalibration maps**: Proper scores against the base rate show what AUC hides; a map fitted on held-out rows repairs the level, not the ranking
-- **Session 3 · Scorecards when reasons must be given**: Where reasons are owed to applicants, a scorecard that matches the boosted model within noise is the defensible choice
-- **Session 4 · Calibration by subgroup**: Calibrated on average can hide a group the model never saw; each group's gap needs its interval
+- **Session 1 · What a validator needs**: Validation is evidence of three kinds, and each claim in a model card is supported, unsupported or untestable
+- **Session 2 · Proper scores and recalibration maps**: Score the probabilities against the base rate, read them in bins, then fit and choose a repair map
+- **Session 3 · Scorecards when reasons must be given**: Where reasons are owed to applicants, a scorecard is compared with the boosted model on the same rows before one is recommended
+- **Session 4 · Calibration by subgroup**: The repaired probabilities are checked again by region and by age band, each rate with its interval
+
+#### [day1#course-map] The course at a glance
+
+*Uncertainty, Interpretability and Model Validation*
+
+#### [day1#course-assumes] What this course assumes
+
+*Before we start*
+
+- A boosted model adds up many small decision trees, each correcting the ones before it.
+- AUC is the chance that a random defaulter scores higher than a random non-defaulter; 0.5 is guessing.
+- A model is calibrated when, of the applicants it gives 10%, about 10% default.
+- A logistic regression adds up weighted features to predict the log-odds of an outcome, ln(p / (1 − p)).
+
+More depth: AE-201 and DS-301.
 
 ### Session 1: What a validator needs
 
@@ -96,10 +111,8 @@ Course map: Day 1 of 4, session 1 of 4
 *What validation must show*
 
 - **Conceptual soundness.** Is the design fit for the purpose: the target, the data, the features, the training choices?
-- **Outcome analysis.** Does it perform on rows it never saw: discrimination, calibration, intervals, every group?
+- **Outcome analysis.** Does it perform on rows it never saw, overall and in every group?
 - **Monitoring.** Will anyone notice when it stops working: which metric, which threshold, who acts?
-
-> **This week.** Day 1 and 2 are outcome analysis; Day 3 tests soundness of the explanations; Day 4 adds monitoring and the decision.
 
 #### [day1#independent-means-other-rows] Independent means other people, other rows and other questions
 
@@ -110,19 +123,18 @@ Course map: Day 1 of 4, session 1 of 4
 | Question | Does my model work? | Where does it stop working, and for whom? |
 | Rows | Their training and test split | Rows they never touched: calib and holdout |
 | Output | A model and a card | Rated findings, conditions of use, a decision |
-| At the lender | The credit analytics team | Your model risk team, reporting to the head of model risk |
 
-> **What goes wrong.** A validator who retrains the model has become a second developer; repairs belong to the developers.
+> **What goes wrong.** A validator who retrains the model has become a second developer.
 
 #### [day1#claims-evidence-verdicts] Every claim gets one of three verdicts
 
-*Reading a model card*
+*Reading the claims*
+
+The model card is the developers' own document: what the model is for and what they claim.
 
 - **Supported.** The package's evidence, or your recomputation, backs the claim as written.
-- **Unsupported.** The evidence is missing, or it contradicts the claim. Missing counts.
+- **Unsupported.** The evidence contradicts the claim, or is missing. Silence is not support.
 - **Untestable.** No data you have, or could have today, can test it as written. Rewrite it as a test.
-
-> **The habit.** "Supported" needs evidence. Silence is not support.
 
 #### [day1#package-six-claims] The package's card makes six claims
 
@@ -135,44 +147,42 @@ Course map: Day 1 of 4, session 1 of 4
 5. It will remain accurate for the next three years.
 6. The reasons shown to officers are the causes of an applicant's risk.
 
-> **Also in the package.** `metadata.json` (what they did) and `evidence.json` (what they measured). Read all three first.
+> **Also in the package.** `metadata.json` (what they did) and `evidence.json` (what they measured).
 
-#### [day1#headline-auc-rows] The claimed AUC came from rows the shipped model had seen
+#### [day1#headline-auc-rows] The card says 0.864. What do your holdout rows say?
 
 *One recomputation*
 
 | Item | Value |
 | --- | --- |
 | Claimed in the card | 0.864 |
-| On the training rows | 0.858 |
 | On the holdout | 0.755 |
 
 - The developers held out 4,000 rows, measured, then **retrained on all rows** and shipped that model.
-- The shipped model has seen the 4,000 rows: its 0.864 is an in-sample number.
-- On 10,000 rows it never saw: 0.755.
+- The shipped model has learned from those 4,000 rows: its 0.864 is an in-sample number.
+
+| Item | Value |
+| --- | --- |
+| On the training rows | 0.858 |
 
 #### [day1#guarantees-assumptions] Every guarantee this week holds under a condition you must state
 
-*Guarantees and assumptions*
+*Reading a guarantee*
 
-| Evidence | It guarantees | If this holds |
+| Evidence | What it promises | The condition |
 | --- | --- | --- |
-| A holdout score | Performance on similar new applicants | New applicants look like the holdout |
-| Recalibration | Average calibration | The calib rows look like the applicants |
-| Conformal intervals | 90% coverage on average | Rows are exchangeable |
-| An explanation | What the model does | Not what causes default |
-
-> **What goes wrong.** Quoting the guarantee and dropping the condition, where the next failure comes from.
+| A holdout score | Performance on new applicants | They look like the holdout |
+| Repaired probabilities | Right on average | New applicants look like the calib rows |
+| An interval around a prediction | Holds the truth 90% of the time | New rows are drawn like the calib rows |
+| An explanation | What the model does | Read as the model's behaviour, not as a cause |
 
 #### [day1#credit-data-personal] Validation data is applicants' personal data, even in a model risk team
 
 *Responsible use*
 
 - Income, loans and missed payments of named people fall under the **Personal Data Protection Law**.
-- A validator needs outcomes and predictions, not names: ask for the minimum, and ask the data protection officer.
-- Subgroup columns (age band, gender, region) are needed to audit the model and must not leak into it.
-
-- **In this course.** Every applicant is synthetic; no real borrower data enters a repository.
+- A validator needs outcomes and predictions, not names: ask the data protection officer for the minimum.
+- Age band, gender and region are needed to audit the model and must not leak into it.
 
 #### [day1#check-supported-claim] Which verdict does claim 4 get?
 
@@ -207,44 +217,48 @@ Read the package's model card, metadata and evidence, recompute the claimed AUC 
 *Session 2*
 
 - Score probabilities with the Brier score and log loss against the base-rate forecast
-- Read reliability bins and the Brier decomposition, and trace the miscalibration to a 50/50 training sample
+- Read reliability bins and the Brier decomposition, and trace what they show to its cause in the metadata
 - Choose between a Platt and an isotonic map and state what no map can repair
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#proper-scores] A proper score rewards the forecaster for saying what they believe
+#### [day1#proper-scores] A proper score is best, on average, only when the forecaster says what they believe
 
-*From AE-201's calibration plot to a validator's score*
+*Scoring a probability*
+
+- One loan defaulted. Model A had said 0.51, model B 0.99.
+- Accuracy at 0.5 gives both the same mark. It is not proper.
+- The Brier score is the mean squared gap between forecast and outcome (0 is best, 1 worst). It is proper.
+- Log loss is proper too; it punishes a confident miss without limit.
 
 ```python
-# file: Lab 1.2 · step 1
 def brier(y, p):
     return np.mean((p - y) ** 2)
+```
 
+```python
 def log_loss(y, p):
     p = np.clip(p, 1e-12, 1 - 1e-12)
     return -np.mean(y * np.log(p)
                     + (1 - y) * np.log(1 - p))
 ```
 
-- Both are **proper**: the expected score is best when the forecast equals the true probability.
-- Accuracy at 0.5 is not: 0.51 and 0.99 score the same.
-- Log loss punishes a confident miss hard; Brier is bounded.
+#### [day1#beaten-by-base-rate] Can the package beat a forecast that knows nothing?
 
-#### [day1#beaten-by-base-rate] As a probability, the package loses to the base rate
+*The simplest honest forecast*
 
-*A forecast that knows nothing*
+The base-rate forecast gives every applicant the default rate of the calib rows, about 10%.
 
-| Forecast on the holdout | Brier | Log loss | AUC |
+| Forecast on the holdout | AUC | Brier | Log loss |
 | --- | --- | --- | --- |
-| The package, as shipped | 0.199 | 0.586 | 0.755 |
-| Everyone gets the calib default rate | 0.090 | 0.324 | 0.500 |
+| The package, as shipped | 0.755 | 0.199 | 0.586 |
+| Everyone gets the base rate | 0.500 | 0.090 | 0.324 |
 
 > **What goes wrong.** Reporting AUC alone. The model that ranks better is the worse probability by both proper scores.
 
-#### [day1#reliability-diagram-bins] Reliability bins put predicted against observed, bin by bin
+#### [day1#reliability-diagram-bins] Reliability bins compare predicted with observed, a tenth of the applicants at a time
 
-*Seeing calibration*
+*Seeing where it goes wrong*
 
 | Bin (1,000 each) | Predicted | Observed |
 | --- | --- | --- |
@@ -253,50 +267,53 @@ def log_loss(y, p):
 | Seventh | 0.484 | 0.108 |
 | Highest | 0.854 | 0.314 |
 
-- **Equal-count** bins: every observed rate rests on 1,000 applicants.
-- Every bin of the package lies far below the diagonal.
-- Expected calibration error: **0.30**. A summary, not a proper score.
+- Every bin defaults far less often than predicted.
+- Expected calibration error (ECE), the mean gap over the bins: **0.30**. A summary, not a proper score.
 
-#### [day1#brier-decomposition] Brier = reliability minus resolution plus uncertainty
+#### [day1#brier-decomposition] The package's 0.199 splits into three parts
 
 *What the Brier score is made of*
 
+Brier = reliability + uncertainty − resolution
+
 | Item | Value |
 | --- | --- |
-| Reliability (miscalibration) | 0.117 |
-| Uncertainty (the base rate) | 0.089 |
-| Resolution (separation) | 0.008 |
+| Reliability: how far the levels are off | 0.117 |
+| Uncertainty: the base rate alone | 0.089 |
+| Resolution: what separating applicants wins back | 0.008 |
 
-> **Read it.** The package loses more to miscalibration than it gains from separating applicants. A map can remove most of the first term; no model changes the second.
+> **Read the Brier decomposition.** Wrong levels cost far more than the ranking earns. A repair can remove most of the first part; no model changes the second.
 
-#### [day1#rebalancing-inflates] Trained on a 50/50 sample, applied where one in ten defaults
+#### [day1#rebalancing-inflates] One line in the metadata explains it
 
 *Why every bin is so high*
 
-1. **1 · Rebalance** Non-defaults dropped until half the rows default
-2. **2 · Train** The model learns odds for a world with 50% defaults
+"non-defaults dropped at random to a 50/50 sample"
+
+1. **1 · Rebalance** Half the training rows now default
+2. **2 · Train** The model learns the odds of a world with 50% defaults
 3. **3 · Apply** About 10% default: every probability is inflated
 
-> **A quick check.** Rescaling the odds to the true base rate takes Brier from 0.199 to 0.082; the report still uses a map fitted on set-aside rows.
+> **A quick check.** Rescaling the odds to the true base rate takes Brier from 0.199 to 0.082.
 
-#### [day1#platt-and-isotonic] Platt and isotonic maps, fitted on the calib rows, judged on the holdout
+#### [day1#platt-and-isotonic] A recalibration map turns each score into a probability that fits the outcomes
 
-*Recalibration as a choice*
+*Two ways to repair the level*
 
-| Holdout | Brier | Log loss | ECE | AUC |
+| Fitted on calib, judged on the holdout | Brier | Log loss | ECE | AUC |
 | --- | --- | --- | --- | --- |
 | Raw package | 0.199 | 0.586 | 0.304 | 0.755 |
-| Platt: logistic on the logit, two parameters | 0.081 | 0.284 | 0.011 | 0.755 |
-| Isotonic: any non-decreasing step | 0.081 | 0.287 | 0.012 | 0.754 |
+| Platt scaling: logistic regression on the score's log-odds, two parameters | 0.081 | 0.284 | 0.011 | 0.755 |
+| Isotonic regression: any steps that never go down | 0.081 | 0.287 | 0.012 | 0.754 |
 
-- On 10,000 calib rows they tie; on 500, isotonic's log loss is 0.306, Platt's 0.286.
+- On only 500 calib rows, isotonic's log loss is 0.306, Platt's 0.286.
 - Choose Platt: as good, steadier, and it keeps the AUC exactly.
 
-#### [day1#what-no-map-repairs] A map of the score cannot see what the score cannot see
+#### [day1#what-no-map-repairs] What a map of the score repairs, and what it cannot
 
-*The limit of the repair*
+*After the repair*
 
-- It fixes the **average** relation between score and outcome: the 50/50 inflation.
+- It repairs the **average** relation between score and outcome: the 50/50 inflation.
 - It cannot improve the ranking.
 - It cannot fix a group whose risk differs at the **same score**.
 - It holds while new applicants resemble the calib rows; Day 2 asks how long.
@@ -343,16 +360,16 @@ Course map: Day 1 of 4, session 3 of 4
 
 *When the applicant must be told why*
 
-- **The package.** 300 boosted trees and a map. Its reasons are estimated afterwards and move between refits (Day 3).
-- **A points scorecard.** A few characteristics, a few bins each, points that add up. The points lost are the reasons.
+- **The package.** 300 boosted trees and a map. Its reasons have to be estimated afterwards.
+- **A points scorecard.** A scorecard uses a few characteristics, a few bins each, and points that add up. The points lost are the reasons.
 
-> **The validator's question.** Does the boosted model earn its opacity on these rows? A scorecard benchmark answers it.
+> **The validator's question.** Does the boosted model earn its opacity on these rows?
 
-#### [day1#monotone-attributes] Four characteristics, cut into bins whose default rate moves one way
+#### [day1#monotone-attributes] Four characteristics, cut so the default rate is monotone: it moves one way
 
-*Lab 1.3 · step 1*
+*First, cut the bins*
 
-| Characteristic (calib rows) | Attributes and default rate |
+| Characteristic | Bins and their default rate, calib rows |
 | --- | --- |
 | Instalment share of inflow | below 20%: 4.6% · 20 to 35%: 11.2% · 35% or more: 26.6% |
 | Declared income to inflow | up to 1.3: 6.6% · above 1.3: 18.7% |
@@ -363,7 +380,7 @@ Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#points-double-odds] A logistic regression on the bins, scaled so 20 points double the odds
 
-*Lab 1.3 · steps 2 and 3*
+*Then, coefficients to points*
 
 ```python
 # file: Lab 1.3 · step 3
@@ -372,18 +389,20 @@ worst = t.groupby("characteristic").beta.transform("max")
 t["points"] = (factor * (worst - t.beta)).round()
 ```
 
-| Attribute | Points |
+| Bin | Points |
 | --- | --- |
 | Instalment share below 20% | 57 |
 | Declared to inflow up to 1.3 | 34 |
 | Nine or more years in business | 33 |
 | No prior missed payment | 19 |
 
-The riskiest attribute of each characteristic scores 0. Base points 461; scores 461 to 604.
+The riskiest bin of each characteristic scores 0. Base points 461; scores run from 461 to 604.
 
-#### [day1#reasons-from-points] The reasons are the points the applicant lost, read straight from the card
+40 points apart means four times the odds of repaying, at any score.
 
-*Lab 1.3 · step 4*
+#### [day1#reasons-from-points] The reasons are the points the applicant lost
+
+*Last, read the reasons*
 
 | One holdout applicant | Points | Lost |
 | --- | --- | --- |
@@ -395,16 +414,18 @@ The riskiest attribute of each characteristic scores 0. Base points 461; scores 
 - Score 461 + 100 = 561. Reasons: instalment share, then years in business.
 - Nothing is estimated afterwards: the same applicant always gets the same reasons.
 
-#### [day1#scorecard-vs-boosted] On the same 10,000 rows the scorecard matches the package within noise
+#### [day1#scorecard-vs-boosted] What does the boosted model gain on the same 10,000 rows?
 
-*Lab 1.3 · step 5*
+*Same rows, two models*
 
 | Holdout | AUC | Brier | Log loss |
 | --- | --- | --- | --- |
 | The package, boosted, after the Platt map | 0.755 | 0.081 | 0.284 |
 | Scorecard, four characteristics | 0.752 | 0.081 | 0.284 |
 
-AUC difference, package minus scorecard: **+0.003**, 95% paired interval **-0.009 to +0.015**.
+> **Recap.** A bootstrap redraws the rows many times; the middle 95% of the results is a 95% interval.
+
+Each redraw scores both models, a paired interval: package minus scorecard **+0.003**, from **-0.009 to +0.015**.
 
 > **The decision.** The interval contains zero and reasons must be given: the scorecard is the defensible choice for this product.
 
@@ -412,8 +433,8 @@ AUC difference, package minus scorecard: **+0.003**, 95% paired interval **-0.00
 
 *What the scorecard costs*
 
-- **Detail.** 33 distinct scores on the holdout, so many ties; no interactions unless someone builds them.
-- **Upkeep.** Bins cut by hand, revisited when the population moves. A left-out characteristic is simply absent.
+- **Detail.** 33 distinct scores on the holdout, so many ties; no combined effects unless someone builds them.
+- **Upkeep.** Bins cut by hand, revisited when the population moves.
 - **What it buys.** Exact reasons, a short validation, and a model cheap enough to rebuild often.
 
 #### [day1#check-scorecard] Which recommendation does the evidence support?
@@ -425,7 +446,7 @@ AUC difference, package minus scorecard: **+0.003**, 95% paired interval **-0.00
 - A. The boosted model: its AUC is 0.007 higher
 - B. The scorecard: the gap is within noise and its reasons are exact
 - C. Compare the two separate AUC intervals first
-- D. The boosted model, with Shapley values as reasons
+- D. The boosted model, with reasons computed afterwards
 
 #### [day1#lab-1-3] A points scorecard against the package model
 
@@ -454,9 +475,9 @@ Bin four characteristics, fit a logistic regression on the calib rows, turn it i
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#calibrated-on-average] Calibrated on average can hide a group the model under-predicts
+#### [day1#calibrated-on-average] Repaired on average. Is it right for every group?
 
-*Calibration by subgroup*
+*One average, many groups*
 
 - After Platt, mean predicted 0.090 against 0.099 observed on the holdout.
 - Region and age band are **not features** of the package, by design.
@@ -464,9 +485,9 @@ Course map: Day 1 of 4, session 4 of 4
 
 - **Why it matters at the lender.** An under-predicted group gets loans priced below its risk; an over-predicted one is declined too often. Both harm people.
 
-#### [day1#calibration-by-region] The Northern region defaults 6.7 points more often than predicted
+#### [day1#calibration-by-region] Which region defaults more often than the model predicts?
 
-*Lab 1.4 · by region*
+*Five regions*
 
 | Region | n | Predicted | Observed | 95% interval |
 | --- | --- | --- | --- | --- |
@@ -476,20 +497,22 @@ Course map: Day 1 of 4, session 4 of 4
 | Southern | 1,386 | 9.2% | 9.7% | 8.2 to 11.3 |
 | Northern | 508 | 8.7% | 15.4% | 12.5 to 18.8 |
 
-As in AE-201, every slice gets an interval before it is compared: here a Wilson interval on the observed rate. A finding is a prediction outside it.
+A Wilson interval is a 95% interval for a proportion that stays sound in small groups.
 
-#### [day1#calibration-by-age] Applicants aged 18 to 24 are under-predicted by about 5 points
+A finding is a prediction outside the interval: the North, under-predicted by 6.7 points.
 
-*Lab 1.4 · by age band*
+#### [day1#calibration-by-age] The model already gives the young a higher risk. Is it enough?
+
+*Two age bands*
 
 | Item | Value |
 | --- | --- |
-| 18-24 · predicted | 12.7% |
-| 18-24 · observed | 17.5% |
 | 35-44 · predicted | 8.2% |
 | 35-44 · observed | 8.4% |
+| 18-24 · predicted | 12.7% |
+| 18-24 · observed | 17.5% |
 
-18-24: 1,201 applicants, observed interval 15.4% to 19.7%, prediction outside. The other bands sit inside their intervals.
+18-24: 1,201 applicants, interval 15.4% to 19.7%, prediction outside. The other bands sit inside theirs.
 
 #### [day1#report-gap-not-fix] Report the gap, its interval and its likely cause; leave the fix to the owners
 
@@ -537,6 +560,5 @@ Break the recalibrated probabilities down by region and age band, put a 95% inte
 
 *Tomorrow*
 
-- A point prediction of a loss amount says nothing about how wrong it can be.
-- Tomorrow: conformal intervals and prediction sets, the condition their 90% rests on, and how fast a model's evidence decays.
-- Prepare: reread the bootstrap pre-work; bring one question about today's diagram.
+- A single predicted loss is silent about its error.
+- Intervals around predictions, the condition they rest on, and how fast a model's evidence ages.
