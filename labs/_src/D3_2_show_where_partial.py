@@ -156,7 +156,7 @@ U.check(share[-1] > 0.5 and share[0] > 0.5, "at both ends of the grid, most PD r
 # %%
 def report_choice() -> tuple[str, str]:
     # BEGIN SOLUTION
-    return "ALE", (f"Among realistic applicants, predicted risk changes little with declared income below about 12,000 SAR and "
+    return "ALE", (f"Among realistic applicants, predicted risk changes little with declared income below about 9,000 SAR and "
                    f"rises above it, by {ale_rise:.2f} between {grid[5]:,.0f} and {grid[-1]:,.0f} SAR. Partial dependence shows "
                    f"{pd_rise / ale_rise:.1f} times that rise because, at the top of the grid, {share[-1]:.0%} of the rows it "
                    "averages over pair a high declared income with a bank inflow no real applicant has.")

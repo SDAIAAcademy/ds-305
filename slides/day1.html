@@ -202,7 +202,7 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" data-label="Two scores" id="proper-scores" data-lo="LO1">
   <div class="kicker">Scoring a probability</div>
-  <h2>A <dfn>proper score</dfn> is best, on average, when the forecaster says what they believe</h2>
+  <h2>A <dfn>proper score</dfn> is best, on average, only when the forecaster says what they believe</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>One loan defaulted. Model A had said 0.51, model B 0.99.</li>
@@ -219,7 +219,7 @@ uv run jupyter lab</code></pre>
                     + (1 - y) * np.log(1 - p))</code></pre></div>
     </div>
   </div>
-  <aside class="notes"><p>Ask: "Does accuracy at 0.5 see any difference between A and B?" Press 1: none. Press 2: the Brier score does, 0.2401 against 0.0001. Press 3: log loss. Both are proper: the expected score is best when the forecast equals the true probability. For both, lower is better. The code is Lab 1.2, step 1. Then ask who at the lender uses the probability itself, not the rank: pricing, provisions for expected loss, and the officer who reads "40%" and declines.</p><p>Do the toy case on the board: outcomes 0, 1, 1 with forecasts 0.2, 0.7, 0.9 give Brier 0.0467 and log loss 0.228 (the lab's first check). If the first forecast were 0.999, the log loss would explode; that is why the lab clips. Drawing a calibration plot and fitting a first map are taught in depth in AE-201; the refresher line is all the room needs here.</p><p>Sources: Gneiting and Raftery, Strictly Proper Scoring Rules (2007).</p></aside>
+  <aside class="notes"><p>Ask: "Does accuracy at 0.5 see any difference between A and B?" Press 1: none. Honest forecasts do well on accuracy too, but so does any forecast on the same side of 0.5, so it fails the word "only" (the source calls that proper but not strictly proper; this course says proper for strictly proper). Press 2: the Brier score does, 0.2401 against 0.0001. Press 3: log loss. Both are proper: the expected score is best only when the forecast equals the true probability. For both, lower is better. The code is Lab 1.2, step 1. Then ask who at the lender uses the probability itself, not the rank: pricing, provisions for expected loss, and the officer who reads "40%" and declines.</p><p>Do the toy case on the board: outcomes 0, 1, 1 with forecasts 0.2, 0.7, 0.9 give Brier 0.0467 and log loss 0.228 (the lab's first check). If the first forecast were 0.999, the log loss would explode; that is why the lab clips. Drawing a calibration plot and fitting a first map are taught in depth in AE-201; the refresher line is all the room needs here.</p><p>Sources: Gneiting and Raftery, Strictly Proper Scoring Rules (2007).</p></aside>
 </section>
 
 <section class="slide" data-label="Two forecasts" id="beaten-by-base-rate" data-lo="LO1">

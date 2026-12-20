@@ -8,6 +8,7 @@
 - Earlier courses are no longer presumed on the slides: calibration and intervals are recalled in a line. The introductions of Labs 1.2 and 1.4 were reworded to match; the lab code is unchanged.
 - Practice questions: three explanations or comments reworded so that they use no term before it is taught; one wrong option of the checkpoint `check-scorecard` reworded. No key changed.
 - Review: the slide `proper-scores` says again that the Brier score and log loss are proper; the notes of `pd-ale-disagree` no longer claim that the two curves agree best where few rows are impossible; Model Drift is defined on `rule-out-decoy`; session summaries and outcomes no longer answer a question asked on the slides.
+- Corrections: a proper score is best *only* for the honest forecast (`proper-scores`, Lab 1.2); the effect-plot caption says risk is flat below about 9,000 SAR, not 12,000 (`which-curve-report`, Lab 3.2); the cadence checkpoint of Lab 2.4 counts four more cycles over two years, not a year. Lab code that computes a result is unchanged.
 - Closing slide: the next courses are DS-309 and DS-404.
 
 ## 2027.3.1 (2026-12-15)

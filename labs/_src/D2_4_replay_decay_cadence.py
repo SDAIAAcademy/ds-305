@@ -253,8 +253,8 @@ print(late.round(0).to_string())
 # altered which applicants default, so only a new model can rank them again.</details>
 #
 # <details><summary>2 · Quarterly retraining saves more in losses. Why is it not the recommendation?</summary>
-# Four more cycles a year at 150,000 SAR cost more than the extra 330,000 SAR or so they save. A model that
-# is cheaper to validate, such as a scorecard, crosses that line sooner.</details>
+# Four more cycles over the two years, at 150,000 SAR each (600,000), cost more than the extra 330,000 SAR
+# or so they save. A model that is cheaper to validate, such as a scorecard, crosses that line sooner.</details>
 #
 # <details><summary>3 · Which trigger would have caught the change soonest?</summary>
 # The event itself: the lender knew in advance that collections would change. Outcome-based triggers wait for

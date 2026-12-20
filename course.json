@@ -392,7 +392,7 @@
         {
           "title": "Decay and retraining cadence",
           "outcomes": [
-            "Measure AUC, calibration in the large and interval coverage by the model's age",
+            "Measure AUC, level (mean predicted against observed rate) and interval coverage by the model's age",
             "Tell what recalibration fixes from what only retraining fixes",
             "Choose a retraining cadence by expected cost in SAR and write a monitoring trigger with its action"
           ],

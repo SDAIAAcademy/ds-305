@@ -177,10 +177,10 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
     <div class="arrow frag" data-frag="b">→</div>
     <div class="step c-coral frag" data-frag="b"><b>Stop</b>when the total passes q (with a random share of the last grade)</div>
   </div>
-  <ul class="bullets small mt">
+  <div class="mt"><ul class="bullets small">
     <li class="frag">Unsure applicants, whose probabilities are spread, get larger sets.</li>
     <li class="frag">The random share makes coverage exact rather than too high.</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Presses 1 and 2: the two steps. Ask: "Take q as 0.85 and leave the random share aside. One applicant is at 0.90, 0.06, 0.04, another at 0.40, 0.35, 0.25. How many grades does each get?" One, because 0.90 already passes; and three, because 0.75 does not. Press 3: the pattern. Press 4: why there is a random share.</p><p>APS is from Romano, Sesia and Candes. The course helper implements the randomised version with a fixed seed so runs repeat. Without randomisation APS over-covers, sometimes badly with three classes: the threshold can land at 1 and every set holds all three grades.</p><p>Sources: Romano, Sesia and Candes, Classification with Valid and Adaptive Coverage.</p></aside>
 </section>
 

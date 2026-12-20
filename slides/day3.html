@@ -9,7 +9,7 @@
   <div class="kicker">Review of Day 2</div>
   <h2>Which statement about the loss intervals is supported?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The package's loss intervals cover 91% of holdout defaults and 77% of loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence belongs in the report?</p>
+    <p class="lead">The package's loss intervals cover 91% of holdout defaults and 77% of defaults on loans above 25,000 SAR. Version 1.0's intervals stayed near 90% for two years while its AUC fell from 0.76 to 0.68. Which sentence belongs in the report?</p>
     <div class="opts">
       <div class="opt" data-why="Reads marginal coverage as a promise for every group">Every loan's interval holds 90% of the time</div>
       <div class="opt" data-ok>Coverage holds overall, not for large loans, and says nothing about ranking</div>
@@ -73,7 +73,7 @@
   <h2>Two incomes move together. What does shuffling one of them do?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li class="frag" data-frag="a">98% of real applicants declare between 0.72 and 2.36 times their bank inflow.</li>
+      <li class="frag" data-frag="a">98% of real applicants in the holdout declare between 0.72 and 2.36 times their bank inflow.</li>
       <li class="frag" data-frag="b">After the shuffle, a row may declare 20,000 against an inflow of 4,000. Nobody does.</li>
       <li class="frag">The model reads that as overstatement and predicts high risk: importance measures its reaction to fiction.</li>
     </ul>
@@ -161,20 +161,20 @@
     <div class="step c-coral frag" data-frag="b"><b>3 · Accumulate</b>Add the mean changes from left to right, centre at zero</div>
   </div>
   <p class="small mt frag">Every prediction is for a nearby, realistic applicant: their bank inflow already matches an income in that bin.</p>
-  <aside class="notes"><p>Press 1: the nudge. Press 2: the sum. Press 3: why it stays inside the data. Work one bin on the board: applicants who declare between 9,070 and 11,650 are scored at both edges, and the mean difference is that bin's step of the curve.</p><p>ALE was proposed by Apley and Zhu to fix exactly this: effects of correlated predictors without extrapolation. Its price: it answers a local question ("how does risk change between similar real applicants?"), and it is harder to explain to a committee than PD.</p><p>Sources: Apley and Zhu, Visualizing the Effects of Predictor Variables in Black Box Supervised Learning Models.</p></aside>
+  <aside class="notes"><p>Press 1: the nudge. Press 2: the sum. Press 3: why it stays inside the data. Work one bin on the board: applicants who declare between 11,650 and 13,880 are scored at both edges, and the mean difference is that bin's step of the curve.</p><p>ALE was proposed by Apley and Zhu to fix exactly this: effects of correlated predictors without extrapolation. Its price: it answers a local question ("how does risk change between similar real applicants?"), and it is harder to explain to a committee than PD.</p><p>Sources: Apley and Zhu, Visualizing the Effects of Predictor Variables in Black Box Supervised Learning Models.</p></aside>
 </section>
 
 <section class="slide" data-label="Two curves" id="pd-ale-disagree" data-lo="LO3">
   <div class="kicker">The same feature, twice</div>
   <h2>Declared income, drawn by both methods</h2>
   <table class="t small">
-    <tr><th>Declared income (SAR)</th><th class="num">4,310</th><th class="num">7,290</th><th class="num">9,070</th><th class="num">11,650</th><th class="num">13,880</th><th class="num">18,930</th></tr>
+    <tr><th>Declared income (SAR), six of ten grid values</th><th class="num">4,310</th><th class="num">7,290</th><th class="num">9,070</th><th class="num">11,650</th><th class="num">13,880</th><th class="num">18,930</th></tr>
     <tr><td>PD, centred at zero</td><td class="num">-0.036</td><td class="num">-0.055</td><td class="num">-0.033</td><td class="num">0.035</td><td class="num">0.073</td><td class="num">0.133</td></tr>
     <tr><td>ALE, centred at zero</td><td class="num"><span class="frag" data-frag="a">-0.032</span></td><td class="num"><span class="frag" data-frag="a">-0.032</span></td><td class="num"><span class="frag" data-frag="a">-0.026</span></td><td class="num"><span class="frag" data-frag="a">0.012</span></td><td class="num"><span class="frag" data-frag="a">0.047</span></td><td class="num"><span class="frag" data-frag="a">0.080</span></td></tr>
     <tr><td>PD rows outside the data</td><td class="num"><span class="frag" data-frag="b">75%</span></td><td class="num"><span class="frag" data-frag="b">29%</span></td><td class="num"><span class="frag" data-frag="b">17%</span></td><td class="num"><span class="frag" data-frag="b">17%</span></td><td class="num"><span class="frag" data-frag="b">27%</span></td><td class="num"><span class="frag" data-frag="b">53%</span></td></tr>
   </table>
   <p class="small mt-s frag">From 9,070 to 18,930 riyals PD rises by 0.166 and ALE by 0.106, in predicted default probability: 1.6 times as much.</p>
-  <aside class="notes"><p>Read the PD row: from 9,070 to 18,930 it climbs from -0.033 to 0.133. Ask: "Over the same stretch, how far does ALE climb? Write a number." Press 1: from -0.026 to 0.080, so 0.106. Ask: "Which end of the grid has the larger share of impossible PD rows?" Press 2: the low end, 75%, against 53% at the top. Press 3: the gap in one number.</p><p>From the Lab 3.2 solution run on 4,000 holdout applicants. The two part most at the top (0.053 apart), where 53% of the PD rows are impossible. At the bottom the centred curves happen to lie close (0.004 apart) although 75% are impossible. So the share of impossible rows warns about a point of the curve; it does not measure the gap. The disagreement is not huge, and that is a fair finding too: the report says by how much the curves differ and why, rather than declaring PD wrong.</p></aside>
+  <aside class="notes"><p>Read the PD row: from 9,070 to 18,930 it climbs from -0.033 to 0.133. Ask: "Over the same stretch, how far does ALE climb? Write a number." Press 1: from -0.026 to 0.080, so 0.106. Ask: "Which end of the grid has the larger share of impossible PD rows?" Press 2: the low end, 75%, against 53% at the top. Press 3: the gap in one number.</p><p>From the Lab 3.2 solution run on 4,000 holdout applicants. The lab prints ten grid values and the table shows six. Among the four left out, ALE is -0.015 at 5,540 and -0.011 at 8,120, so the low end of the lab's curve is a little less flat than this row. The two part most at the top (0.053 apart), where 53% of the PD rows are impossible. At the bottom the centred curves happen to lie close (0.004 apart) although 75% are impossible. So the share of impossible rows warns about a point of the curve; it does not measure the gap. The disagreement is not huge, and that is a fair finding too: the report says by how much the curves differ and why, rather than declaring PD wrong.</p></aside>
 </section>
 
 <section class="slide" data-label="Count them" id="counting-impossible-rows" data-lo="LO3">
@@ -205,7 +205,7 @@
 <section class="slide" data-label="Report" id="which-curve-report" data-lo="LO3">
   <div class="kicker">What the report shows</div>
   <h2>One curve goes in the report. Which one, and with what caption?</h2>
-  <div class="callout tip frag"><b>ALE, and say what PD would have claimed.</b> Among realistic applicants, predicted risk changes little with declared income below about 12,000 riyals and rises above it, by 0.11 between 9,070 and 18,930 riyals. PD shows 1.6 times that rise: at the top, 53% of its rows pair a high declared income with a bank inflow no real applicant has.</div>
+  <div class="callout tip frag"><b>ALE, and say what PD would have claimed.</b> Among realistic applicants, predicted risk changes little with declared income below about 9,000 riyals and rises above it, by 0.11 between 9,070 and 18,930 riyals. PD shows 1.6 times that rise: at the top, 53% of its rows pair a high declared income with a bank inflow no real applicant has.</div>
   <div class="callout warn small mt-s frag"><b>Neither is causal.</b> ALE does not say what would happen if an applicant earned more.</div>
   <aside class="notes"><p>Pairs choose a curve and draft two sentences for the caption. Press 1: the course's caption, the output of Lab 3.2 step 5 in full mode. Press 2: the limit of both. Insist that both curves are correct answers to different questions; the validator chooses the question that matches the use (an officer comparing applicants).</p></aside>
 </section>

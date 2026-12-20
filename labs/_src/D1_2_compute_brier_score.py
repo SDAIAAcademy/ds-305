@@ -53,8 +53,8 @@ print(f"calib {len(cal):,} rows, holdout {len(hold):,} rows, {y.mean():.1%} of t
 # %% [markdown]
 # ## 1 · Two proper scores (4')
 #
-# A scoring rule is **proper** when the forecaster gets the best expected score by reporting what they
-# believe. Both of these are proper; accuracy at a threshold is not.
+# A scoring rule is **proper** when the forecaster gets the best expected score only by reporting what
+# they believe. Both of these are proper; accuracy at a threshold is not.
 #
 # - Brier score: `mean((p - y)^2)`, between 0 and 1, lower is better.
 # - Log loss: `-mean(y log p + (1 - y) log(1 - p))`, lower is better, and very harsh on a confident miss.
