@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.4.0"
+version: "2027.4.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-305/index.html"
@@ -181,7 +181,8 @@ An independent validation of another participant's or a course model package, in
 
 ### Validation and reporting
 
-- [Board of Governors of the Federal Reserve System, SR 11-7: Guidance on Model Risk Management (2011)](https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.htm)
+- [Board of Governors of the Federal Reserve System, SR 11-7: Guidance on Model Risk Management (2011; replaced by SR 26-2)](https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.htm)
+- [Board of Governors of the Federal Reserve System, SR 26-2: Revised Guidance on Model Risk Management (2026)](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm)
 - [Kapoor and others, REFORMS: Reporting Standards for Machine Learning Based Science](https://arxiv.org/abs/2308.07832)
 - [REFORMS checklist and guidelines](https://reforms.cs.princeton.edu/)
 - [Mitchell and others, Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993)
@@ -223,4 +224,4 @@ An independent validation of another participant's or a course model package, in
 
 SDAIA Academy · Data Science Track · Uncertainty, Interpretability and Model Validation
 
-Course version 2027.4.0 · engine 1.1.1 · built 2026-12-20 · commit c7ae623
+Course version 2027.4.1 · engine 1.1.2 · built 2026-12-20 · commit 668daff

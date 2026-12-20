@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -1009,7 +1009,7 @@ Half-yearly. Four more cycles save 329,360 SAR, so quarterly pays only below abo
 *What bounds the cadence*
 
 - **Validation time.** Six weeks per boosted model: a quarterly cycle keeps one in validation half the time. Day 1's scorecard validates faster, so its break-even is easier to reach.
-- **Outcome delay.** With outcomes six months late, every retrain learns the old world. No schedule then saves more than its cycles cost.
+- **Outcome delay.** With outcomes six months late, most retrains learn only the old world. No schedule then saves more than its cycles cost.
 
 #### [day2#trigger-and-action] A monitoring rule names its trigger and its action
 
@@ -1641,7 +1641,7 @@ Two high findings from this table: the Northern region and applicants aged 18 to
 *Two groups at once*
 
 - Young Northern applicants default at 39% in the sample, on 18 defaults.
-- The interval runs from 26% to 54%: a reason to watch, not a finding.
+- The interval runs from 26% to 54%; the 12.7% predicted lies outside it. Under 50 defaults, monitor the cell, do not rate it.
 - Report crossed cells with their counts and intervals, or not at all.
 
 - **6 to 30** defaults per age band within the Northern region
@@ -1997,7 +1997,7 @@ Each has applications, a later batch, three models, a card, metadata and evidenc
 - A. Borderline applications receive careful human review by experienced officers in every branch
 - B. Model risk checks calibration by region and age monthly; two breaches mean revalidation
 - C. The model will be monitored for fairness
-- D. The developers retrain the model every year
+- D. The developers retrain the model when its performance looks weak
 
 #### [day4#lab-4-4] The decision and the capstone choice
 

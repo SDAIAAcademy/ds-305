@@ -122,7 +122,8 @@ defaults; men +1.6 points; branch channel +1.0 point; large loans loss coverage 
 Ratings: Northern and 18-24 high; the rest medium. Defensible tags: Northern (Aggregation, Coverage or
 Sample Size Bias), 18-24 (Age or Aggregation Bias), large loans (Evaluation or Overconfidence Bias).
 Stretch: Northern by age band, 45 to 183 applicants and 6 to 30 defaults per cell, intervals 9 to 27
-points wide; no finding per cell. Quick mode gives the same numbers.
+points wide; in three cells (18-24, 25-34 and 45-54) the prediction lies outside the interval. All have fewer
+than 50 defaults: monitored, not rated. Quick mode gives the same numbers.
 
 **Lab 4.2.** Holdout AUC 0.755; later batch AUC 0.677, mean predicted 0.176 against 0.092 observed. App
 channel from March 2025: predicted 46% against 9 to 11% observed, AUC 0.53 to 0.68; branch unharmed

@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -441,7 +441,7 @@ Half-yearly. Four more cycles save 329,360 SAR, so quarterly pays only below abo
 *What bounds the cadence*
 
 - **Validation time.** Six weeks per boosted model: a quarterly cycle keeps one in validation half the time. Day 1's scorecard validates faster, so its break-even is easier to reach.
-- **Outcome delay.** With outcomes six months late, every retrain learns the old world. No schedule then saves more than its cycles cost.
+- **Outcome delay.** With outcomes six months late, most retrains learn only the old world. No schedule then saves more than its cycles cost.
 
 #### [day2#trigger-and-action] A monitoring rule names its trigger and its action
 

@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:35:46Z",
-    "version": "2027.4.0",
-    "commit": "c7ae623"
+    "at": "2026-12-20T08:40:39Z",
+    "version": "2027.4.1",
+    "commit": "668daff"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-305",
     "code": "DS-305",
-    "version": "2027.4.0",
+    "version": "2027.4.1",
     "title": "Uncertainty, Interpretability and Model Validation",
     "tagline": "Produce the evidence an independent validator needs: calibrated probabilities, intervals with guarantees, honest explanations and a fit-for-use decision",
     "description": "Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For a fictional community microfinance lender (the case organisation), they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.",
@@ -991,8 +991,12 @@
         "group": "Validation and reporting",
         "items": [
           {
-            "title": "Board of Governors of the Federal Reserve System, SR 11-7: Guidance on Model Risk Management (2011)",
+            "title": "Board of Governors of the Federal Reserve System, SR 11-7: Guidance on Model Risk Management (2011; replaced by SR 26-2)",
             "url": "https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.htm"
+          },
+          {
+            "title": "Board of Governors of the Federal Reserve System, SR 26-2: Revised Guidance on Model Risk Management (2026)",
+            "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm"
           },
           {
             "title": "Kapoor and others, REFORMS: Reporting Standards for Machine Learning Based Science",

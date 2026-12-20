@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "capstone"
 day: 5
 language: "en"
