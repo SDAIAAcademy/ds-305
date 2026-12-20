@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T08:40:39Z",
-    "version": "2027.4.1",
-    "commit": "668daff"
+    "at": "2026-12-20T13:35:50Z",
+    "version": "2027.5.0",
+    "commit": "22ffd49"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 183,
-    "words": 13153,
+    "words": 13141,
     "notes": 163,
     "notes_ratio": 0.89,
     "activities": 19,
@@ -53,7 +53,7 @@
       "label": "Day 1",
       "title": "Can the probabilities be trusted",
       "slides": 46,
-      "words": 3401,
+      "words": 3394,
       "notes": 41,
       "notes_ratio": 0.89,
       "activities": 4,
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone: an independent validation",
       "slides": 12,
-      "words": 606,
+      "words": 601,
       "notes": 12,
       "notes_ratio": 1,
       "activities": 0,

@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -30,7 +30,7 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 - **The brief and the rubric**: what the committee expects, then a clean-clone check
 - **Validation work**: the morning: finish the report on your package
 - **Defences**: eight minutes each, four minutes of questions
-- **Exit check and closing**: the AI-off exit check, what the room found, what comes next
+- **Review and closing**: what the room found, what comes next
 
 #### [capstone#the-brief] Validate one package independently and defend a fit-for-use decision
 

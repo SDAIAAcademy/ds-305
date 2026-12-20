@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.4.1"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -58,7 +58,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Conditions, named.** Every method holds under conditions. The report names them.
 - **A decision at the end.** Fit, fit with conditions, or not fit.
 
-> **AI policy.** AI off for the entry and exit checks and for your first reading of a diagram or a results table. In labs an AI tutor may explain, not write code or findings. In the capstone anything goes, defended live.
+> **AI policy.** AI off for your first reading of a diagram or a results table. In labs an AI tutor may explain, not write code or findings. In the capstone anything goes, defended live.
 
 #### [day1#lender-and-package] A lender hands you its credit model package to validate
 
@@ -2047,7 +2047,7 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 - **The brief and the rubric**: what the committee expects, then a clean-clone check
 - **Validation work**: the morning: finish the report on your package
 - **Defences**: eight minutes each, four minutes of questions
-- **Exit check and closing**: the AI-off exit check, what the room found, what comes next
+- **Review and closing**: what the room found, what comes next
 
 #### [capstone#the-brief] Validate one package independently and defend a fit-for-use decision
 
