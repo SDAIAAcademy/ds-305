@@ -9,7 +9,7 @@ Produce the evidence an independent validator needs: calibrated probabilities, i
 
 Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For a fictional community microfinance lender (the case organisation), they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 **Course page:** https://sdaiaacademy.github.io/ds-305/
 <!-- /academy:title -->
@@ -81,6 +81,8 @@ Packages to validate: the top-up package, for repeat borrowers' renewal top-up l
 - AE-201 Machine Learning Foundations and Model Evaluation
 - DS-301 Regression and Generalised Linear Modelling
 - Trains and cross-validates a gradient-boosted classifier
+
+**Before Day 1.** Revise how to train and cross-validate a gradient-boosted classifier (AE-201), and how to read a logistic model and its 95% intervals (DS-301). Run `labs/00_setup_check.ipynb` once. The practice questions on the course page are a self-check for each day, without marks.
 
 <!-- academy:tools -->
 ## Tools

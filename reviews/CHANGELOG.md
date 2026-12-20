@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+The course now promises only what it holds. Text only: no lab, data, outcome, checkpoint key or practice question changed.
+
+- Assessment: the entry and exit checks without AI are no longer promised, because the course holds no items for them. Changed on the AI policy card of Day 1 and on the capstone agenda and its notes. The capstone day keeps its six hours: the time of the exit check goes to the defences and the review.
+- Before Day 1: the format line promised guided pre-work, and the course has none. The README now gives a short revision list, with the setup check and the practice questions as a self-check without marks.
+
 ## 2027.4.1 (2026-12-20)
 
 - Corrections after a check of every figure and claim against the labs. No lab result, answer key, slide id or outcome tag changed.
