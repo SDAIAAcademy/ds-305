@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-305",
   "code": "DS-305",
-  "version": "2027.4.0",
+  "version": "2027.4.1",
   "lang": "en",
   "title": {
     "en": "Uncertainty, Interpretability and Model Validation",
@@ -963,8 +963,12 @@
       "group": "Validation and reporting",
       "items": [
         {
-          "title": "Board of Governors of the Federal Reserve System, SR 11-7: Guidance on Model Risk Management (2011)",
+          "title": "Board of Governors of the Federal Reserve System, SR 11-7: Guidance on Model Risk Management (2011; replaced by SR 26-2)",
           "url": "https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.htm"
+        },
+        {
+          "title": "Board of Governors of the Federal Reserve System, SR 26-2: Revised Guidance on Model Risk Management (2026)",
+          "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm"
         },
         {
           "title": "Kapoor and others, REFORMS: Reporting Standards for Machine Learning Based Science",

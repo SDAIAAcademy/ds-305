@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+- Corrections after a check of every figure and claim against the labs. No lab result, answer key, slide id or outcome tag changed.
+- Crossed cells (`small-cells`, the stretch of Lab 4.1, the answer key): in three of the five Northern age bands the prediction lies outside the interval. The course now says so, and says why they are monitored and not rated: no cell has 50 defaults.
+- Model risk guidance: SR 26-2 replaced SR 11-7 in April 2026 and keeps its three parts. The notes and the sources say so. The notes of `reasons-must-be-given` no longer place benchmarking under outcome analysis.
+- Day 2: the notes of `check-conformal-promise` no longer say that Session 4 shows the loss intervals failing (they held); with outcomes six months late *most* retrains, not all, learn only the old world (`validation-time-limits`, `d2-label-delay`); the two repairs of `recalibrate-or-retrain` and Lab 2.4 state that outcomes are assumed known at once.
+- Lab 1.4: after Platt scaling the mean prediction is close to the default rate (9.0% against 9.9%), not equal to it. Lab 4.1: women also default slightly more than predicted, inside the interval.
+- Practice questions with a second defensible answer, reworded: `d1-scorecard-cost`, `d3-proxy-evidence`, `d4-crossed-cells`, `d4-condition-quality`, and the checkpoint `check-decision`.
+- `review-day1`: shorter explanation and reasons, so that the answered slide fits.
+
 ## 2027.4.0 (2026-12-20)
 
 - Pacing: every teaching slide now builds up in steps, the notes follow the presses, and each question comes before its answer. Questions replace many headings that gave the result away. Slide ids, outcome tags, answer keys and measured numbers are unchanged.

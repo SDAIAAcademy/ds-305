@@ -107,7 +107,8 @@ Each line is a capability; the examples are interchangeable.
 
 ### Validation and reporting
 
-- [Board of Governors of the Federal Reserve System, SR 11-7: Guidance on Model Risk Management (2011)](https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.htm)
+- [Board of Governors of the Federal Reserve System, SR 11-7: Guidance on Model Risk Management (2011; replaced by SR 26-2)](https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.htm)
+- [Board of Governors of the Federal Reserve System, SR 26-2: Revised Guidance on Model Risk Management (2026)](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm)
 - [Kapoor and others, REFORMS: Reporting Standards for Machine Learning Based Science](https://arxiv.org/abs/2308.07832)
 - [REFORMS checklist and guidelines](https://reforms.cs.princeton.edu/)
 - [Mitchell and others, Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993)

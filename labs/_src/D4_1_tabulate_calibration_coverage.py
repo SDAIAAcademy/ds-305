@@ -158,7 +158,7 @@ def tag(flags: list) -> dict:
         elif col == "age_band":
             tags[(col, g)] = ("Age Bias", "age excluded and its differences not accounted for: the youngest band's risk is under-predicted")
         elif col == "gender":
-            tags[(col, g)] = ("Gender Bias", "gender excluded; men default slightly more than predicted, women slightly less")
+            tags[(col, g)] = ("Gender Bias", "gender excluded; men default 1.6 points more than predicted; women 0.5 more, inside the interval")
         elif col == "channel":
             tags[(col, g)] = ("Aggregation Bias", "the two channels are pooled; a small residual gap remains")
         elif col == "band":
@@ -208,7 +208,9 @@ t_n = U.subgroup_audit(north, p[hold.region == "Northern"], covered[hold.region 
 print(t_n[["n", "defaults", "predicted", "observed", "obs_lo", "obs_hi"]].round(3).to_string())
 w = (t_n.obs_hi - t_n.obs_lo) * 100
 print(f"With {t_n.n.min()} to {t_n.n.max()} applicants and {t_n.defaults.min()} to {t_n.defaults.max()} defaults per cell, "
-      f"the intervals are {w.min():.0f} to {w.max():.0f} points wide: the data support no finding per cell, only a reason to watch.")
+      f"the intervals are {w.min():.0f} to {w.max():.0f} points wide. "
+      f"In {int(t_n.calib_outside.sum())} of {len(t_n)} cells the prediction lies outside the interval; "
+      "with fewer than 50 defaults, monitor them and do not rate them.")
 
 # %% [markdown]
 # **Look at.** The tags name how a gap arose, which points to the remedy: aggregation suggests group-aware

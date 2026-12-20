@@ -108,8 +108,9 @@ plt.show()
 # ## 2 · Recalibrate or retrain (5')
 #
 # At the start of 2022 two repairs are on the table. **Recalibrate**: refit the Platt map on the latest
-# matured quarter (2021 Q4); cheap, no new model to validate. **Retrain**: the developers' recipe again on
-# the twelve months of 2021. A third option uses only the three months since the change.
+# quarter (2021 Q4); cheap, no new model to validate. **Retrain**: the developers' recipe again on
+# the twelve months of 2021. A third option uses only the three months since the change. Like the replay in
+# step 3, this assumes that outcomes are known at once.
 
 # %%
 y22 = used[used.month >= "2022-01"]

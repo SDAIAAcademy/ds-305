@@ -11,12 +11,12 @@
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">Platt scaling was fitted on the calib rows. On the holdout, the Brier score fell from 0.199 to 0.081 and the mean prediction is 9.0% against 9.9% observed. Which statement holds?</p>
     <div class="opts">
-      <div class="opt" data-why="Assumes recalibration improves ranking: a monotone map leaves the AUC where it was">The AUC rose with the Brier score</div>
-      <div class="opt" data-why="Treats average calibration as calibration in every group; the Northern region stays 6.7 points under-predicted">Every region is now calibrated, since the map was fitted on all of them</div>
+      <div class="opt" data-why="A monotone map leaves the AUC where it was">The AUC rose with the Brier score</div>
+      <div class="opt" data-why="Only on average: the North stays 6.7 points under-predicted">Every region is now calibrated, since the map was fitted on all of them</div>
       <div class="opt" data-ok>The ranking is unchanged and the average is repaired</div>
-      <div class="opt" data-why="Reads a map fitted on calib rows as a retrained model; the model itself was not touched">The developers' model was retrained</div>
+      <div class="opt" data-why="Only a map was fitted; the model was not touched">The developers' model was retrained</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Platt scaling is a monotone map after the model: it repairs what the score means on average and cannot reorder applicants or see a column the score lacks.</div>
+    <div class="callout tip why"><b>Why.</b> Platt scaling is a monotone map after the model: it repairs the average and cannot reorder applicants or see a column the score lacks.</div>
   </div>
   <aside class="notes"><p>Answer: C. Two minutes. If the room picks "every region", put the Northern row of Lab 1.4 back on the screen.</p></aside>
 </section>
@@ -126,7 +126,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> Conformal coverage is marginal and rests on exchangeability: it holds on average over loans drawn like the calib loans.</div>
   </div>
-  <aside class="notes"><p>Answer: D. Option B is the dangerous one, and Session 4 shows it failing.</p></aside>
+  <aside class="notes"><p>Answer: D. Option B is the dangerous one: nothing guarantees it once the applicants change.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
@@ -374,7 +374,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
     <tr><td>Retrained on October to December 2021</td><td class="num"><span class="frag" data-frag="c">0.727</span></td><td class="num">·</td></tr>
   </table>
   <p class="small mt-s frag">Recalibration fixes the level, cheaply, with no new model to validate. Only a new model fixes the ranking.</p>
-  <aside class="notes"><p>Press 1: the refitted map moves the level and not the AUC; a map keeps the order, Day 1's limit, now over time. Ask: "Retrain on all twelve months of 2021, or only on the three after the change? Which ranks 2022 better?" Press 2: twelve months, 0.710. Press 3: three months, 0.727. Press 4: the takeaway.</p><p>The twelve-month retrain mixes nine months of the old world with three of the new; three months after the change, with 4,500 applications, rank better. After a known change, train on rows after it. The level also keeps drifting, so even the refitted map falls behind by the end of 2022. The table leaves the mean out for the two retrained models, because the question there is the ranking.</p></aside>
+  <aside class="notes"><p>Press 1: the refitted map moves the level and not the AUC; a map keeps the order, Day 1's limit, now over time. Ask: "Retrain on all twelve months of 2021, or only on the three after the change? Which ranks 2022 better?" Press 2: twelve months, 0.710. Press 3: three months, 0.727. Press 4: the takeaway.</p><p>The twelve-month retrain mixes nine months of the old world with three of the new; three months after the change, with 4,500 applications, rank better. The table assumes that outcomes are known at once, as the next slide does. After a known change, train on rows after it. The level also keeps drifting, so even the refitted map falls behind by the end of 2022. The table leaves the mean out for the two retrained models, because the question there is the ranking.</p></aside>
 </section>
 
 <section class="slide" data-label="Four schedules" id="replay-cadences" data-lo="LO4">
@@ -412,7 +412,7 @@ in_set = P_hold &gt;= 1 - q              # 0.166</code></pre>
   <h2>Two delays decide how often retraining is worth it</h2>
   <div class="cols cols-2">
     <div class="card c-amber frag"><h4>Validation time</h4><p class="small mb0">Six weeks per boosted model: a quarterly cycle keeps one in validation half the time. Day 1's scorecard validates faster, so its break-even is easier to reach.</p></div>
-    <div class="card c-coral frag"><h4>Outcome delay</h4><p class="small mb0">With outcomes six months late, every retrain learns the old world. No schedule then saves more than its cycles cost.</p></div>
+    <div class="card c-coral frag"><h4>Outcome delay</h4><p class="small mb0">With outcomes six months late, most retrains learn only the old world. No schedule then saves more than its cycles cost.</p></div>
   </div>
   <aside class="notes"><p>Ask: "The calendar says retrain today. What might you still be waiting for?" Press 1: the validation of the last one. Press 2: the outcomes of recent loans.</p><p>The stretch of Lab 2.4 replays with a six-month delay: yearly loses 491,070 SAR against never, half-yearly saves 49,370 and quarterly 222,480, all less than their cycle costs. This is why the trigger after a known change is the change itself: revalidate on the first matured months after it and rebuild on rows after it, rather than wait for the calendar.</p></aside>
 </section>

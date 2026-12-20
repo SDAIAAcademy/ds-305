@@ -102,7 +102,7 @@
   <div class="cols cols-2">
     <ul class="bullets small">
       <li class="frag" data-frag="a">Young Northern applicants default at 39% in the sample, on 18 defaults.</li>
-      <li class="frag" data-frag="b">The interval runs from 26% to 54%: a reason to watch, not a finding.</li>
+      <li class="frag" data-frag="b">The interval runs from 26% to 54%; the 12.7% predicted lies outside it. Under 50 defaults, monitor the cell, do not rate it.</li>
       <li class="frag" data-frag="c">Report crossed cells with their counts and intervals, or not at all.</li>
     </ul>
     <div class="stack">
@@ -110,7 +110,7 @@
       <div class="stat frag" data-frag="b"><div class="big">9 to 27</div><div class="lbl">points: width of the observed rate's interval per cell</div></div>
     </div>
   </div>
-  <aside class="notes"><p>Start from the counts. Press 1: one cell. Ask: "39% on 18 defaults. How wide is its interval?" Press 2: about 27 points, the widest of all the cells. Press 3: the rule for the report.</p><p>Crossing groups is right in principle and hard in data. The honest move is to say what the counts allow, and to name the cell as one to monitor once more outcomes mature. From the Lab 4.1 stretch.</p></aside>
+  <aside class="notes"><p>Start from the counts. Press 1: one cell. Ask: "39% on 18 defaults. How wide is its interval?" Press 2: about 27 points, the widest of all the cells. Press 3: the rule for the report.</p><p>Crossing groups is right in principle and hard in data. In three of the five cells the prediction lies outside the interval: a gap is likely, but its size is not settled. No cell has 50 defaults, the floor that the coverage rule already uses, so the course monitors these cells and does not rate them. The report names that floor and the cells it holds back. From the Lab 4.1 stretch.</p></aside>
 </section>
 
 <section class="slide" id="check-subgroup" data-lo="LO5">
@@ -297,7 +297,7 @@
     </ul>
     <div class="card c-teal flat frag"><h4>Three parts</h4><p class="small mb0">Conceptual soundness (S1 to S5), outcomes (O1 to O5), monitoring (M1, M2): Day 1's three questions.</p></div>
   </div>
-  <aside class="notes"><p>Ask: "What did you need this week that the package never told you?" Collect three answers and find their items on the next slide. Press 1: how an item is scored. Press 2: why that helps both sides. Press 3: where the list comes from. Press 4: its parts.</p><p>SR 11-7 (US Federal Reserve and OCC supervisory guidance on model risk management) names conceptual soundness, ongoing monitoring and outcomes analysis as the elements of validation; it is a widely used frame, not a Saudi requirement. REFORMS is Kapoor and others, Science Advances 2024. The model card is one of the files scored, not a topic; depth on writing one (Mitchell and others, 2019) is in AE-201.</p><p>Sources: SR 11-7; REFORMS; Model Cards for Model Reporting.</p></aside>
+  <aside class="notes"><p>Ask: "What did you need this week that the package never told you?" Collect three answers and find their items on the next slide. Press 1: how an item is scored. Press 2: why that helps both sides. Press 3: where the list comes from. Press 4: its parts.</p><p>SR 11-7 (2011 supervisory guidance on model risk management by the US Federal Reserve and OCC) names conceptual soundness, ongoing monitoring and outcomes analysis as the elements of validation. SR 26-2 replaced it in April 2026 and keeps the three parts. It is a widely used frame, not a Saudi requirement. REFORMS is Kapoor and others, Science Advances 2024. The model card is one of the files scored, not a topic; depth on writing one (Mitchell and others, 2019) is in AE-201.</p><p>Sources: SR 11-7; SR 26-2; REFORMS; Model Cards for Model Reporting.</p></aside>
 </section>
 
 <section class="slide" data-label="Items" id="checklist-items" data-lo="LO5">
@@ -467,7 +467,7 @@
       <div class="opt" data-why="Names no group, no owner and no test: a slogan">Borderline applications receive careful human review by experienced officers in every branch</div>
       <div class="opt" data-ok>Model risk checks calibration by region and age monthly; two breaches mean revalidation</div>
       <div class="opt" data-why="An intention with no measure, threshold or owner">The model will be monitored for fairness</div>
-      <div class="opt" data-why="Retraining is an action without a trigger or a check that it worked">The developers retrain the model every year</div>
+      <div class="opt" data-why="No measure or threshold defines weak, so nobody can show that a retrain was due">The developers retrain the model when its performance looks weak</div>
     </div>
     <div class="callout tip why"><b>Why.</b> An enforceable condition names a measure, a frequency, a threshold, an action and an owner.</div>
   </div>

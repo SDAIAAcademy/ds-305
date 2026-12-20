@@ -334,7 +334,7 @@
       "options": [
         "Its probabilities cannot be calibrated or judged with proper scores, because points are not probabilities",
         "Detail and upkeep: coarse bins, no combined effects unless built, bins revisited as the population moves",
-        "Its reasons can change between refits of the same recipe, as a boosted model's reasons do",
+        "Its reasons are estimates made after the score, as a boosted model's reasons are",
         "It needs a longer validation than a boosted model, so it can be retrained less often"
       ],
       "correct": [
@@ -344,7 +344,7 @@
       "misconceptions": [
         "Points convert to odds and probabilities, so calibration and proper scores apply",
         "",
-        "A card's reasons are read from its points, so the same card always gives the same reasons",
+        "A card's reasons are read from its points: they are exact, not estimates",
         "Reverses the trade-off: a short card is quicker to validate and can be rebuilt more often"
       ],
       "lo": [
@@ -813,7 +813,7 @@
         0,
         2
       ],
-      "explanation": "With a six-month delay each retrain learns from months before the change: 220,000 - 1,050,000 = -830,000 SAR net. The single rebuild on rows after the change nets 600,000 - 150,000 = 450,000 SAR. The cadence depends on the delay, and after a known change the change itself is the trigger.",
+      "explanation": "With a six-month delay most retrains learn only from months before the change: 220,000 - 1,050,000 = -830,000 SAR net. The single rebuild on rows after the change nets 600,000 - 150,000 = 450,000 SAR. The cadence depends on the delay, and after a known change the change itself is the trigger.",
       "misconceptions": [
         "",
         "Ignores the cycle costs: 220,000 SAR saved against 1,050,000 SAR spent",
@@ -1127,21 +1127,21 @@
     {
       "id": "d3-proxy-evidence",
       "type": "single",
-      "prompt": "Adding a feature narrows the calibration gap of the oldest age band from 1.2 to 0.8 points. What does this suggest?",
+      "prompt": "A model does not use age. Adding a permitted feature, which correlates at -0.44 with age band, narrows the calibration gap of the oldest band from 1.2 to 0.8 points. What does this suggest?",
       "options": [
         "The feature carries some of the age information the model lacked",
         "The feature fixes an age bias and should be kept for that reason",
-        "The gap was noise all along",
+        "The model now reads each applicant's age directly",
         "Calibration by age is unaffected by the features a model uses"
       ],
       "correct": [
         0
       ],
-      "explanation": "A permitted feature that reduces an age-band gap is bringing age information back, which is the mark of a proxy.",
+      "explanation": "A permitted feature that correlates with age and reduces an age-band gap is bringing age information back, which is the mark of a proxy.",
       "misconceptions": [
         "",
         "Reads a proxy's effect as a fair repair",
-        "A consistent narrowing in the direction of the age effect is not noise",
+        "Age is still not an input; the feature carries only part of it",
         "Calibration within a group changes when the model gains information about that group"
       ],
       "lo": [
@@ -1217,7 +1217,7 @@
     {
       "id": "d4-crossed-cells",
       "type": "single",
-      "prompt": "Within one region, applicants aged 18 to 24 default at 39% on 18 defaults, interval 26% to 54%, against 12.7% predicted. Other age bands in the region rest on 6 to 30 defaults. How should the report treat the crossed table?",
+      "prompt": "Within one region, applicants aged 18 to 24 default at 39% on 18 defaults, interval 26% to 54%, against 12.7% predicted. Other age bands in the region rest on 6 to 30 defaults. The validation plan rates only groups with at least 50 defaults. How should the report treat the crossed table?",
       "options": [
         "Rate every cell outside its interval as a high finding for the committee",
         "Drop it: crossed groups are never reported",
@@ -1227,9 +1227,9 @@
       "correct": [
         3
       ],
-      "explanation": "Crossing groups divides the evidence; small cells support a watch list, stated with their counts and intervals, not ratings.",
+      "explanation": "Crossing groups divides the evidence. No cell reaches 50 defaults, so none is rated; the report gives counts and intervals and names the young cell, whose prediction lies outside its interval, as one to monitor.",
       "misconceptions": [
-        "Treats cells of a handful of defaults as firm evidence and multiplies chance findings",
+        "Rates cells below the plan's floor of 50 defaults and multiplies chance findings",
         "Hides a signal that deserves monitoring",
         "Throws away the crossed view without saying what the counts allow",
         ""
@@ -1572,7 +1572,7 @@
       "options": [
         "High-risk applications receive careful review by experienced officers in every branch",
         "The model is monitored for bias",
-        "The developers retrain the model every year on all new data",
+        "The developers retrain the model when its performance looks weak",
         "Model risk checks calibration by region and age monthly; two breaches mean revalidation"
       ],
       "correct": [
@@ -1582,7 +1582,7 @@
       "misconceptions": [
         "Names no group, measure, threshold or owner",
         "An intention without a measure or an owner",
-        "An action without a trigger or a test that it worked",
+        "No measure or threshold defines weak, so nobody can show that a retrain was due",
         ""
       ],
       "lo": [

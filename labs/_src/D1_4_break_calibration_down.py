@@ -7,9 +7,9 @@
 #
 # Day 1 · Session 4 (Calibration by subgroup) · 25 min.
 #
-# After Platt scaling, the credit model package's mean prediction matches the default rate. Does it match for every group of
-# applicants? The model cannot see region or age band: they are excluded on purpose. That does not stop
-# the risk from differing between them.
+# After Platt scaling, the credit model package's mean prediction is close to the default rate: 9.0%
+# against 9.9%. Is it as close for every group of applicants? The model cannot see region or age band:
+# they are excluded on purpose. That does not stop the risk from differing between them.
 #
 # **Reference state.** `U.recalibrated(df)`: the Platt repair of Lab 1.2, fitted on the calib rows. Nothing
 # from another lab is needed: the helper refits it.
