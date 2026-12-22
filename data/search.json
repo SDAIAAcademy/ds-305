@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:35:50Z",
-    "version": "2027.5.0",
-    "commit": "22ffd49"
+    "at": "2026-12-22T12:30:29Z",
+    "version": "2027.6.0",
+    "commit": "c4ca74f"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1212,7 +1212,7 @@
       "n": 7,
       "session": 1,
       "title": "Flag a gap only when its interval supports it",
-      "text": "From numbers to flags Flag a gap only when its interval supports it Calibration Flag when the mean prediction lies outside the observed rate's 95% interval. Coverage Flag when loss coverage is below 85% on at least 50 defaults. Flagged Value Northern, calibration +6.7 points Age 18 to 24, calibration +4.8 points Men; branch channel, calibration +1.6; +1.0 points Age 55+, coverage 83.1% on 83 defaults Loans above 25,000 SAR, coverage 76.7% on 382 defaults",
+      "text": "From numbers to flags Flag a gap only when its interval supports it Calibration Flag when the mean prediction lies outside the observed rate's 95% interval, on at least 50 defaults. Coverage Flag when loss coverage is below 85% on at least 50 defaults. Flagged Value Northern, calibration +6.7 points Age 18 to 24, calibration +4.8 points Men; branch channel, calibration +1.6; +1.0 points Age 55+, coverage 83.1% on 83 defaults Loans above 25,000 SAR, coverage 76.7% on 382 defaults",
       "href": "../slides/day4.html#flag-rules"
     },
     {
@@ -1590,7 +1590,7 @@
       "n": 5,
       "session": 0,
       "title": "Five criteria, 100 points",
-      "text": "How the validation is scored Five criteria, 100 points Calibration and coverage 25% Explanations 20% Subgroup and decay findings 25% Decision 20% Reproducibility 10% Full marks. Every finding has a number, an interval where one applies, and the file that produced it.",
+      "text": "How the validation is scored Five criteria, 100 points Calibration and coverage 25% Explanations 20% Subgroup and decay findings 25% Decision 20% Reproducibility 10% Full marks. Every finding has a number, an interval where one applies, and the file that produced it. How the course is assessed. This rubric is 75% of the mark and the panel defence 25%. To pass: 70% overall and at least 60% on the rubric.",
       "href": "../slides/capstone.html#rubric"
     },
     {

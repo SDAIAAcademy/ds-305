@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -83,7 +83,7 @@ Course map: Day 4 of 4, session 1 of 4
 
 *From numbers to flags*
 
-- **Calibration.** Flag when the mean prediction lies outside the observed rate's 95% interval.
+- **Calibration.** Flag when the mean prediction lies outside the observed rate's 95% interval, on at least 50 defaults.
 - **Coverage.** Flag when loss coverage is below 85% on at least 50 defaults.
 
 | Flagged | Value |

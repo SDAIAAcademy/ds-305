@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -69,6 +69,8 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 | Reproducibility | 10% |
 
 > **Full marks.** Every finding has a number, an interval where one applies, and the file that produced it.
+
+> **How the course is assessed.** This rubric is 75% of the mark and the panel defence 25%. To pass: 70% overall and at least 60% on the rubric.
 
 #### [capstone#format] Eight minutes before the committee, then four minutes of questions
 
