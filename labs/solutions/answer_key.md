@@ -115,7 +115,7 @@ median wallet months 43, 37, 28, 19, 12. Age-band calibration gap after Platt, w
 
 ## Day 4
 
-**Lab 4.1.** Recalibrated mean 0.090 against 0.099; loss threshold 8,134 SAR. Flagged gaps: Northern
+**Lab 4.1.** Both flag rules need at least 50 defaults in the group. Recalibrated mean 0.090 against 0.099; loss threshold 8,134 SAR. Flagged gaps: Northern
 calibration +6.7 points (15.4% observed, 8.7% predicted, interval 12.5 to 18.8; 508 applicants);
 18-24 calibration +4.8 points (17.5% against 12.7%, interval 15.4 to 19.7); 55+ loss coverage 83.1% on 83
 defaults; men +1.6 points; branch channel +1.0 point; large loans loss coverage 76.7% on 382 defaults.
@@ -123,7 +123,7 @@ Ratings: Northern and 18-24 high; the rest medium. Defensible tags: Northern (Ag
 Sample Size Bias), 18-24 (Age or Aggregation Bias), large loans (Evaluation or Overconfidence Bias).
 Stretch: Northern by age band, 45 to 183 applicants and 6 to 30 defaults per cell, intervals 9 to 27
 points wide; in three cells (18-24, 25-34 and 45-54) the prediction lies outside the interval. All have fewer
-than 50 defaults: monitored, not rated. Quick mode gives the same numbers.
+than 50 defaults: not flagged or rated, only monitored. Quick mode gives the same numbers.
 
 **Lab 4.2.** Holdout AUC 0.755; later batch AUC 0.677, mean predicted 0.176 against 0.092 observed. App
 channel from March 2025: predicted 46% against 9 to 11% observed, AUC 0.53 to 0.68; branch unharmed
@@ -161,5 +161,6 @@ supplied. In addition:
   (PSI 1.6). The slice-by-month table and the PSI of prior missed payments find it.
 - **The farm package (`farm`).** The later batch comes from a dry season: default rises for everyone (17.3% observed
   against 14.0% predicted) with no change in the inputs, a shift in the base rate rather than a broken
-  feed. The Northern region is under-predicted (24.0% observed against 15.1%). A good report says that
-  recalibration on recent matured loans, not a feed fix, is the remedy, and that the North needs review.
+  feed. The Northern region is under-predicted (24.0% observed against 15.1%), but on 30 holdout
+  defaults, under the floor of 50: the rule does not flag it. A good report says that recalibration on recent
+  matured loans, not a feed fix, is the remedy, and gives the North with its count and interval, to monitor.

@@ -55,7 +55,7 @@
   <div class="kicker">From numbers to flags</div>
   <h2>Flag a gap only when its interval supports it</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Calibration</h4><p class="small mb0">Flag when the mean prediction lies outside the observed rate's 95% interval.</p></div>
+    <div class="card c-teal"><h4>Calibration</h4><p class="small mb0">Flag when the mean prediction lies outside the observed rate's 95% interval, on at least 50 defaults.</p></div>
     <div class="card c-cyan"><h4>Coverage</h4><p class="small mb0">Flag when loss coverage is below 85% on at least 50 defaults.</p></div>
   </div>
   <table class="t small mt-s">
@@ -66,7 +66,7 @@
     <tr class="frag" data-frag="c"><td>Age 55+, coverage</td><td class="num">83.1% on 83 defaults</td></tr>
     <tr class="frag" data-frag="c"><td>Loans above 25,000 SAR, coverage</td><td class="num">76.7% on 382 defaults</td></tr>
   </table>
-  <aside class="notes"><p>Read the two rules. Ask: "From this week's tables, which groups will be flagged?" Press 1: the two large calibration gaps. Press 2: two small ones that the interval still supports. Press 3: two coverage gaps.</p><p>The thresholds are the course's, stated before looking, which is the protection against hunting for gaps. With five regions, five age bands, two genders and two channels, some group will look odd by chance; the interval rule keeps the flags to what the data support. The 50-default floor is arbitrary, and the report says so.</p></aside>
+  <aside class="notes"><p>Read the two rules. Ask: "From this week's tables, which groups will be flagged?" Press 1: the two large calibration gaps. Press 2: two small ones that the interval still supports. Press 3: two coverage gaps.</p><p>The thresholds are the course's, stated before looking, which is the protection against hunting for gaps. With five regions, five age bands, two genders and two channels, some group will look odd by chance; the interval rule keeps the flags to what the data support. Both rules share the 50-default floor. The number is arbitrary, and the report says so.</p></aside>
 </section>
 
 <section class="slide" data-label="Tag" id="bias-guide-tags" data-lo="LO5">
@@ -110,7 +110,7 @@
       <div class="stat frag" data-frag="b"><div class="big">9 to 27</div><div class="lbl">points: width of the observed rate's interval per cell</div></div>
     </div>
   </div>
-  <aside class="notes"><p>Start from the counts. Press 1: one cell. Ask: "39% on 18 defaults. How wide is its interval?" Press 2: about 27 points, the widest of all the cells. Press 3: the rule for the report.</p><p>Crossing groups is right in principle and hard in data. In three of the five cells the prediction lies outside the interval: a gap is likely, but its size is not settled. No cell has 50 defaults, the floor that the coverage rule already uses, so the course monitors these cells and does not rate them. The report names that floor and the cells it holds back. From the Lab 4.1 stretch.</p></aside>
+  <aside class="notes"><p>Start from the counts. Press 1: one cell. Ask: "39% on 18 defaults. How wide is its interval?" Press 2: about 27 points, the widest of all the cells. Press 3: the rule for the report.</p><p>Crossing groups is right in principle and hard in data. In three of the five cells the prediction lies outside the interval: a gap is likely, but its size is not settled. No cell has 50 defaults, the floor of both flag rules, so the course monitors these cells and does not flag or rate them. The report names that floor and the cells it holds back. From the Lab 4.1 stretch.</p></aside>
 </section>
 
 <section class="slide" id="check-subgroup" data-lo="LO5">

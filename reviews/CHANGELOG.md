@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.6.0 (2026-12-22)
+
+- Lab 4.1: the calibration flag now needs at least 50 defaults in the group, as the coverage flag already did. The lab text, its solution, the answer key, the slides `flag-rules` and `small-cells` (day 4) and two practice questions say so. Every audited group has at least 78 defaults, so the same six gaps are flagged and no figure changes. The crossed cells of the stretch, with 6 to 30 defaults, are now outside the rule and only monitored. In the trainer's key, so is the Northern region of the farm package, which has 30 holdout defaults.
+- The README and the rubric slide state the marks: the capstone on its rubric counts for 75% and the panel defence for 25%. Passing needs 70% overall and at least 60% on the capstone rubric.
+- No outcome, slide id, checkpoint key or practice-question key changed.
+
 ## 2027.5.0 (2026-12-20)
 
 The course now promises only what it holds. Text only: no lab, data, outcome, checkpoint key or practice question changed.

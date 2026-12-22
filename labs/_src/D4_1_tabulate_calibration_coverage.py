@@ -96,7 +96,8 @@ for col, t in tables.items():
 # ## 3 · Flag the gaps an interval supports (5')
 #
 # A calibration gap is flagged when the mean prediction lies outside the observed rate's interval. A
-# coverage gap is flagged when coverage is below 85% on at least 50 defaults.
+# coverage gap is flagged when coverage is below 85%. Both rules need at least 50 defaults in the group:
+# on fewer, report the counts and monitor the group.
 #
 # ✏️ **Exercise** · Return a list of `(column, group, kind, value)` for every flagged gap, where kind is
 # `"calibration"` (value: observed minus predicted) or `"coverage"` (value: the coverage).
@@ -107,7 +108,7 @@ def flag(tables: dict) -> list:
     out = []
     for col, t in tables.items():
         for g, r in t.iterrows():
-            if r.calib_outside:
+            if r.defaults >= 50 and r.calib_outside:
                 out.append((col, g, "calibration", round(float(r.calib_gap), 4)))
             if r.defaults >= 50 and r.loss_coverage < 0.85:
                 out.append((col, g, "coverage", round(float(r.loss_coverage), 3)))
@@ -118,7 +119,8 @@ def flag(tables: dict) -> list:
 try:
     flags = flag(tables)
 except NotImplementedError:
-    flags = [(c, g, "calibration", round(float(r.calib_gap), 4)) for c, t in tables.items() for g, r in t.iterrows() if r.calib_outside]
+    flags = [(c, g, "calibration", round(float(r.calib_gap), 4)) for c, t in tables.items() for g, r in t.iterrows()
+             if r.defaults >= 50 and r.calib_outside]
 for f in flags:
     print(f)
 keys = {(c, g) for c, g, _, _ in flags}
@@ -210,7 +212,7 @@ w = (t_n.obs_hi - t_n.obs_lo) * 100
 print(f"With {t_n.n.min()} to {t_n.n.max()} applicants and {t_n.defaults.min()} to {t_n.defaults.max()} defaults per cell, "
       f"the intervals are {w.min():.0f} to {w.max():.0f} points wide. "
       f"In {int(t_n.calib_outside.sum())} of {len(t_n)} cells the prediction lies outside the interval; "
-      "with fewer than 50 defaults, monitor them and do not rate them.")
+      "with fewer than 50 defaults, the rule flags none of them: monitor them and do not rate them.")
 
 # %% [markdown]
 # **Look at.** The tags name how a gap arose, which points to the remedy: aggregation suggests group-aware

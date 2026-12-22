@@ -1198,7 +1198,7 @@
       "correct": [
         0
       ],
-      "explanation": "A calibration gap is flagged when the mean prediction falls outside the interval of the observed rate; the interval reflects the group size.",
+      "explanation": "A calibration gap is flagged when the mean prediction falls outside the interval of the observed rate, on at least 50 defaults. The first region has about 78 defaults, and its interval already reflects the group size.",
       "misconceptions": [
         "",
         "Ignores sampling noise: the second prediction lies inside its interval",
@@ -1246,7 +1246,7 @@
     {
       "id": "d4-flag-gaps",
       "type": "single",
-      "prompt": "A subgroup audit applies the course rule: flag a calibration gap only when the mean prediction lies outside the 95% interval of the observed rate.\nwomen, 3,900 applicants: predicted 8.4%, observed 9.1% (8.2% to 10.0%);\nbranch channel, 6,100 applicants: predicted 8.2%, observed 9.3% (8.6% to 10.1%);\nage 55 and over, 820 applicants: predicted 7.9%, observed 9.6% (7.8% to 11.8%).\nWhich groups are flagged, and by how many points?",
+      "prompt": "A subgroup audit applies the course rule: flag a calibration gap only when the mean prediction lies outside the 95% interval of the observed rate, on at least 50 defaults.\nwomen, 3,900 applicants: predicted 8.4%, observed 9.1% (8.2% to 10.0%);\nbranch channel, 6,100 applicants: predicted 8.2%, observed 9.3% (8.6% to 10.1%);\nage 55 and over, 820 applicants: predicted 7.9%, observed 9.6% (7.8% to 11.8%).\nWhich groups are flagged, and by how many points?",
       "options": [
         "Age 55 and over only, because its gap of 1.7 points is the largest",
         "All three, because every observed rate lies above its prediction",
@@ -1256,7 +1256,7 @@
       "correct": [
         2
       ],
-      "explanation": "Only the branch channel's prediction, 8.2%, lies outside its interval (8.6% to 10.1%): 9.3 - 8.2 = 1.1 points. The 55 and over gap of 1.7 points sits inside a wide interval from 820 applicants, and women's 8.4% lies inside 8.2% to 10.0%.",
+      "explanation": "All three groups have more than 50 defaults. Only the branch channel's prediction, 8.2%, lies outside its interval (8.6% to 10.1%): 9.3 - 8.2 = 1.1 points. The 55 and over gap of 1.7 points sits inside a wide interval from 820 applicants, and women's 8.4% lies inside 8.2% to 10.0%.",
       "misconceptions": [
         "The largest gap can still be noise when its interval is wide",
         "Treats every difference as a finding, without the interval",

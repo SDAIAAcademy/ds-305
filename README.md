@@ -76,6 +76,8 @@ An independent validation of another participant's or a course model package, in
 
 Packages to validate: the top-up package, for repeat borrowers' renewal top-up loans (`labs/capstone/renewal/`), the farm package, for seasonal farm loans (`labs/capstone/farm/`), or another participant's package with their agreement. Rubric: calibration and coverage 25, explanations 20, subgroup and decay findings 25, decision 20, reproducibility 10.
 
+**Assessment.** The capstone on that rubric (75%) and the panel defence (25%). Passing needs 70% overall and at least 60% on the capstone rubric. The practice questions are a self-check without marks.
+
 ## Prerequisites
 
 - AE-201 Machine Learning Foundations and Model Evaluation
