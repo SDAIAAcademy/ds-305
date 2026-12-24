@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.6.0"
+version: "2027.6.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-305/index.html"
@@ -17,7 +17,7 @@ Produce the evidence an independent validator needs: calibrated probabilities, i
 
 Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For a fictional community microfinance lender (the case organisation), they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.
 
-**Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
+**Who it is for:** Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
@@ -224,4 +224,4 @@ An independent validation of another participant's or a course model package, in
 
 SDAIA Academy · Data Science Track · Uncertainty, Interpretability and Model Validation
 
-Course version 2027.6.0 · engine 1.1.2 · built 2026-12-22 · commit c4ca74f
+Course version 2027.6.1 · engine 1.1.2 · built 2026-12-24 · commit 8d24cd0

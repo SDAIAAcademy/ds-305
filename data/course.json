@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-22T12:30:29Z",
-    "version": "2027.6.0",
-    "commit": "c4ca74f"
+    "at": "2026-12-24T03:03:18Z",
+    "version": "2027.6.1",
+    "commit": "8d24cd0"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-305",
     "code": "DS-305",
-    "version": "2027.6.0",
+    "version": "2027.6.1",
     "title": "Uncertainty, Interpretability and Model Validation",
     "tagline": "Produce the evidence an independent validator needs: calibrated probabilities, intervals with guarantees, honest explanations and a fit-for-use decision",
     "description": "Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For a fictional community microfinance lender (the case organisation), they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.",
@@ -26,7 +26,7 @@
       "name": "Data Science",
       "level": "Associate"
     },
-    "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
+    "audience": "Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
     "prerequisites": [
       "AE-201 Machine Learning Foundations and Model Evaluation",
       "DS-301 Regression and Generalised Linear Modelling",

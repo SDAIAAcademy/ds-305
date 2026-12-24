@@ -1,7 +1,7 @@
 ---
 course: "Uncertainty, Interpretability and Model Validation"
 code: "DS-305"
-version: "2027.6.0"
+version: "2027.6.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Produce the evidence an independent validator needs: calibrated probabilities, i
 
 Participants produce the evidence an independent validator needs about a trained model: whether its probabilities can be trusted, how wide its errors are, how long its evidence holds, what drives its predictions, where it stops working and whom it fails. For a fictional community microfinance lender (the case organisation), they repair calibration, benchmark the model against a points scorecard that gives reasons, wrap models in conformal intervals and prediction sets, test coverage by subgroup, measure decay and choose a retraining cadence by cost, show where explanations mislead, tabulate subgroup error and score the package against a published checklist. Coverage under distribution shift is DS-404; fairness mitigation and documentation are DS-309.
 
-- **Audience:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
+- **Audience:** Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 - **Prerequisites:** AE-201 Machine Learning Foundations and Model Evaluation; DS-301 Regression and Generalised Linear Modelling; Trains and cross-validates a gradient-boosted classifier
 - **Case study:** A fictional community microfinance lender: The lender's credit analytics team hands its credit model package (a default model, a three-grade model and a loss model) to the model risk team for independent validation. Participants are that team: on 50,000 synthetic applications, a held-out set, a later batch from 2025 and the record of the version before, they test the package's claims, repair calibration, benchmark it against a scorecard, wrap the models in conformal intervals and prediction sets, measure how long the evidence holds, test what the explanations say and how stable they are, find the seeded cause of a decline, and decide whether the package is fit for use and under which conditions. All data is synthetic and generated with a fixed seed.
 
